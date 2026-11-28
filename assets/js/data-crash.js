@@ -74,8 +74,8 @@
           "NSM = Nasjonal sikkerhetsmyndighet. NCSC (Nasjonalt cybersikkerhetssenter) er NSMs enhet for hendelser."
         ],
         feller: [
-          "«Løsepengevirus bryter K fordi det krypterer»: nei, dataene blir utilgjengelige (T).",
-          "«Avlytting bryter K» når trafikken er kryptert og ikke blir dekryptert: ingen mål brytes."
+          "«Løsepengevirus bryter K fordi det krypterer» <span class=\"dom dom-feil\">FEIL</span> dataene blir utilgjengelige (T).",
+          "«Avlytting bryter K» når trafikken er kryptert og ikke blir dekryptert <span class=\"dom dom-feil\">FEIL</span> ingen mål brytes."
         ],
         fig: ["H2023-1", "H2024-1"],
         kort: { E: ["H2025-2", "H2024-2"], S: ["H2024-3", "H2023-1", "H2024-1"], G: ["H2021-1.1", "H2022-1.1", "H2023-3", "H2025-1", "H2025-7"] } },
@@ -112,7 +112,7 @@
           "En prosess kan nå eget nivå og høyere tall, men aldri lavere."
         ],
         feller: [
-          "«Ring 3 har mest makt»: det er motsatt.",
+          "«Ring 3 har mest makt» <span class=\"dom dom-feil\">FEIL</span> det er motsatt.",
           "Les overskriften nøye: H2025 oppg. 5 skrev «hypervisormodus» i overskriften og «bruker-prosess» i raden."
         ],
         kort: { E: ["H2025-4", "H2024-5"], S: ["H2023-5", "H2024-4"], G: ["H2022-4.3", "H2023-4", "H2025-5"] } }
@@ -135,8 +135,8 @@
           "Lekker en privat signaturnøkkel, kan eieren benekte signerte meldinger. Lekker den offentlige, skjer ingenting: den er offentlig."
         ],
         feller: [
-          "«Man signerer med den offentlige nøkkelen»: nei, med den private.",
-          "«MAC gir ubenektelighet» eller «signatur gir konfidensialitet»: begge er feil.",
+          "«Man signerer med den offentlige nøkkelen» <span class=\"dom dom-feil\">FEIL</span> med den private.",
+          "«MAC gir ubenektelighet» eller «signatur gir konfidensialitet» <span class=\"dom dom-feil\">FEIL</span> ingen av dem stemmer.",
           "H2022 6.1: «Alice kan signere til Charlie med sin egen nøkkel» er trivielt sant. Mange stryker det fordi det virker for lett."
         ],
         kort: { E: ["H2025-9", "H2024-12"], S: ["H2024-19", "H2023-15", "H2024-7"], G: ["H2021-1.4", "H2021-3.5", "H2022-5.1", "H2022-5.3", "H2022-5.4", "H2023-7"] } },
@@ -155,8 +155,8 @@
           "XOR bit for bit: like biter gir 0, ulike gir 1. 1101 ⊕ 0101 = 1000."
         ],
         feller: [
-          "«CTR bruker D ved dekryptering»: nei, samme E(T, K) en gang til.",
-          "«IV i CBC må være hemmelig»: nei, den skal være tilfeldig."
+          "«CTR bruker D ved dekryptering» <span class=\"dom dom-feil\">FEIL</span> samme E(T, K) en gang til.",
+          "«IV i CBC må være hemmelig» <span class=\"dom dom-feil\">FEIL</span> den skal være tilfeldig."
         ],
         fig: ["H2025-8", "H2022-5.5"],
         kort: { E: ["H2025-8"], S: ["H2024-17", "H2022-5.5"], G: ["H2021-3.2", "H2021-3.3", "H2023-20"] } },
@@ -176,7 +176,7 @@
           "Kerckhoffs: bare nøkkelen skal være hemmelig. Nøkkelrom: n bit gir 2<sup>n</sup> nøkler, og N nøkler krever log<sub>2</sub>N bit."
         ],
         feller: [
-          "«SHA-256 krypterer»: en hash har ingen nøkkel og er ikke kryptering.",
+          "«SHA-256 krypterer» <span class=\"dom dom-feil\">FEIL</span> en hash har ingen nøkkel og er ikke kryptering.",
           "«Symmetrisk modus» er en distraktor (H2021 3.2). «AES-512» finnes ikke, men i H2025 6 var fasiten likevel symmetrisk kryptering."
         ],
         forklar: ["hashkrav"],
@@ -196,8 +196,8 @@
           "Fullt TLS 1.3-handtrykk bruker alltid flyktig (EC)DH og gir fremoverhemmelighold (nettverkslysarket s. 20). Statisk RSA-nøkkeltransport er fjernet. Bare gjenopptak med ren forhåndsdelt nøkkel (PSK) mangler det."
         ],
         feller: [
-          "«Hybrid kryptering gir fremoverhemmelighold fordi øktnøkkelen er ny»: samme langtidsnøkkel beskytter alle øktnøklene.",
-          "«DH krypterer» eller «DH autentiserer»: nei, DH etablerer en felles nøkkel."
+          "«Hybrid kryptering gir fremoverhemmelighold fordi øktnøkkelen er ny» <span class=\"dom dom-feil\">FEIL</span> samme langtidsnøkkel beskytter alle øktnøklene.",
+          "«DH krypterer» eller «DH autentiserer» <span class=\"dom dom-feil\">FEIL</span> DH etablerer en felles nøkkel."
         ],
         kort: { E: ["H2025-12"], S: ["H2024-14"], G: ["H2023-17", "H2021-5.3"] } },
 
@@ -216,8 +216,8 @@
           "Selvsignert sertifikat uten tillit på forhånd gir ingen sikkerhet. Hengelåsen betyr autentisitet, ikke at nettstedet er ærlig."
         ],
         feller: [
-          "«Sertifikatets nøkkel signerer subjektsertifikater»: det er CA-ens private nøkkel. Riktig svar på arket var «ingen».",
-          "«Kompromittert privat nøkkel kan fortsatt signere»: nei, signering er beskyttelse og må stoppe."
+          "«Sertifikatets nøkkel signerer subjektsertifikater» <span class=\"dom dom-feil\">FEIL</span> det er CA-ens private nøkkel. Riktig svar på arket var «ingen».",
+          "«Kompromittert privat nøkkel kan fortsatt signere» <span class=\"dom dom-feil\">FEIL</span> signering er beskyttelse og må stoppe."
         ],
         fig: ["H2024-15", "H2022-6.2"],
         kort: { E: ["H2024-15", "H2022-6.2"], S: ["H2024-16", "H2021-4.3", "H2022-6.1"], G: ["H2021-4.2", "H2021-4.4", "H2022-6.3", "H2022-6.4", "H2023-18", "H2023-19"] } }
@@ -262,7 +262,7 @@
         ],
         feller: [
           "H2024 23 C: bare «nei» ga 0,5 av 3 p. Begrunnelsen (brukeren kontrollerer klienten, proxy) gir resten.",
-          "«Antiviruset fant ingenting, så maskinen er ren»: rootkitets formål er nettopp å skjule seg."
+          "«Antiviruset fant ingenting, så maskinen er ren» <span class=\"dom dom-feil\">FEIL</span> rootkitets formål er nettopp å skjule seg."
         ],
         forklar: ["xss-typer"],
         kort: { E: ["H2025-19"], S: ["H2024-23", "H2025-16"], G: ["H2023-25"] } },
@@ -305,7 +305,7 @@
           "Kryptert: SSH, RDP, HTTPS. Ukryptert: Telnet, HTTP, FTP, ARP."
         ],
         feller: [
-          "«Hele TLS ligger i transportlaget»: kurset deler TLS på to lag.",
+          "«Hele TLS ligger i transportlaget» <span class=\"dom dom-feil\">FEIL</span> kurset deler TLS på to lag.",
           "H2025 22: i figuren står fysisk til venstre og applikasjon til høyre. Les retningen før du drar."
         ],
         fig: ["H2025-22", "H2024-28"],
@@ -325,8 +325,8 @@
           "Fullt TLS 1.3-handtrykk bruker alltid flyktig (EC)DH og gir fremoverhemmelighold (nettverkslysarket s. 20). Statisk RSA-nøkkeltransport er fjernet. Bare gjenopptak med ren forhåndsdelt nøkkel (PSK) mangler det."
         ],
         feller: [
-          "«HSTS beskytter alltid»: ikke første gang, uten preload.",
-          "«Tor gjør trafikken kryptert helt fram»: etter utgangsnoden gjelder bare den krypteringen tjenesten selv bruker."
+          "«HSTS beskytter alltid» <span class=\"dom dom-feil\">FEIL</span> ikke første gang, uten preload.",
+          "«Tor gjør trafikken kryptert helt fram» <span class=\"dom dom-feil\">FEIL</span> etter utgangsnoden gjelder bare den krypteringen tjenesten selv bruker."
         ],
         fig: ["H2022-7.2"],
         forklar: ["ipsec-moduser"],
@@ -391,7 +391,7 @@
           "Lengde slår kompleksitet. Bytt bare ved mistanke om lekkasje."
         ],
         feller: [
-          "«Salt hindrer gjetting av svake passord»: nei, bare forhåndsberegning.",
+          "«Salt hindrer gjetting av svake passord» <span class=\"dom dom-feil\">FEIL</span> bare forhåndsberegning.",
           "«Bytt passord ofte og bruk spesialtegn» er ikke kursets råd."
         ],
         kort: { E: ["H2024-11"], S: ["H2023-27", "H2022-8.1"], G: ["H2021-6.1", "H2023-9"] } },
@@ -411,8 +411,8 @@
           "Kurset bruker FMR og FNMR, ikke FAR og FRR. 1:1 = autentisering, 1:N = identifikasjon."
         ],
         feller: [
-          "«SMS-kode er sterk tofaktor»: SMS er en relativt svak sekundærkanal.",
-          "«Lav FMR betyr robust mot falske fingre»: det er PAD som håndterer presentasjonsangrep."
+          "«SMS-kode er sterk tofaktor» <span class=\"dom dom-feil\">FEIL</span> SMS er en relativt svak sekundærkanal.",
+          "«Lav FMR betyr robust mot falske fingre» <span class=\"dom dom-feil\">FEIL</span> det er PAD som håndterer presentasjonsangrep."
         ],
         fig: ["H2025-25"],
         forklar: ["faktorer", "garantinivaa-stiger"],
@@ -433,8 +433,8 @@
           "Bell-LaPadula: ikke les opp, ikke skriv ned. ABAC kan uttrykke de andre modellene."
         ],
         feller: [
-          "«Autorisering skjer ved innlogging»: kurset sier at det er spesifiseringen i konfigureringsfasen.",
-          "«OAuth er for innlogging»: OAuth gir tilgang, OIDC gir innlogging."
+          "«Autorisering skjer ved innlogging» <span class=\"dom dom-feil\">FEIL</span> kurset sier at det er spesifiseringen i konfigureringsfasen.",
+          "«OAuth er for innlogging» <span class=\"dom dom-feil\">FEIL</span> OAuth gir tilgang, OIDC gir innlogging."
         ],
         fig: ["H2024-31", "H2023-14"],
         forklar: ["entitet-identitet", "rbac-dac"],
@@ -457,8 +457,8 @@
           "ISMS ≈ internkontroll. Ledelsen må forankre det."
         ],
         feller: [
-          "«ISO 27002 kan sertifiseres» eller «NSM-prinsippene er et ISMS»: begge er feil.",
-          "«NSM har fem kategorier som NIST»: NSM har fire."
+          "«ISO 27002 kan sertifiseres» eller «NSM-prinsippene er et ISMS» <span class=\"dom dom-feil\">FEIL</span> ingen av dem stemmer.",
+          "«NSM har fem kategorier som NIST» <span class=\"dom dom-feil\">FEIL</span> NSM har fire."
         ],
         fig: ["H2025-28"],
         forklar: ["csf-nsm", "iso-familie"],
@@ -478,7 +478,7 @@
           "Beslutningspunkt 1 (etter vurdering): er vurderingen god nok? Beslutningspunkt 2 (etter håndtering): er restrisikoen akseptabel? (Kursets figur, eldre 27005. Svar slik på eksamen.)"
         ],
         feller: [
-          "«Kvalitativ risiko = S × K»: med logaritmiske nivåer summeres de.",
+          "«Kvalitativ risiko = S × K» <span class=\"dom dom-feil\">FEIL</span> med logaritmiske nivåer summeres de.",
           "Å blande analyse (beregne nivå) og evaluering (rangere og sammenligne med akseptkriterier)."
         ],
         fig: ["H2024-34", "H2023-38"],
@@ -539,8 +539,8 @@
           "APT: avansert (ressurssterk) og persistent (holder ut over tid)."
         ],
         feller: [
-          "«Trinn 2 er levering»: trinn 2 er bevæpning, så kommer overlevering.",
-          "«ATT&amp;CK er teknisk CTI»: det er taktisk nivå."
+          "«Trinn 2 er levering» <span class=\"dom dom-feil\">FEIL</span> trinn 2 er bevæpning, så kommer overlevering.",
+          "«ATT&amp;CK er teknisk CTI» <span class=\"dom dom-feil\">FEIL</span> det er taktisk nivå."
         ],
         fig: ["H2021-10.1", "H2024-36"],
         forklar: ["ttp-hierarki"],
@@ -559,7 +559,7 @@
           "TPM: lagrer nøkler og målinger. UEFI sikker oppstart: sjekker signaturer i oppstartskjeden."
         ],
         feller: [
-          "«ASLR fjerner bufferoverflyt»: den gjør utnyttelse vanskeligere, men retter ikke feilen.",
+          "«ASLR fjerner bufferoverflyt» <span class=\"dom dom-feil\">FEIL</span> den gjør utnyttelse vanskeligere, men retter ikke feilen.",
           "Å tegne containere med egen gjestekjerne. De deler vertens kjerne."
         ],
         fig: ["H2022-2.4", "H2022-2.5"],
@@ -580,7 +580,7 @@
           "Klassifiserings-IDS kjenner bare klassene den er trent på. Anomalideteksjon (autoenkoder) kan fange det ukjente."
         ],
         feller: [
-          "«Vi bygger en bedre deepfake-detektor»: lysarket kaller deteksjon et i praksis uløselig problem.",
+          "«Vi bygger en bedre deepfake-detektor» <span class=\"dom dom-feil\">FEIL</span> lysarket kaller deteksjon et i praksis uløselig problem.",
           "Chatteboter er begrenset risiko, ikke høy. Sosial skåring er forbudt, ikke høy risiko."
         ],
         kort: { E: [], S: [], G: [] } }

@@ -7,12 +7,12 @@
   <link rel="icon" href="data:,">
   <meta name="description" content="Nøkkelhåndtering og PKI i IN2120: nøkkelens livssyklus og NIST-tilstander, kryptoperioder og kompromitterte nøkler, X.509 og hva signaturen dekker, sertifikatkjede og validering steg for steg, tillitsmodeller og tillitsforvirring, og tilbakekalling – med klikkbar sertifikatkjede, øving og eksamensoppgavene.">
   <script>(function(){try{var d=document.documentElement;var t=localStorage.getItem('in-theme');if(t!=='dark'&&t!=='system')t='light';if(t!=='system')d.setAttribute('data-theme',t);var l=localStorage.getItem('in-level');if(l!=='eli5'&&l!=='teknisk')l='normal';d.setAttribute('data-level',l);}catch(e){document.documentElement.setAttribute('data-theme','light');document.documentElement.setAttribute('data-level','normal');}})();</script>
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261128g">
-  <link rel="stylesheet" href="assets/css/viz.css?v=20261128g">
-  <link rel="stylesheet" href="assets/css/figurer.css?v=20261128g">
-  <link rel="stylesheet" href="assets/css/ovelse.css?v=20261128g">
-  <link rel="stylesheet" href="assets/css/blokk-pki.css?v=20261128g">
-  <link rel="stylesheet" href="assets/css/begrep-tips.css?v=20261128g">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261128h">
+  <link rel="stylesheet" href="assets/css/viz.css?v=20261128h">
+  <link rel="stylesheet" href="assets/css/figurer.css?v=20261128h">
+  <link rel="stylesheet" href="assets/css/ovelse.css?v=20261128h">
+  <link rel="stylesheet" href="assets/css/blokk-pki.css?v=20261128h">
+  <link rel="stylesheet" href="assets/css/begrep-tips.css?v=20261128h">
 </head>
 <body data-page="pki">
   <a class="skip-link" href="#main">Hopp til innhold</a>
@@ -98,9 +98,9 @@
         <details class="grense"><summary>Er en lang nøkkel alltid en trygg nøkkel?</summary>
           <p>Nei. Er tallgeneratoren forutsigbar, kan angriperen lage nøkkelen på nytt, uansett lengde (BSAFE, PKI-lysarket s. 22).</p></details>
         <ul>
-          <li><b>«Slett fila, så er nøkkelen destruert»:</b> nøkkelen må overskrives eller mediet ødelegges (PKI-lysarket s. 26).</li>
-          <li><b>«Samme nøkkel til kryptering og signatur sparer arbeid»:</b> bryter med én nøkkel – én anvendelse (PKI-lysarket s. 12).</li>
-          <li><b>«Kvante knekker AES»:</b> dobbel nøkkellengde holder. Det er RSA, ECC og DH som må byttes ut (PKI-lysarket s. 20).</li>
+          <li><b>«Slett fila, så er nøkkelen destruert»</b> <span class="dom dom-feil">FEIL</span> nøkkelen må overskrives eller mediet ødelegges (PKI-lysarket s. 26).</li>
+          <li><b>«Samme nøkkel til kryptering og signatur sparer arbeid»</b> <span class="dom dom-feil">FEIL</span> bryter med én nøkkel – én anvendelse (PKI-lysarket s. 12).</li>
+          <li><b>«Kvante knekker AES»</b> <span class="dom dom-feil">FEIL</span> dobbel nøkkellengde holder. Det er RSA, ECC og DH som må byttes ut (PKI-lysarket s. 20).</li>
         </ul></div>
 
       <h4 class="ov-h"><span class="ov-tag">Inspera</span> Beskyttelsesbehov</h4>
@@ -192,9 +192,9 @@
         <details class="grense"><summary>Hvorfor ikke så kort kryptoperiode som mulig?</summary>
           <p>Hyppige nøkkelbytter gir arbeid, feil og fare for at data blir utilgjengelige (PKI-lysarket s. 16).</p></details>
         <ul>
-          <li><b>«Kompromittert privat nøkkel kan fortsatt signere»:</b> nei, signering er beskyttelse og må stoppe. Dekryptering kan fortsette (H2021 4.2).</li>
-          <li><b>«Med Bobs private nøkkel kan Alice lese det Bob sender»:</b> nei. Bob krypterer med mottakerens offentlige nøkkel. Alice kan lese det som sendes <i>til</i> Bob (H2022 6.1).</li>
-          <li><b>«Offentlig nøkkel publisert = nytt nøkkelpar»:</b> nei, den skal være offentlig (H2024 12).</li>
+          <li><b>«Kompromittert privat nøkkel kan fortsatt signere»</b> <span class="dom dom-feil">FEIL</span> signering er beskyttelse og må stoppe. Dekryptering kan fortsette (H2021 4.2).</li>
+          <li><b>«Med Bobs private nøkkel kan Alice lese det Bob sender»</b> <span class="dom dom-feil">FEIL</span> Bob krypterer med mottakerens offentlige nøkkel. Alice kan lese det som sendes <i>til</i> Bob (H2022 6.1).</li>
+          <li><b>«Offentlig nøkkel publisert = nytt nøkkelpar»</b> <span class="dom dom-feil">FEIL</span> den skal være offentlig (H2024 12).</li>
           <li><b>H2024 7, del 3:</b> fasiten sier «revokere sin offentlige nøkkel». Se merknaden i «Hva eksamen spør om» øverst i fanen.</li>
         </ul></div>
 
@@ -283,9 +283,9 @@
         <details class="grense"><summary>Må offentlige nøkler distribueres hemmelig?</summary>
           <p>Nei, <i>autentisk</i>. Alle får se dem, men ingen skal kunne bytte dem ut (PKI-lysarket s. 28).</p></details>
         <ul>
-          <li><b>«Sertifikatet inneholder subjektets private nøkkel»:</b> bare den offentlige (H2021 4.4, H2022 6.4).</li>
-          <li><b>«Sertifikatet signeres av sertifikatet eller subjektet»:</b> det signeres med <b>utstederens (CA-ens) private nøkkel</b>.</li>
-          <li><b>«PKI gjør det mulig å utveksle private nøkler»:</b> feil (H2022 6.3). Private nøkler forlater aldri eieren.</li>
+          <li><b>«Sertifikatet inneholder subjektets private nøkkel»</b> <span class="dom dom-feil">FEIL</span> bare den offentlige (H2021 4.4, H2022 6.4).</li>
+          <li><b>«Sertifikatet signeres av sertifikatet eller subjektet»</b> <span class="dom dom-feil">FEIL</span> det signeres med <b>utstederens (CA-ens) private nøkkel</b>.</li>
+          <li><b>«PKI gjør det mulig å utveksle private nøkler»</b> <span class="dom dom-feil">FEIL</span> private nøkler forlater aldri eieren (H2022 6.3).</li>
           <li><b>X.500 eller «X509v3»</b> er ikke godkjent. Godtatt er X.509, x509, x 509 og x-509 (H2023 19).</li>
         </ul></div>
 
@@ -363,10 +363,10 @@
         <details class="grense"><summary>Starter valideringen fra roten eller fra subjektet?</summary>
           <p>Kurset sier fra roten (PKI-lysarket s. 33). Nettleseren <i>finner</i> kjeden fra subjektet og oppover, men tilliten går ovenfra og ned.</p></details>
         <ul>
-          <li><b>«Rotsertifikatet er autentisk fordi det er selvsignert»:</b> selvsignering gir ingen sikkerhet. Tilliten kommer fra distribusjonskanalen (PKI-lysarket s. 36, H2022 6.3).</li>
-          <li><b>«Mellomliggende sertifikat er selvsignert»:</b> det er signert med rot-CA-ens private nøkkel.</li>
-          <li><b>«PKI har signert sertifikatet»:</b> PKI er infrastrukturen, ikke en part som signerer. Det er en distraktor i H2023 18 og H2024 15.</li>
-          <li><b>«Utløpt rot betyr at bare roten er ugyldig»:</b> alt under mister tilliten.</li>
+          <li><b>«Rotsertifikatet er autentisk fordi det er selvsignert»</b> <span class="dom dom-feil">FEIL</span> selvsignering gir ingen sikkerhet. Tilliten kommer fra distribusjonskanalen (PKI-lysarket s. 36, H2022 6.3).</li>
+          <li><b>«Mellomliggende sertifikat er selvsignert»</b> <span class="dom dom-feil">FEIL</span> det er signert med rot-CA-ens private nøkkel.</li>
+          <li><b>«PKI har signert sertifikatet»</b> <span class="dom dom-feil">FEIL</span> PKI er infrastrukturen, ikke en part som signerer. Det er en distraktor i H2023 18 og H2024 15.</li>
+          <li><b>«Utløpt rot betyr at bare roten er ugyldig»</b> <span class="dom dom-feil">FEIL</span> alt under mister tilliten.</li>
         </ul></div>
 
       <h4 class="ov-h"><span class="ov-tag">Inspera</span> Rot, mellomliggende eller subjekt</h4>
@@ -443,10 +443,10 @@
         <details class="grense"><summary>Rammer en kompromittert CA bare sine egne kunder?</summary>
           <p>Nei. Hver rot kan utstede for alle domener, så det svakeste leddet bestemmer (ukesoppgaven om PKI, oppg. 3b).</p></details>
         <ul>
-          <li><b>«Gyldig sertifikat = trygt nettsted»:</b> det gir bare autentisitet (PKI-lysarket s. 43, H2022 6.3).</li>
-          <li><b>«Server-sertifikater gjør spoofing umulig»:</b> falske nettsteder kan ha ekte sertifikater (H2022 6.3).</li>
-          <li><b>«Internett-PKI har én rot-CA»:</b> noen hundre silo-hierarkier (H2022 6.3).</li>
-          <li><b>«Web of trust = Internett-PKI»:</b> web of trust er brukersentrisk PKI (PGP).</li>
+          <li><b>«Gyldig sertifikat = trygt nettsted»</b> <span class="dom dom-feil">FEIL</span> det gir bare autentisitet (PKI-lysarket s. 43, H2022 6.3).</li>
+          <li><b>«Server-sertifikater gjør spoofing umulig»</b> <span class="dom dom-feil">FEIL</span> falske nettsteder kan ha ekte sertifikater (H2022 6.3).</li>
+          <li><b>«Internett-PKI har én rot-CA»</b> <span class="dom dom-feil">FEIL</span> noen hundre silo-hierarkier (H2022 6.3).</li>
+          <li><b>«Web of trust = Internett-PKI»</b> <span class="dom dom-feil">FEIL</span> web of trust er brukersentrisk PKI (PGP).</li>
           <li><b>DigiNotar ble tatt inn igjen?</b>
             <ul>
               <li>Ifølge PKI-lysarket s. 44 ble DigiNotar senere lagt tilbake som rot, med sperring av sertifikater utstedt etter juli 2011.</li>
@@ -528,9 +528,10 @@
         <details class="grense"><summary>Er vanlig OCSP den personvernvennlige løsningen?</summary>
           <p>Nei, tvert imot. Vanlig OCSP lekker hvor du surfer, og stifting / must-staple løser det (ukesoppgaven om PKI, oppg. 9b).</p></details>
         <ul>
-          <li><b>«Revoker den private» / «revoker den offentlige nøkkelen»:</b> formelt er det <b>sertifikatet</b> som tilbakekalles. H2024 7 godtok bare «offentlige» (se fanen <a href="#fane=kryptoperiode">Kryptoperioder</a>).</li>
-          <li><b>«CAA lagres hos CA-en»:</b> den lagres i domenets DNS-record (ukesoppgaven om PKI, oppg. 6b).</li>
-          <li><b>«Must-staple betyr at nettleseren må hente OCSP»:</b> det er tjeneren som må legge ved svaret (ukesoppgaven om PKI, oppg. 6c).</li>
+          <li><b>«Revoker den private nøkkelen»</b> <span class="dom dom-feil">FEIL</span> formelt er det <b>sertifikatet</b> som tilbakekalles, og H2024 7 godtok ikke «private».</li>
+          <li><b>«Revoker den offentlige nøkkelen»</b> <span class="dom dom-riktig">RIKTIG</span> på H2024 7, som godtok bare «offentlige», selv om det formelt er <b>sertifikatet</b> som tilbakekalles (se fanen <a href="#fane=kryptoperiode">Kryptoperioder</a>).</li>
+          <li><b>«CAA lagres hos CA-en»</b> <span class="dom dom-feil">FEIL</span> den lagres i domenets DNS-record (ukesoppgaven om PKI, oppg. 6b).</li>
+          <li><b>«Must-staple betyr at nettleseren må hente OCSP»</b> <span class="dom dom-feil">FEIL</span> det er tjeneren som må legge ved svaret (ukesoppgaven om PKI, oppg. 6c).</li>
           <li>Ukesoppgaven om PKI skriver «OSCP» i O6c. Det er en skrivefeil for OCSP.</li>
         </ul></div>
 
@@ -567,38 +568,38 @@
         kort: "Lerkedal bibliotek har nettstedet bibliotek.lerkedal.no. Sertifikatstien er Fjellvik Root R1 (rot) → Fjellvik TLS CA 2 (mellomliggende CA) → bibliotek.lerkedal.no (subjektsertifikat)." }
     };
   </script>
-  <script src="assets/js/core.js?v=20261128g"></script>
-  <script src="assets/js/symboler.js?v=20261128g"></script>
-  <script src="assets/js/begreper-data.js?v=20261128g"></script>
-  <script src="assets/js/begrep-tips.js?v=20261128g"></script>
-  <script src="assets/js/pseudocode.js?v=20261128g"></script>
-  <script src="assets/js/stepplayer.js?v=20261128g"></script>
-  <script src="assets/js/varline.js?v=20261128g"></script>
-  <script src="assets/js/inspera.js?v=20261128g"></script>
-  <script src="assets/js/dra.js?v=20261128g"></script>
-  <script src="assets/js/ovelse.js?v=20261128g"></script>
-  <script src="assets/js/bank.js?v=20261128g"></script>
-  <script src="assets/js/eksamensbank/h2025.js?v=20261128g"></script>
-  <script src="assets/js/eksamensbank/h2024.js?v=20261128g"></script>
-  <script src="assets/js/eksamensbank/h2023.js?v=20261128g"></script>
-  <script src="assets/js/eksamensbank/h2022.js?v=20261128g"></script>
-  <script src="assets/js/eksamensbank/h2021.js?v=20261128g"></script>
-  <script src="assets/js/eksamensbank/h2020.js?v=20261128g"></script>
-  <script src="assets/js/eksamensbank/h2019.js?v=20261128g"></script>
-  <script src="assets/js/eksamensbank/h2018.js?v=20261128g"></script>
-  <script src="assets/js/blokkvekt.js?v=20261128g"></script>
-  <script src="assets/js/figurer/fig-felles.js?v=20261128g"></script>
-  <script src="assets/js/figurer/fig-h2025.js?v=20261128g"></script>
-  <script src="assets/js/figurer/fig-husk.js?v=20261128g"></script>
-  <script src="assets/js/figurer/forklar-c.js?v=20261128g"></script>
-  <script src="assets/js/figurer/fig-h2024.js?v=20261128g"></script>
-  <script src="assets/js/figurer/fig-h2023.js?v=20261128g"></script>
-  <script src="assets/js/figurer/fig-h2022.js?v=20261128g"></script>
-  <script src="assets/js/figurer/fig-h2021.js?v=20261128g"></script>
-  <script src="assets/js/figurer/fig-h2020.js?v=20261128g"></script>
-  <script src="assets/js/figurer/fig-h2019.js?v=20261128g"></script>
-  <script src="assets/js/figurer/fig-h2018.js?v=20261128g"></script>
-  <script src="assets/js/viz-pki.js?v=20261128g"></script>
+  <script src="assets/js/core.js?v=20261128h"></script>
+  <script src="assets/js/symboler.js?v=20261128h"></script>
+  <script src="assets/js/begreper-data.js?v=20261128h"></script>
+  <script src="assets/js/begrep-tips.js?v=20261128h"></script>
+  <script src="assets/js/pseudocode.js?v=20261128h"></script>
+  <script src="assets/js/stepplayer.js?v=20261128h"></script>
+  <script src="assets/js/varline.js?v=20261128h"></script>
+  <script src="assets/js/inspera.js?v=20261128h"></script>
+  <script src="assets/js/dra.js?v=20261128h"></script>
+  <script src="assets/js/ovelse.js?v=20261128h"></script>
+  <script src="assets/js/bank.js?v=20261128h"></script>
+  <script src="assets/js/eksamensbank/h2025.js?v=20261128h"></script>
+  <script src="assets/js/eksamensbank/h2024.js?v=20261128h"></script>
+  <script src="assets/js/eksamensbank/h2023.js?v=20261128h"></script>
+  <script src="assets/js/eksamensbank/h2022.js?v=20261128h"></script>
+  <script src="assets/js/eksamensbank/h2021.js?v=20261128h"></script>
+  <script src="assets/js/eksamensbank/h2020.js?v=20261128h"></script>
+  <script src="assets/js/eksamensbank/h2019.js?v=20261128h"></script>
+  <script src="assets/js/eksamensbank/h2018.js?v=20261128h"></script>
+  <script src="assets/js/blokkvekt.js?v=20261128h"></script>
+  <script src="assets/js/figurer/fig-felles.js?v=20261128h"></script>
+  <script src="assets/js/figurer/fig-h2025.js?v=20261128h"></script>
+  <script src="assets/js/figurer/fig-husk.js?v=20261128h"></script>
+  <script src="assets/js/figurer/forklar-c.js?v=20261128h"></script>
+  <script src="assets/js/figurer/fig-h2024.js?v=20261128h"></script>
+  <script src="assets/js/figurer/fig-h2023.js?v=20261128h"></script>
+  <script src="assets/js/figurer/fig-h2022.js?v=20261128h"></script>
+  <script src="assets/js/figurer/fig-h2021.js?v=20261128h"></script>
+  <script src="assets/js/figurer/fig-h2020.js?v=20261128h"></script>
+  <script src="assets/js/figurer/fig-h2019.js?v=20261128h"></script>
+  <script src="assets/js/figurer/fig-h2018.js?v=20261128h"></script>
+  <script src="assets/js/viz-pki.js?v=20261128h"></script>
   <script>
   (function () {
     "use strict";

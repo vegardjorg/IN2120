@@ -629,6 +629,10 @@ th.has-tip { text-decoration: underline dotted; text-underline-offset: 3px;
 .callout.sensor .lbl   { color: var(--color-on-tone-warn); }
 .callout.felle    { border-color: var(--color-on-tone-danger);    background: var(--color-tone-danger);  color: var(--color-on-tone-danger); }
 .callout.felle .lbl    { color: var(--color-on-tone-danger); }
+/* FEIL/RIKTIG-merke etter en påstand i fellelister («…» FEIL rettelse). Ordet er signalet, fargen bare forsterker. */
+.dom { display: inline-block; font-size: .72em; font-weight: 700; letter-spacing: .05em; line-height: 1.35; padding: 0 .4em; border-radius: 4px; vertical-align: .1em; margin: 0 .15em; }
+.dom-feil { background: var(--color-on-tone-danger); color: var(--color-tone-danger); }
+.dom-riktig { background: var(--color-on-tone-ok); color: var(--color-tone-ok); }
 .callout code { background: color-mix(in srgb, var(--color-on-surface) 8%, transparent); padding: 1px 4px; border-radius: var(--radius); }
 /* «Husk»-liste: tre eller flere callouts på rad blir én nøytral liste med små merkelapper (IN.huskLists) */
 .husk { margin: .9rem 0; padding: .15rem 0 .15rem .8rem; border-left: 3px solid var(--color-outline); }
