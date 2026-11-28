@@ -263,11 +263,11 @@
     { navn: "Logg C", linjer: [
       ["01:02:10", "192.0.2.77", "kasse1", "feil"], ["01:02:11", "192.0.2.77", "kasse1", "feil"], ["01:02:12", "192.0.2.77", "kasse1", "feil"],
       ["01:02:13", "192.0.2.77", "kasse1", "feil"], ["01:02:14", "192.0.2.77", "kasse1", "ok"], ["01:05:40", "192.0.2.77", "kasse1", "ok"]],
-      svar: 2, hvorfor: "Feil, feil, feil og så ok på samme konto: gjetningen lyktes. Sperr kontoen, bytt passord og sjekk hva den har gjort." },
+      svar: 2, hvorfor: "Feil passord fire ganger og så innlogget på samme konto: gjetningen lyktes. Sperr kontoen, bytt passord og sjekk hva den har gjort." },
     { navn: "Logg D", linjer: [
       ["08:12:44", "10.0.4.21", "anna", "feil"], ["08:12:51", "10.0.4.21", "anna", "ok"], ["09:40:03", "10.0.7.88", "per", "feil"],
       ["09:40:09", "10.0.7.88", "per", "ok"], ["13:05:17", "10.0.2.14", "siri", "feil"], ["13:05:25", "10.0.2.14", "siri", "ok"]],
-      svar: 3, hvorfor: "Spredte enkeltfeil fra ulike interne maskiner i arbeidstiden, hver fulgt av ok: folk som skriver feil." }
+      svar: 3, hvorfor: "Spredte enkeltfeil fra ulike interne maskiner i arbeidstiden, hver fulgt av innlogget: folk som skriver feil." }
   ];
   var MONSTER = ["Gjetting mot én konto", "Passordspraying", "Mulig kompromittert konto", "Vanlig støy"];
 
@@ -312,13 +312,13 @@
       var t = el("table", { class: "an-logg-t" }, [
         el("thead", null, [el("tr", null, ["Tid", "Kilde-IP", "Bruker", "Resultat"].map(function (h) { return el("th", { scope: "col", text: h }); }))]),
         el("tbody", null, g.linjer.map(function (r) {
-          return el("tr", null, r.map(function (c, k) { return el("td", { class: k === 3 ? (c === "ok" ? "an-ok" : "an-feil") : (k < 2 ? "mono" : null), text: c }); }));
+          return el("tr", null, r.map(function (c, k) { return el("td", { class: k === 3 ? (c === "ok" ? "an-ok" : "an-feil") : (k < 2 ? "mono" : null), text: k === 3 ? (c === "ok" ? "innlogget" : "feil passord") : c }); }));
         }))
       ]);
       tw.appendChild(t);
       var c = tell(g.linjer);
       clear(cnt);
-      [["antall brukere", c.brukere], ["forsøk per bruker (maks)", c.maks], ["kilde-IP-er", c.ip], ["ok etter mange feil", c.ok ? "ja" : "nei"]].forEach(function (p) {
+      [["antall brukere", c.brukere], ["forsøk per bruker (maks)", c.maks], ["kilde-IP-er", c.ip], ["innlogget etter mange feil", c.ok ? "ja" : "nei"]].forEach(function (p) {
         cnt.appendChild(el("span", { class: "pill" }, [el("span", { class: "k", text: p[0] + ": " }), String(p[1])]));
       });
       nullstillSvar();

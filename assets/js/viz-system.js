@@ -409,8 +409,10 @@
       res.appendChild(H("div", "sys-chip" + (st.vern.nx ? " pa" : ""), "NX " + (st.vern.nx ? "på (stakken ikke-kjørbar)" : "av")));
       res.appendChild(H("div", "sys-chip" + (st.vern.aslr ? " pa" : ""), "ASLR " + (st.vern.aslr ? "på (stakken på " + hex8(st.base) + ")" : "av (stakken alltid på " + hex8(STAKK_BASE) + ")")));
       {
-        var TXT = { ok: ["ok", "Normal retur til A()"], kanari: ["stopp", "Kanarifugl endret – programmet avsluttes"], krasj: ["stopp", "Feil oppførsel eller krasj"],
-          aslr: ["stopp", "ASLR: hoppet treffer feil minne"], nx: ["stopp", "NX: stakken er ikke-kjørbar"], kapret: ["nei", "Programmet fortsetter i angriperens kode"] };
+        // Grønt = forsvaret virker (normal retur, eller tiltaket stoppet angrepet). Rødt = kapret.
+        // Gult bare for krasj uten tiltak: angriperen styrer ikke hoppet, men programmet rammes.
+        var TXT = { ok: ["ok", "Normal retur til A()"], kanari: ["ok", "Stoppet: kanarifugl endret, programmet avsluttes"], krasj: ["stopp", "Ikke kapret, men feil oppførsel eller krasj"],
+          aslr: ["ok", "Stoppet: ASLR, hoppet treffer feil minne"], nx: ["ok", "Stoppet: NX, stakken er ikke-kjørbar"], kapret: ["nei", "Kapret: programmet fortsetter i angriperens kode"] };
         // Resultatet har plass fra første steg («Retur: ?»), så knappene og tiltakene ikke flytter seg.
         var t = st.res ? TXT[st.res] : ["venter", "Retur: ?"];
         res.appendChild(H("div", "sys-res sys-res-" + t[0], "<b>" + t[1] + "</b>"));
@@ -644,13 +646,15 @@
       // Midten: flyten og TPM-loggen
       var flyt = el("ol", { class: "sys-flyt" });
       var logg = [];
-      var avbrutt = false;
+      var avbrutt = false, kompromittert = false;
       BOOT.forEach(function (b) {
         var st = "ok", merk = "";
         if (avbrutt) st = "gra";
+        else if (kompromittert) st = "";
+        else if (scen === "av" && b.id === "last") { st = "nei"; merk = "Den endrede lasteren kjører uoppdaget av sikker oppstart (TPM-en måler den)"; kompromittert = true; }
         else if (b.id === "verif") {
-          if (scen === "usignert") { st = "nei"; merk = "Feil signatur: ikke signert av noen nøkkel i db → <b>Avbryt oppstart</b>"; avbrutt = true; }
-          else if (scen === "svarteliste") { st = "nei"; merk = "Hashen står i dbx → <b>Avbryt oppstart</b>"; avbrutt = true; }
+          if (scen === "usignert") { st = "ok vern"; merk = "Feil signatur: ikke signert av noen nøkkel i db → <b>Avbrutt: vernet stoppet lasteren</b>"; avbrutt = true; }
+          else if (scen === "svarteliste") { st = "ok vern"; merk = "Hashen står i dbx → <b>Avbrutt: vernet stoppet lasteren</b>"; avbrutt = true; }
           else if (scen === "av") { st = "warn"; merk = "Ingen sjekk: sikker oppstart er slått av"; }
           else merk = "Signaturen stemmer med en nøkkel i db";
         }
@@ -666,7 +670,7 @@
       mid.appendChild(H("div", "sys-k", "TPM-logg (målt oppstart)"));
       var lg = el("div", { class: "sys-logg" });
       if (!logg.length) lg.appendChild(H("span", "sys-note", "Tom."));
-      logg.forEach(function (x) { lg.appendChild(H("span", "sys-hash sys-mono" + (x.endret ? " nei" : " ok"), x.h + "…")); });
+      logg.forEach(function (x) { lg.appendChild(H("span", "sys-hash sys-mono" + (x.endret ? " nei" : " ok"), x.h + "…" + (x.endret ? " endret laster" : ""))); });
       if (stopp) lg.appendChild(H("span", "sys-note", "Resten rekker ikke å skje."));
       mid.appendChild(lg);
       lay.appendChild(mid);
@@ -675,16 +679,17 @@
       hoyre.appendChild(H("div", "sys-k", "BitLocker (forsegling)"));
       var avvik = logg.some(function (x) { return x.endret; });
       if (stopp) hoyre.appendChild(H("div", "sys-laas gra", "– OS-et starter ikke"));
-      else if (avvik) hoyre.appendChild(H("div", "sys-laas nei", "Låst: målingene avviker. Gjenopprettingsnøkkel kreves"));
+      else if (avvik) hoyre.appendChild(H("div", "sys-laas ok", "Låst: avviket ble oppdaget, målingene avviker. Gjenopprettingsnøkkel kreves"));
       else hoyre.appendChild(H("div", "sys-laas ok", "Åpnet: målingene stemmer, disken låses opp"));
       hoyre.appendChild(H("div", "sys-k", "Attestering til kommunens VPN-tjener"));
       if (attest) {
         if (stopp) hoyre.appendChild(H("div", "sys-laas gra", "Maskinen startet ikke, ingen attestering"));
-        else hoyre.appendChild(H("div", "sys-laas " + (avvik ? "nei" : "ok"), avvik ? "Avvist: TPM-signerte målinger avviker fra forventet" : "Godkjent: TPM-signerte målinger stemmer"));
+        else hoyre.appendChild(H("div", "sys-laas ok", avvik ? "Avvist: avviket ble oppdaget, TPM-signerte målinger avviker fra forventet" : "Godkjent: TPM-signerte målinger stemmer"));
       } else hoyre.appendChild(H("div", "sys-note", "Trykk «Attester»."));
       lay.appendChild(hoyre);
 
-      out.className = "sys-out" + (stopp ? " nei" : avvik ? " nei" : " ok");
+      // Grønt når vernet stopper eller alt stemmer; nøytral i «av», der lasteren kjører, men TPM-en avslører den.
+      out.className = "sys-out" + (avvik ? "" : " ok");
       out.innerHTML = {
         normal: "<p>Hvert steg verifiseres mot db, og TPM-en måler hvert steg. Alt stemmer, så BitLocker-nøkkelen frigis.</p>",
         usignert: "<p>Sikker oppstart <b>stopper</b> den usignerte lasteren. TPM-en ville bare ha registrert den. Det er forskjellen mellom de to.</p>",

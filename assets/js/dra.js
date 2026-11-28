@@ -397,7 +397,7 @@
       r.exp.innerHTML = "";
       var v = pick(r.it.explain);
       if (v && v.nodeType) r.exp.appendChild(v);
-      else if (v) r.exp.appendChild(el("div", { class: "qz-exp-txt", html: String(v) }));
+      else if (v) r.exp.appendChild(el("div", { class: "qz-exp-txt", html: IN.domMerk ? IN.domMerk(String(v)) : String(v) }));
       if (IN.symbolTips) IN.symbolTips(r.exp);
     }
 
@@ -488,7 +488,7 @@
         b._xpFilled = true;
         var v = pick(itemById[id].explain);
         b._xp.innerHTML = "";
-        if (v && v.nodeType) b._xp.appendChild(v); else b._xp.innerHTML = String(v);
+        if (v && v.nodeType) b._xp.appendChild(v); else b._xp.innerHTML = IN.domMerk ? IN.domMerk(String(v)) : String(v);
         if (IN.symbolTips) IN.symbolTips(b._xp);
       }
       b._xp.hidden = !xOpen;

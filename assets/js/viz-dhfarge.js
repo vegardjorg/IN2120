@@ -279,7 +279,7 @@
         (x.deler.length > 1 ? " Den er selv en blanding av " + navnListe(x.deler) + "." : "") });
     });
     FASER.push({ k: (N + 1) + " · rør", t: (N + 1) + ". Det røres rundt. Lagene flyter sammen." });
-    FASER.push({ k: "✓ ferdig", t: "Ferdig: <b>" + opt.resultat.under + "</b>. Delene kan ikke skilles ut igjen." });
+    FASER.push({ k: "Ferdig", t: "Ferdig: <b>" + opt.resultat.under + "</b>. Delene kan ikke skilles ut igjen." });
     var SISTE = FASER.length - 1, ROR = N + 1;
 
     var w = el("div", { class: "dhf-anim" + (SMAL ? " smal" : "") });
@@ -324,7 +324,7 @@
     // Fasevelger
     var kn = el("div", { class: "dhf-faser", role: "group", "aria-label": "Faser i blandingen" }), fk = [];
     FASER.forEach(function (f, i) {
-      var kort = i === 0 ? "Tom" : i === SISTE ? "✓" : i === ROR ? "Rør" : String(i);
+      var kort = i === 0 ? "Tom" : i === SISTE ? "Ferdig" : i === ROR ? "Rør" : String(i);
       var b = el("button", { type: "button", class: "dhf-fase", text: SMAL ? kort : f.k, title: f.k, "aria-label": f.k });
       b.addEventListener("click", function () { stopp(); vis(i); });
       fk.push(b); kn.appendChild(b);

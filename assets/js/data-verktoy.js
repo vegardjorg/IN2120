@@ -581,10 +581,10 @@
      eller eksamensfiguren (fig). answer = indeks i valg. */
   var gjett = [
     { id: "g-nmap", q: "Hvilket program har skrevet dette?", tittel: "kari@lab:~", vis: [
-        "Nmap scan report for ██████████", "Host is up (0.0012s latency).", "Not shown: 998 closed tcp ports (reset)",
+        "████ scan report for ██████████", "Host is up (0.0012s latency).", "Not shown: 998 closed tcp ports (reset)",
         "PORT    STATE SERVICE", "22/tcp  open  ssh", "443/tcp open  https"],
       valg: ["Wireshark", "nmap", "Snort", "iptables"], answer: 1, svar: "nmap",
-      hvorfor: "Tabellen PORT / STATE / SERVICE og «Not shown» er nmap. Ordet «Nmap» i første linje ville vært sladdet på eksamen, som i H2025 14." },
+      hvorfor: "Tabellen PORT / STATE / SERVICE og «Not shown» er nmap. Programnavnet i første linje er sladdet her, slik det var på eksamen i H2025 14." },
     { id: "g-wireshark", q: "Hvilket program viser dette?", tittel: "eth0", vis: [
         "No. Time     Source     Destination Protocol Length Info", "41  3.20117  10.0.5.21  10.0.5.20   TELNET   69     Telnet Data ...",
         "42  3.20488  10.0.5.20  10.0.5.21   TCP      66     23 → 50412 [ACK]"],
@@ -606,7 +606,7 @@
     { id: "g-mimikatz", q: "Hva heter programmet i skjermbildet?", fig: "H2024-24",
       valg: ["kiwi", "John the Ripper", "mimikatz", "Hashcat"], answer: 2, svar: "mimikatz",
       hvorfor: "Kommandonavnene privilege::debug og sekurlsa::logonpasswords og blokkene med NTLM-hasher og et Password-felt (verdien er skjult her) kjennetegner mimikatz. H2024 24 sier at Kiwi bruker programmet, så svaret er ikke kiwi. Pentestlysarket s. 45 viser Kiwi som modulen i Metasploit." },
-    { id: "g-unshadow", q: "Hvilket verktøy slår sammen /etc/passwd og /etc/shadow til én fil som et knekkeprogram kan lese?",
+    { id: "g-unshadow", q: "Hvilket verktøy lager én fil som et knekkeprogram kan lese, ut fra de to kontofilene i /etc?",
       valg: ["sudo", "unshadow", "nmap", "Hydra"], answer: 1, svar: "unshadow",
       hvorfor: "unshadow følger med John the Ripper og gjør nettopp dette. Det krever at shadow-fila allerede kan leses, altså root-tilgang." },
     { id: "g-hydra", q: "Et program prøver passord fra en liste mot SSH-innloggingen på en maskin, over nettet. Hvilket av kursets verktøy er det?",

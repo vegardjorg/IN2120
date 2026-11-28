@@ -203,6 +203,20 @@
     return { el: ctrl, get: eff, onChange: function (fn) { listeners.push(fn); return fn; }, setLocal: setLocal };
   };
 
+  /* FEIL/RIKTIG-merke i rettinger: en forklaring som begynner med «Riktig:», «Feil:», «Ikke riktig.»,
+     «Sant:» eller «Usant:» får samme merke som påstandene i fellelistene (.dom i styles.css).
+     «Feil: autentisk domene …» → [FEIL] autentisk domene … Annen tekst returneres uendret. */
+  var DOM_ORD = { "Riktig": ["riktig", "RIKTIG"], "Ikke riktig": ["feil", "FEIL"], "Feil": ["feil", "FEIL"], "Galt": ["feil", "FEIL"],
+    "Sant": ["riktig", "SANT"], "Usant": ["feil", "USANT"] };
+  var DOM_RE = /^(\s*(?:<p>)?\s*)(Ikke riktig|Riktig|Feil|Galt|Usant|Sant)(?:\s*[.:,]|\s+[–—])\s*/;
+  IN.domMerk = function (h) {
+    if (typeof h !== "string") return h;
+    return h.replace(DOM_RE, function (_, pre, ord) {
+      var d = DOM_ORD[ord];
+      return pre + '<span class="dom dom-' + d[0] + '">' + d[1] + "</span> ";
+    });
+  };
+
   /* Nivåstyrt tekstblokk. Følger nivået øverst på siden; egen lokal bryter bare med noSwitch: false.
      variants: { eli5?, normal?, teknisk? } (streng-HTML eller DOM-node). opts: { label, initial, noSwitch } */
   IN.explain = function (host, variants, opts) {
@@ -294,7 +308,7 @@
         b.classList.toggle("on", on);
         b.setAttribute("aria-checked", on ? "true" : "false");
       });
-      var hints = { eli5: "Mest detaljert – hvert steg forklart.", normal: "Balansert forklaring.", teknisk: "Kort og presist, med kjøretid." };
+      var hints = { eli5: "Mest detaljert – hvert steg forklart.", normal: "Balansert forklaring.", teknisk: "Kort og presist, med fagbegreper og detaljer." };
       qs(".level-hint", bar).textContent = hints[id] || "";
     }
     syncButtons(cur);
@@ -607,7 +621,10 @@
        (tekst + alternativer + fasit) sørger for at et gammelt svar bare hentes tilbake når punktet er
        helt uendret (portert fra IN2010-guiden). Lagring uten fingeravtrykk forkastes. */
     function fp(it) {
-      var s = String(it.prompt) + "|" + it.choices.map(function (c) { return String(c.value); }).join(",") + "|" + String(it.key), h = 5381;
+      var vs = it.choices.map(function (c) { return c.value; });
+      // Visningsrekkefølgen kan være stokket (IN.quiz); tallverdier sorteres så fingeravtrykket er stabilt
+      if (vs.every(function (v) { return typeof v === "number"; })) vs = vs.slice().sort(function (a, b) { return a - b; });
+      var s = String(it.prompt) + "|" + vs.map(String).join(",") + "|" + String(it.key), h = 5381;
       for (var i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0;
       return h.toString(36);
     }
@@ -708,7 +725,7 @@
       r.filled = true;
       r.exp.appendChild(el("p", { class: "qz-key", html: "Riktig svar: <b>" + r.it.keyLabel + "</b>" }));
       if (typeof r.it.explain === "function") { var h = el("div"); r.exp.appendChild(h); r.it.explain(h); }
-      else if (r.it.explain) r.exp.appendChild(el("div", { class: "qz-exp-txt", html: r.it.explain }));
+      else if (r.it.explain) r.exp.appendChild(el("div", { class: "qz-exp-txt", html: IN.domMerk(r.it.explain) }));
       if (r.it.src) r.exp.appendChild(kildeLineEl(r.it.src));
       IN.symbolTips(r.exp);
     }
@@ -844,6 +861,12 @@
                    kilde?: { ref, egneOrd } | [...] (kildelinje under forklaringen, se kildeRefs) }]
      opts: { id?, pager?: én om gangen med prikker, inline?: alternativene på rad, cls? }
      Fremdrift: quiz:<side>:<id>. Svar lagres i in2120:quiz:<side>:<id> når quizen har id. */
+  // Stokker visningsrekkefølgen; value er fortsatt opprinnelig indeks (lagring og fasit uendret)
+  function stokk(arr, on) {
+    if (!on) return arr;
+    for (var i = arr.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = arr[i]; arr[i] = arr[j]; arr[j] = t; }
+    return arr;
+  }
   IN.quiz = function (host, questions, opts) {
     if (typeof host === "string") host = qs(host);
     if (!host || !questions || !questions.length) return;
@@ -860,7 +883,7 @@
       if (item && item.sitat) delete item.sitat;
       var alt = item.godta ? [].concat(item.godta).filter(function (x) { return x !== item.answer; }) : null;
       return { id: i, prompt: item.q, render: item.render || null, explain: item.explain || "", src: kildeRefs(item.kilde),
-        choices: item.options.map(function (opt, oi) { return { label: opt, value: oi }; }),
+        choices: stokk(item.options.map(function (opt, oi) { return { label: opt, value: oi }; }), opts.shuffle !== false && !item.fast),
         key: item.answer, alt: alt && alt.length ? alt : null,
         keyLabel: item.options[item.answer] + (alt && alt.length ? " (også godtatt: " + alt.map(function (x) { return item.options[x]; }).join(", ") + ")" : "") };
     });

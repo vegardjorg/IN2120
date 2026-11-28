@@ -556,8 +556,8 @@
           var hP = f ? f.hEndret : RSA.h, ver = verOf(S1), ok = ver === hP;
           out.innerHTML = "<p class=\"mono\">Ver(S, " + K("CA", "pub") + ") = " + S1 + "<sup>" + RSA.e + "</sup> mod " + RSA.n + " = " + ver + "</p>" +
             "<p class=\"mono\">H′ = Hash(Rec′) = " + hP + (f ? " <span class=\"muted\">(" + f.navn + " er endret)</span>" : "") + "</p>" +
-            "<p class=\"" + (ok ? "ok" : "nei") + "\"><b>" + ver + (ok ? " = " : " ≠ ") + hP + "</b>: " +
-            (ok ? "sertifikatet godtas ✓. Ingen felt er endret." : "sertifikatet avvises ✗. Signaturen dekker " + f.navn + ", så endringen avsløres.") + "</p>";
+            "<p class=\"ok\"><b>" + ver + (ok ? " = " : " ≠ ") + hP + "</b>: " +
+            (ok ? "sertifikatet godtas. Ingen felt er endret." : "endringen avsløres: sertifikatet avvises. Signaturen dekker " + f.navn + ".") + "</p>";
         }
         val.appendChild(out);
       }
@@ -785,7 +785,7 @@
         var ks = kortState(k, S2, ff);
         var kort = el("button", { type: "button", class: "pki-card " + ks + (st.valgt === k ? " valgt" : ""), "aria-pressed": st.valgt === k ? "true" : "false",
           onclick: function () { st.valgt = k; paint(); } });
-        var tag = ks === "ok" ? "✓" : ks === "bad" ? "✗" : ks === "grey" ? "arver ingen tillit" : "";
+        var tag = ks === "ok" ? "stemmer" : ks === "bad" ? "feiler" : ks === "grey" ? "arver ingen tillit" : "";
         kort.innerHTML = "<span class=\"pki-card-r\">" + c.rolle + (tag ? " · <b>" + tag + "</b>" : "") + "</span>" +
           "<span class=\"pki-card-s\">" + c.subject + "</span>" +
           "<span class=\"pki-card-m\">Issuer: " + c.issuer + (k === 0 && c.issuer === c.subject ? " (selvsignert)" : "") + "</span>" +
@@ -804,9 +804,10 @@
         var cls = "", ikon = "·", tekst = "";
         if (i < st.pos) {
           if (s.skip) { cls = "skip"; ikon = "–"; tekst = s.ja; }
+          else if (st.force && ff >= 0 && i > ff && s.ok) { cls = "grey"; ikon = "·"; tekst = s.ja + " <span class=\"muted small\">(tvunget videre: stemmer isolert, men arver ingen tillit)</span>"; }
           else if (s.ok) { cls = "ok"; ikon = "✓"; tekst = s.ja; }
           else { cls = "bad"; ikon = "✗"; tekst = s.nei; }
-          if (st.force && ff >= 0 && i > ff) tekst += " <span class=\"muted small\">(tvunget videre: tilliten er allerede brutt)</span>";
+          if (st.force && ff >= 0 && i > ff && !s.ok) tekst += " <span class=\"muted small\">(tvunget videre: tilliten er allerede brutt)</span>";
         } else if (stoppet) { cls = "grey"; ikon = "·"; tekst = "arver ingen tillit"; }
         var li = el("li", { class: "pki-step " + cls + (st.gjett === i ? " gjett" : "") });
         var hode = "<span class=\"pki-ikon\" aria-hidden=\"true\">" + ikon + "</span><span class=\"pki-snr\">Steg " + s.id + "</span> " + s.q;
@@ -837,7 +838,8 @@
         if (st.scen === "feil-utsteder" && !st.force) h += "<p class=\"small muted\">Prøv «Tving videre»: også steg 6 feiler, fordi signaturen er laget med en annen privat nøkkel.</p>";
       } else if (ferdig) {
         h = st.scen === "phishing" && D.url === "bibliotek-lerkedal.no"
-          ? "<p class=\"ok\"><b>Alle steg er grønne for bibliotek-lerkedal.no.</b> Sertifikatet er ekte og gyldig for <i>det</i> domenet. Men det er ikke biblioteket: domenenavnet er autentisk, nettstedet er upålitelig. Det er tillitsforvirring, og bare en bruker som kjenner det riktige navnet, kan oppdage det (fane 5).</p>"
+          ? "<p class=\"ok\"><b>Valideringen: alle steg stemmer for bibliotek-lerkedal.no.</b> Sertifikatet er ekte og gyldig for <i>det</i> domenet.</p>" +
+            "<p class=\"nei\"><b>Men: feil nettsted (phishing).</b> Det er ikke biblioteket: domenenavnet er autentisk, nettstedet er upålitelig. Det er tillitsforvirring, og bare en bruker som kjenner det riktige navnet, kan oppdage det (fane 5).</p>"
           : "<p class=\"ok\"><b>Alle steg er grønne.</b> Domenenavnet er autentisk. Det sier ingenting om hvorvidt nettstedet er pålitelig.</p>";
         var rev = D.certs.some(function (c) { return c.revoked && dnum(c.revoked.dato) <= dnum(D.date); });
         if (st.m === "ingen" && rev) h += "<p class=\"nei\"><b>Alt ble grønt selv om et sertifikat er tilbakekalt.</b> Derfor trengs revokeringssjekk.</p>";
@@ -852,7 +854,7 @@
       var issOk = over ? c.issuer === over.subject : c.issuer === c.subject;
       var rader = [
         ["Version", "3"], ["Serial Number", c.serial], ["Algorithm Identifier", c.sigalg],
-        ["Issuer", c.issuer + " <span class=\"small " + (issOk ? "ok" : "nei") + "\">" + (over ? (issOk ? "= Subject i kortet over ✓" : "≠ Subject i kortet over («" + over.subject + "») ✗") : (issOk ? "= Subject: selvsignert" : "")) + "</span>", "iss"],
+        ["Issuer", c.issuer + " <span class=\"small\">" + (over ? (issOk ? "= Subject i kortet over (passer)" : "≠ Subject i kortet over («" + over.subject + "»): passer ikke") : (issOk ? "= Subject: selvsignert" : "")) + "</span>", "iss"],
         ["Subject", c.subject + " · " + c.alg + " (offentlig nøkkel)", "sub"],
         ["Validity", fmt(c.from) + "–" + fmt(c.to), "val"],
         ["Extensions", "CA = " + (c.ca ? "true" : "false") + (st.valgt === 2 ? " · SAN " + c.subject + " · keyUsage digitalSignature" : " · keyUsage keyCertSign")],

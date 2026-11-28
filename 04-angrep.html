@@ -7,12 +7,12 @@
   <link rel="icon" href="data:,">
   <meta name="description" content="Angrepsvektorer, skadevare og pentesting i IN2120, sett fra forsvareren: trusselaktører, phishingtypene, skadevaretypene, leveransekjede og andre vektorer, pentestens stadier og boksfarger, straffeloven § 204, SQL-injeksjon som kode mot data, OSINT, sudo og logganalyse – med øving og eksamensoppgavene.">
   <script>(function(){try{var d=document.documentElement;var t=localStorage.getItem('in-theme');if(t!=='dark'&&t!=='system')t='light';if(t!=='system')d.setAttribute('data-theme',t);var l=localStorage.getItem('in-level');if(l!=='eli5'&&l!=='teknisk')l='normal';d.setAttribute('data-level',l);}catch(e){document.documentElement.setAttribute('data-theme','light');document.documentElement.setAttribute('data-level','normal');}})();</script>
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261128h">
-  <link rel="stylesheet" href="assets/css/viz.css?v=20261128h">
-  <link rel="stylesheet" href="assets/css/figurer.css?v=20261128h">
-  <link rel="stylesheet" href="assets/css/ovelse.css?v=20261128h">
-  <link rel="stylesheet" href="assets/css/blokk-angrep.css?v=20261128h">
-  <link rel="stylesheet" href="assets/css/begrep-tips.css?v=20261128h">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261128j">
+  <link rel="stylesheet" href="assets/css/viz.css?v=20261128j">
+  <link rel="stylesheet" href="assets/css/figurer.css?v=20261128j">
+  <link rel="stylesheet" href="assets/css/ovelse.css?v=20261128j">
+  <link rel="stylesheet" href="assets/css/blokk-angrep.css?v=20261128j">
+  <link rel="stylesheet" href="assets/css/begrep-tips.css?v=20261128j">
 </head>
 <body data-page="angrep">
   <a class="skip-link" href="#main">Hopp til innhold</a>
@@ -240,7 +240,7 @@
           <li><a href="#fane=eksamen&amp;oppg=o-H2021-2_5">H2021 2.5</a>: virus, orm, trojaner, drive-by.</li>
           <li><a href="#fane=eksamen&amp;oppg=o-H2022-3_5">H2022 3.5</a>: løsepengevirus og SHA-256.</li>
           <li><a href="#fane=eksamen&amp;oppg=o-H2021-2_4">H2021 2.4</a>: tiltak mot løsepengevirus.</li>
-          <li><a href="#fane=eksamen&amp;oppg=o-H2023-25">H2023 25</a> og <a href="#fane=eksamen&amp;oppg=o-H2024-22">H2024 22</a>: dra-og-slipp med trojaner, kryptoutvinningsbott, injeksjon og rootkit.</li>
+          <li><a href="#fane=eksamen&amp;oppg=o-H2023-25">H2023 25</a> og <a href="#fane=eksamen&amp;oppg=o-H2024-22">H2024 22</a>: dra-og-slipp. H2023 25 har SQL-injeksjon, kommandoinjeksjon og rootkit. H2024 22 har trojaner, kryptoutvinningsbott, kommandoinjeksjon og rootkit.</li>
         </ul>
         <p class="small">Merkene: <span class="tag tag-kjerne">kommer ofte</span> = spurt om de fleste år, <span class="tag">eksamensbasert</span> = spurt om minst én gang, <span class="tag tag-fordyp">Fordypning, ikke nødvendig til eksamen</span> = ikke spurt om.</p></div>
 
@@ -337,7 +337,7 @@
       <div class="callout snarvei"><span class="lbl">Hva eksamen spør om</span>
         <p><span class="tag">eksamensbasert</span> Spurt om i H2021 og H2022, og XSS i eldre sett:</p>
         <ul>
-          <li><a href="#fane=eksamen&amp;oppg=o-H2022-3_6">H2022 3.6</a>: angrepsvektor for hvert angrep (drive-by, automatisk spredning, phishing, XSS).</li>
+          <li><a href="#fane=eksamen&amp;oppg=o-H2022-3_6">H2022 3.6</a>: velg angrepsvektor for fire angrep (nettside som sprer skadevare, dataorm, XSS og keylogger). Svarene er drive-by, automatisk spredning, drive-by og phishing.</li>
           <li><a href="#fane=eksamen&amp;oppg=o-H2021-2_3">H2021 2.3</a>: leveransekjedeangrep, sant eller usant. Nøkkelen er trolig to-trinnsdefinisjonen.</li>
           <li><a href="#fane=eksamen&amp;oppg=o-H2021-2_2">H2021 2.2</a>: sidekanal, skjult kanal eller mann-i-midten.</li>
           <li><a href="#fane=eksamen&amp;oppg=o-H2021-2_4">H2021 2.4</a>: tiltak mot løsepengevirus for tap av data og personvern.</li>
@@ -840,39 +840,39 @@
         kort: "Et bakeri med nettbutikk, kassasystemer, kontornett og en utviklingsavdeling for oppskrifter. Jonas jobber i regnskap." }
     };
   </script>
-  <script src="assets/js/core.js?v=20261128h"></script>
-  <script src="assets/js/symboler.js?v=20261128h"></script>
-  <script src="assets/js/begreper-data.js?v=20261128h"></script>
-  <script src="assets/js/begrep-tips.js?v=20261128h"></script>
-  <script src="assets/js/pseudocode.js?v=20261128h"></script>
-  <script src="assets/js/stepplayer.js?v=20261128h"></script>
-  <script src="assets/js/varline.js?v=20261128h"></script>
-  <script src="assets/js/inspera.js?v=20261128h"></script>
-  <script src="assets/js/dra.js?v=20261128h"></script>
-  <script src="assets/js/ovelse.js?v=20261128h"></script>
-  <script src="assets/js/bank.js?v=20261128h"></script>
-  <script src="assets/js/eksamensbank/h2025.js?v=20261128h"></script>
-  <script src="assets/js/eksamensbank/h2024.js?v=20261128h"></script>
-  <script src="assets/js/eksamensbank/h2023.js?v=20261128h"></script>
-  <script src="assets/js/eksamensbank/h2022.js?v=20261128h"></script>
-  <script src="assets/js/eksamensbank/h2021.js?v=20261128h"></script>
-  <script src="assets/js/eksamensbank/h2020.js?v=20261128h"></script>
-  <script src="assets/js/eksamensbank/h2019.js?v=20261128h"></script>
-  <script src="assets/js/eksamensbank/h2018.js?v=20261128h"></script>
-  <script src="assets/js/blokkvekt.js?v=20261128h"></script>
-  <script src="assets/js/figurer/fig-felles.js?v=20261128h"></script>
-  <script src="assets/js/figurer/fig-h2025.js?v=20261128h"></script>
-  <script src="assets/js/figurer/fig-husk.js?v=20261128h"></script>
-  <script src="assets/js/figurer/forklar-a.js?v=20261128h"></script>
-  <script src="assets/js/figurer/forklar-c.js?v=20261128h"></script>
-  <script src="assets/js/figurer/fig-h2024.js?v=20261128h"></script>
-  <script src="assets/js/figurer/fig-h2023.js?v=20261128h"></script>
-  <script src="assets/js/figurer/fig-h2022.js?v=20261128h"></script>
-  <script src="assets/js/figurer/fig-h2021.js?v=20261128h"></script>
-  <script src="assets/js/figurer/fig-h2020.js?v=20261128h"></script>
-  <script src="assets/js/figurer/fig-h2019.js?v=20261128h"></script>
-  <script src="assets/js/figurer/fig-h2018.js?v=20261128h"></script>
-  <script src="assets/js/viz-angrep.js?v=20261128h"></script>
+  <script src="assets/js/core.js?v=20261128j"></script>
+  <script src="assets/js/symboler.js?v=20261128j"></script>
+  <script src="assets/js/begreper-data.js?v=20261128j"></script>
+  <script src="assets/js/begrep-tips.js?v=20261128j"></script>
+  <script src="assets/js/pseudocode.js?v=20261128j"></script>
+  <script src="assets/js/stepplayer.js?v=20261128j"></script>
+  <script src="assets/js/varline.js?v=20261128j"></script>
+  <script src="assets/js/inspera.js?v=20261128j"></script>
+  <script src="assets/js/dra.js?v=20261128j"></script>
+  <script src="assets/js/ovelse.js?v=20261128j"></script>
+  <script src="assets/js/bank.js?v=20261128j"></script>
+  <script src="assets/js/eksamensbank/h2025.js?v=20261128j"></script>
+  <script src="assets/js/eksamensbank/h2024.js?v=20261128j"></script>
+  <script src="assets/js/eksamensbank/h2023.js?v=20261128j"></script>
+  <script src="assets/js/eksamensbank/h2022.js?v=20261128j"></script>
+  <script src="assets/js/eksamensbank/h2021.js?v=20261128j"></script>
+  <script src="assets/js/eksamensbank/h2020.js?v=20261128j"></script>
+  <script src="assets/js/eksamensbank/h2019.js?v=20261128j"></script>
+  <script src="assets/js/eksamensbank/h2018.js?v=20261128j"></script>
+  <script src="assets/js/blokkvekt.js?v=20261128j"></script>
+  <script src="assets/js/figurer/fig-felles.js?v=20261128j"></script>
+  <script src="assets/js/figurer/fig-h2025.js?v=20261128j"></script>
+  <script src="assets/js/figurer/fig-husk.js?v=20261128j"></script>
+  <script src="assets/js/figurer/forklar-a.js?v=20261128j"></script>
+  <script src="assets/js/figurer/forklar-c.js?v=20261128j"></script>
+  <script src="assets/js/figurer/fig-h2024.js?v=20261128j"></script>
+  <script src="assets/js/figurer/fig-h2023.js?v=20261128j"></script>
+  <script src="assets/js/figurer/fig-h2022.js?v=20261128j"></script>
+  <script src="assets/js/figurer/fig-h2021.js?v=20261128j"></script>
+  <script src="assets/js/figurer/fig-h2020.js?v=20261128j"></script>
+  <script src="assets/js/figurer/fig-h2019.js?v=20261128j"></script>
+  <script src="assets/js/figurer/fig-h2018.js?v=20261128j"></script>
+  <script src="assets/js/viz-angrep.js?v=20261128j"></script>
   <script>
   (function () {
     "use strict";
@@ -1006,7 +1006,7 @@
           explain: "<code>&amp;&amp;</code> lenker en ekstra kommando i skallet." }
       ],
       osint: [
-        { q: "Hva står OSINT for?", options: ["Open Source Internet", "Open Source Intelligence", "Online Security Intelligence", "Open System Integration"], answer: 1,
+        { q: "Hva står <span data-bt-off>OSINT</span> for?", options: ["Open Source Internet", "Open Source Intelligence", "Online Security Intelligence", "Open System Integration"], answer: 1,
           explain: "Open Source Intelligence: etterretning fra åpne kilder som nettsider, sosiale medier og offentlige registre. «Open source» betyr her åpent tilgjengelig, ikke åpen kildekode." },
         { q: "En angriper vil vite hvilke systemer en kommune har lyst ut anbud på. Hvilken åpen kilde passer best?", options: ["Brønnøysund", "Doffin", "RIPE", "Altinn"], answer: 1,
           explain: "Doffin er databasen for offentlige anskaffelser og viser hva offentlige virksomheter skal kjøpe. Det er OSINT (pentestlysarket s. 18). Brønnøysundregistrene viser foretaksopplysninger, RIPE viser IP-adresseområder, og Altinn er innloggede skjematjenester." },
@@ -1174,7 +1174,7 @@
           deler: [
             { del: "A)", poeng: 1.5, sporsmal: "<p>Nevn tre ting en pentestavtale bør inneholde.</p>", grense: "én linje per punkt" },
             { del: "B)", poeng: 1.5, sporsmal: "<p>Forklar hvorfor tillatelse fra IT-ansvarlig alene kan være utilstrekkelig.</p>", grense: "maks tre setninger" } ] } },
-      { key: "ov-angrep-7", title: "Injeksjon eller rootkit?", opphav: { type: "egen", variantAv: ["H2023-25", "H2024-22"], kilder: ["pentestlysarket s. 30"] },
+      { key: "ov-angrep-7", title: "Gjenkjenn typen", opphav: { type: "egen", variantAv: ["H2023-25", "H2024-22"], kilder: ["pentestlysarket s. 30"] },
         inspera: { type: "D", regelTekst: "Poeng: 1 for hvert riktig, −1 for hver feil; maks 3; minimum 0.",
           regel: { riktig: 1, feil: -1, blankt: 0, min: 0, maks: 3 },
           tekst: "<p>Strengen «kari' or 7 &gt; 2» i et innloggingsfelt: {0}<br>Strengen «rapport.pdf &amp;&amp; whoami» i et filnavnfelt: {1}<br>Program som skjuler bestemte prosesser og filer: {2}</p>",

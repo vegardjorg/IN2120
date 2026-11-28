@@ -302,7 +302,7 @@
       add(bitRow("M′", s.M2), s.two);
       add(bitRow("C′ = M′ ⊕ K", s.C2, { cls: "res", strike: s.x }), s.two);
       add(el("hr", { class: "kr-sep" }), s.x);
-      add(bitRow("C ⊕ C′", bits(pb(s.C) ^ pb(s.C2)), { cls: "bad" }), s.x);
+      add(bitRow("C ⊕ C′", bits(pb(s.C) ^ pb(s.C2)), { cls: "bad", note: "Eve regner dette uten K" }), s.x);
       add(bitRow("M ⊕ M′", bits(pb(s.M) ^ pb(s.M2)), { cls: "bad", note: "samme: nøkkelen er borte" }), s.done);
     }
     stage.appendChild(box);
@@ -956,9 +956,9 @@
         { act: 0, t: "MAC = " + hashTxt(M), why: "Alice regner MAC-en av M = " + bits(M) + " med nøkkelen." },
         { from: 0, to: 1, t: "(" + bits(M) + ", " + bits(mac) + ")", why: "Meldingen går i klartekst sammen med MAC-en. Mallory fanger den opp." },
         { act: 1, t: "Endrer M til " + bits(M2) + ". Kan ikke lage ny MAC uten K, så hun lar " + bits(mac) + " stå.", cls: "bad", why: "Uten K kan Mallory ikke regne en gyldig MAC for den nye meldingen." },
-        { from: 1, to: 2, t: "(" + bits(M2) + ", " + bits(mac) + ")", cls: "bad", why: "Bob mottar M′ = " + bits(M2) + "." },
+        { from: 1, to: 2, t: "(" + bits(M2) + ", " + bits(mac) + ") (endret)", cls: "bad", why: "Bob mottar M′ = " + bits(M2) + "." },
         { act: 2, t: "MAC′ = " + hashTxt(M2), why: "Bob regner MAC′ = Hash(M′, K) med sin kopi av nøkkelen." },
-        { act: 2, t: bits(mac) + " ≠ " + bits(mac2) + " ✗ korrupt melding", cls: "bad",
+        { act: 2, t: bits(mac) + " ≠ " + bits(mac2) + ": endring oppdaget, Bob forkaster", cls: "ok",
           spor: { sporsmal: "Bob fikk MAC = " + bits(mac) + " og regnet MAC′ av den endrede meldingen. Hva gjør han?", valg: ["Godtar meldingen", "Forkaster den som korrupt"], fasit: 1,
             forklaring: "MAC′ = " + bits(mac2) + " ≠ " + bits(mac) + ". Uten K kunne ikke Mallory lage en MAC som passer til den nye meldingen." },
           why: "MAC ≠ MAC′, så Bob forkaster meldingen. (Lekechifferet kan regnes baklengs; en ekte MAC kan ikke det.)" }
@@ -1127,14 +1127,14 @@
       { act: [0, 1, 2], t: [pub, pub, pub], why: "Offentlige parametere." },
       { act: [0, 1, 2], t: ["Velger a = " + a, "Velger e = " + e, "Velger b = " + b], why: "Mallory sitter mellom Alice og Bob og har sitt eget hemmelige tall e." },
       { from: 0, to: 1, t: "g<sup>a</sup> = " + A, why: "Alice sender g<sup>a</sup> mod p = " + A + ", men Mallory fanger den opp." },
-      { from: 1, to: 2, t: "g<sup>e</sup> = " + E, cls: "bad", why: "Mallory sender sin egen g<sup>e</sup> mod p = " + E + " videre til Bob, som tror den er fra Alice." },
+      { from: 1, to: 2, t: "g<sup>e</sup> = " + E + " (fra Mallory)", cls: "bad", why: "Mallory sender sin egen g<sup>e</sup> mod p = " + E + " videre til Bob, som tror den er fra Alice." },
       { from: 2, to: 1, t: "g<sup>b</sup> = " + Bv, why: "Bob svarer med g<sup>b</sup> mod p = " + Bv + "." },
-      { from: 1, to: 0, t: "g<sup>e</sup> = " + E, cls: "bad", why: "Alice får også Mallorys verdi." },
-      { act: [0, 1], t: ["Nøkkel = " + E + sup(a) + " mod " + p + " = <b>" + KA2 + "</b>", "Med Alice: " + A + sup(e) + " mod " + p + " = <b>" + KM1 + "</b>"], cls: "bad",
+      { from: 1, to: 0, t: "g<sup>e</sup> = " + E + " (fra Mallory)", cls: "bad", why: "Alice får også Mallorys verdi." },
+      { act: [0, 1], t: ["Nøkkel = " + E + sup(a) + " mod " + p + " = <b>" + KA2 + "</b> (delt med Mallory)", "Med Alice: " + A + sup(e) + " mod " + p + " = <b>" + KM1 + "</b>"], cls: "bad",
         spor: { sporsmal: "Alice tror " + E + " kom fra Bob. Hvem deler hun nøkkelen " + E + "<sup>" + a + "</sup> mod " + p + " med?", valg: ["Bob", "Mallory", "Både Bob og Mallory"], fasit: 1,
           forklaring: "Verdien " + E + " er g<sup>e</sup> fra Mallory, så Alice og Mallory får samme nøkkel. DH alene sier ikke hvem man snakker med." },
         why: "Alice og Mallory får samme nøkkel " + KA2 + "." },
-      { act: [1, 2], t: ["Med Bob: " + Bv + sup(e) + " mod " + p + " = <b>" + KM2 + "</b>", "Nøkkel = " + E + sup(b) + " mod " + p + " = <b>" + KB2 + "</b>"], cls: "bad", why: "Bob og Mallory får samme nøkkel " + KB2 + "." }
+      { act: [1, 2], t: ["Med Bob: " + Bv + sup(e) + " mod " + p + " = <b>" + KM2 + "</b>", "Nøkkel = " + E + sup(b) + " mod " + p + " = <b>" + KB2 + "</b> (delt med Mallory)"], cls: "bad", why: "Bob og Mallory får samme nøkkel " + KB2 + "." }
     ];
     if (!sign) {
       rows.push({ act: 1, t: "Har to nøkler (" + KM1 + " og " + KM2 + "): dekrypterer, leser og krypterer på nytt", cls: "bad", why: "Mann-i-midten: DH alene autentiserer ingen. Mallory kan lese og endre alt uten at Alice eller Bob merker det." });
@@ -1143,7 +1143,7 @@
     rows.push({ from: 0, to: 1, t: "S<sup>A</sup> = Sig(" + KA2 + ", " + KPRIV("A") + ")", why: "Autentisert DH: Alice signerer nøkkelen sin med sin private nøkkel." });
     rows.push({ act: 1, t: "Kan ikke lage Sig(" + KB2 + ", " + KPRIV("A") + ") uten Alices private nøkkel", why: "Mallory kan bare videresende Alices signatur uendret." });
     rows.push({ from: 1, to: 2, t: "S<sup>A</sup> (gjelder " + KA2 + ")", why: "Bob får signaturen." });
-    rows.push({ act: 2, t: "Ver(S<sup>A</sup>, " + KPUB("A") + ") gir " + KA2 + ", men min nøkkel er " + KB2 + ": " + (KA2 === KB2 ? "like" : "✗ avvis"), cls: KA2 === KB2 ? "" : "ok", why: KA2 === KB2 ? "Med disse tallene ble nøklene tilfeldigvis like. Prøv en annen e." : "Signaturen passer ikke med Bobs nøkkel. Bob avbryter, og angrepet er avslørt." });
+    rows.push({ act: 2, t: "Ver(S<sup>A</sup>, " + KPUB("A") + ") gir " + KA2 + ", men min nøkkel er " + KB2 + ": " + (KA2 === KB2 ? "like" : "ulike: endring oppdaget, Bob avviser"), cls: KA2 === KB2 ? "" : "ok", why: KA2 === KB2 ? "Med disse tallene ble nøklene tilfeldigvis like. Prøv en annen e." : "Signaturen passer ikke med Bobs nøkkel. Bob avbryter, og angrepet er avslørt." });
     return seqSteps(["Alice", "Mallory", "Bob"], rows, "Mallory prøver igjen, men nå signerer Alice DH-nøkkelen (Bob gjør det samme motsatt vei).");
   };
   KR.dh = function (host) {
@@ -1170,21 +1170,21 @@
       return seqSteps(["Alice", "Mallory", "Bob"], start.concat([
         { from: 0, to: 1, t: "(M, S)", why: "Mallory fanger opp meldingen." },
         { act: 1, t: "Endrer til M′ = «" + M2 + "», beholder S", cls: "bad", why: "Uten Alices private nøkkel kan hun ikke lage ny S." },
-        { from: 1, to: 2, t: "(M′, S)", cls: "bad", why: "Bob mottar den endrede meldingen." },
+        { from: 1, to: 2, t: "(M′, S) (endret)", cls: "bad", why: "Bob mottar den endrede meldingen." },
         { act: 2, t: "H = Ver(S, " + KPUB("A") + ") = " + H, why: "Bob henter H ut av signaturen med Alices offentlige nøkkel." },
         { act: 2, t: "H′ = Hash(M′) = " + h(M2), why: "Bob hasher meldingen han fikk." },
-        { act: 2, t: "H ≠ H′ ✗ avvis", cls: "bad", why: "Hashene er ulike, så meldingen er endret. Signaturen beskytter integriteten." }
+        { act: 2, t: "H ≠ H′: endring oppdaget, Bob avviser", cls: "ok", why: "Hashene er ulike, så meldingen er endret. Signaturen beskytter integriteten." }
       ]), "Mallory endrer beløpet underveis.");
     }
     if (v === "nokkel") {
       var Hm = h(M2);
       return seqSteps(["Alice", "Mallory", "Bob"], [
         { act: 1, t: "Lager eget nøkkelpar " + KPRIV("M") + ", " + KPUB("M"), why: "Mallory vil utgi seg for Alice." },
-        { from: 1, to: 2, t: "«Her er Alices offentlige nøkkel»: " + KPUB("M"), cls: "bad", why: "Uten PKI har Bob ingen måte å vite hvem nøkkelen egentlig tilhører." },
+        { from: 1, to: 2, t: "«Her er Alices offentlige nøkkel»: " + KPUB("M") + " (egentlig Mallorys)", cls: "bad", why: "Uten PKI har Bob ingen måte å vite hvem nøkkelen egentlig tilhører." },
         { act: 1, t: "S = Sig(Hash(M′), " + KPRIV("M") + "), M′ = «" + M2 + "»", why: "Mallory signerer sin egen melding med sin egen private nøkkel." },
-        { from: 1, to: 2, t: "(M′, S)", cls: "bad", why: "Sendes som om den var fra Alice." },
-        { act: 2, t: "Ver(S, " + KPUB("M") + ") = " + Hm + " = Hash(M′) ✓", cls: "bad", why: "Regnestykket stemmer, men Bob har verifisert med feil nøkkel. Signaturen beviser bare at eieren av nøkkelen signerte." },
-        { act: 2, t: "Løsning: sertifikat fra en CA binder " + KPUB("A") + " til navnet Alice", cls: "ok", why: "Derfor trengs PKI: den offentlige nøkkelen må være autentisk, ikke hemmelig." }
+        { from: 1, to: 2, t: "(M′, S) (fra Mallory)", cls: "bad", why: "Sendes som om den var fra Alice." },
+        { act: 2, t: "Ver(S, " + KPUB("M") + ") = " + Hm + " = Hash(M′): regnestykket stemmer, men med Mallorys nøkkel", cls: "bad", why: "Regnestykket stemmer, men Bob har verifisert med feil nøkkel. Signaturen beviser bare at eieren av nøkkelen signerte." },
+        { act: 2, t: "Løsning: sertifikat fra en CA binder " + KPUB("A") + " til navnet Alice", why: "Derfor trengs PKI: den offentlige nøkkelen må være autentisk, ikke hemmelig." }
       ], "Mallory bytter ut den offentlige nøkkelen.");
     }
     var rows = start.concat([

@@ -843,7 +843,7 @@
       multi: false,
       rader: [
         { s: "Beskriver krav til ID-føderering", svar: [0], explain: "<p>NIST SP 800-63-3 har en egen del om føderering (FAL, federation assurance level): <strong>NIST</strong>.</p>" },
-        { s: "Beskriver 3 kategorier krav til autentiseringsløsninger", svar: [2], explain: "<p><strong>eIDAS</strong> stiller krav i tre kategorier og har tre nivåer. Kurset (BA-lysarket, D08 s. 46) navngir kategoriene slik: ID-registrering og autentikatorhåndtering, autentiseringsmetode og fødereringssikkerhet.</p>" },
+        { s: "Beskriver 3 kategorier krav til autentiseringsløsninger", svar: [2], explain: "<p><strong>eIDAS</strong> stiller krav i tre kategorier og har tre nivåer. Kurset (autentiseringslysarket s. 46) navngir kategoriene slik: ID-registrering og autentikatorhåndtering, autentiseringsmetode og fødereringssikkerhet.</p>" },
         { s: "Beskriver ikke krav til registrering av ID", svar: [1], explain: "<p><strong>RAU</strong> stilte krav til selve autentiseringsløsningen, men ikke til registreringen av identiteten.</p>" },
         { s: "Definerer 4 autentiseringsnivåer", svar: [1], explain: "<p><strong>RAU</strong> hadde fire sikkerhetsnivåer. NIST og eIDAS har tre.</p>" }
       ]
@@ -855,7 +855,7 @@
   hv("H2021-6.4",
     "<p>Tre land har laget hver sin regelbok for hvor trygg en innlogging må være. Den norske fra 2008 hadde fire trinn og brydde seg ikke om hvordan du fikk ID-en din. Den amerikanske sier også noe om hvordan flere tjenester kan dele én innlogging. Den europeiske deler kravene i tre grupper.</p>",
     "<p>NIST SP 800-63-3 dekker identitetsregistrering, autentisering og føderering (derav krav til ID-føderering). eIDAS stiller krav i tre kategorier (ID-registrering og autentikatorhåndtering, autentiseringsmetode, fødereringssikkerhet) og har tre nivåer (lav, betydelig, høy). RAU (Norge 2008) hadde fire nivåer og stilte ikke krav til registrering av ID.</p>",
-    "<p>Garantinivå (level of assurance) uttrykker hvor stor tillit man kan ha til at den som autentiseres, er den hen sier.</p><ul><li>NIST 800-63-3 skiller IAL (identitet), AAL (autentisering) og FAL (føderering).</li><li>eIDAS kombinerer tre kategorier krav i tre nivåer.</li><li>Kurset (BA-lysarket) deler dem i ID-registrering og autentikatorhåndtering, autentiseringsmetode og fødereringssikkerhet.</li><li>Selve gjennomføringsforordningen (EU) 2015/1502 deler kravene i fire avsnitt, men på eksamen gjelder kursets tre.</li><li>RAU var et eldre norsk rammeverk med fire nivåer som bare så på autentiseringsløsningen.</li></ul>");
+    "<p>Garantinivå (level of assurance) uttrykker hvor stor tillit man kan ha til at den som autentiseres, er den hen sier.</p><ul><li>NIST 800-63-3 skiller IAL (identitet), AAL (autentisering) og FAL (føderering).</li><li>eIDAS kombinerer tre kategorier krav i tre nivåer.</li><li>Kurset (autentiseringslysarket) deler dem i ID-registrering og autentikatorhåndtering, autentiseringsmetode og fødereringssikkerhet.</li><li>Selve gjennomføringsforordningen (EU) 2015/1502 deler kravene i fire avsnitt, men på eksamen gjelder kursets tre.</li><li>RAU var et eldre norsk rammeverk med fire nivåer som bare så på autentiseringsløsningen.</li></ul>");
 
   /* ==================== DEL 7: IDENTITETS- OG TILGANGSHÅNDTERING ==================== */
 

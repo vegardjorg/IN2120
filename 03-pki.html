@@ -7,12 +7,12 @@
   <link rel="icon" href="data:,">
   <meta name="description" content="Nøkkelhåndtering og PKI i IN2120: nøkkelens livssyklus og NIST-tilstander, kryptoperioder og kompromitterte nøkler, X.509 og hva signaturen dekker, sertifikatkjede og validering steg for steg, tillitsmodeller og tillitsforvirring, og tilbakekalling – med klikkbar sertifikatkjede, øving og eksamensoppgavene.">
   <script>(function(){try{var d=document.documentElement;var t=localStorage.getItem('in-theme');if(t!=='dark'&&t!=='system')t='light';if(t!=='system')d.setAttribute('data-theme',t);var l=localStorage.getItem('in-level');if(l!=='eli5'&&l!=='teknisk')l='normal';d.setAttribute('data-level',l);}catch(e){document.documentElement.setAttribute('data-theme','light');document.documentElement.setAttribute('data-level','normal');}})();</script>
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261128h">
-  <link rel="stylesheet" href="assets/css/viz.css?v=20261128h">
-  <link rel="stylesheet" href="assets/css/figurer.css?v=20261128h">
-  <link rel="stylesheet" href="assets/css/ovelse.css?v=20261128h">
-  <link rel="stylesheet" href="assets/css/blokk-pki.css?v=20261128h">
-  <link rel="stylesheet" href="assets/css/begrep-tips.css?v=20261128h">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261128j">
+  <link rel="stylesheet" href="assets/css/viz.css?v=20261128j">
+  <link rel="stylesheet" href="assets/css/figurer.css?v=20261128j">
+  <link rel="stylesheet" href="assets/css/ovelse.css?v=20261128j">
+  <link rel="stylesheet" href="assets/css/blokk-pki.css?v=20261128j">
+  <link rel="stylesheet" href="assets/css/begrep-tips.css?v=20261128j">
 </head>
 <body data-page="pki">
   <a class="skip-link" href="#main">Hopp til innhold</a>
@@ -220,8 +220,8 @@
       <div class="callout snarvei"><span class="lbl">Hva eksamen spør om</span>
         <p><span class="tag tag-kjerne">kommer ofte</span> X.509, hva sertifikatet inneholder og hva det kan brukes til, og «PKI» som svar i begrepsmatrisen er spurt om i H2022, H2023, H2024 og H2025.</p>
         <ul>
-          <li><a href="#fane=eksamen&amp;oppg=o-H2023-19">H2023 19</a> (T, 1p) og <a href="#fane=eksamen&amp;oppg=o-H2024-16">H2024 16</a> felt 1: standarden er X.509 (godtatt «X.509», «x509», «x 509», «x-509»).</li>
-          <li><a href="#fane=eksamen&amp;oppg=o-H2024-16">H2024 16</a> felt 2 (T, 1p): én signaturalgoritme i forkortet form. Godtatt er RSA, ECC, DSA, DH, MQV, ECDSA, EdDSA, FFC, IFC og XMSS.
+          <li><a href="#fane=eksamen&amp;oppg=o-H2023-19">H2023 19</a> (T, 1p) og <a href="#fane=eksamen&amp;oppg=o-H2024-16">H2024 16</a> felt 1: standarden er X.509 (godtatt «X.509», «x509», «x 509», «x-509», «X.509v3» og «X509v3»).</li>
+          <li><a href="#fane=eksamen&amp;oppg=o-H2024-16">H2024 16</a> felt 2 (T, 1p): én signaturalgoritme i forkortet form. Godtatt er RSA, ECC, DSA, DH, MQV, ECDSA, EdDSA, FFC, IFC, XMSS, ML-DSA og SLH-DSA.
             <ul>
               <li><b>Tvilsom liste:</b> DH og MQV er nøkkelutveksling, ikke signatur, og ECC, FFC og IFC er familier. Svar RSA eller ECDSA.</li>
             </ul></li>
@@ -286,7 +286,7 @@
           <li><b>«Sertifikatet inneholder subjektets private nøkkel»</b> <span class="dom dom-feil">FEIL</span> bare den offentlige (H2021 4.4, H2022 6.4).</li>
           <li><b>«Sertifikatet signeres av sertifikatet eller subjektet»</b> <span class="dom dom-feil">FEIL</span> det signeres med <b>utstederens (CA-ens) private nøkkel</b>.</li>
           <li><b>«PKI gjør det mulig å utveksle private nøkler»</b> <span class="dom dom-feil">FEIL</span> private nøkler forlater aldri eieren (H2022 6.3).</li>
-          <li><b>X.500 eller «X509v3»</b> er ikke godkjent. Godtatt er X.509, x509, x 509 og x-509 (H2023 19).</li>
+          <li><b>«X.500»</b> <span class="dom dom-feil">FEIL</span> standarden er X.509. Godtatt er X.509, x509, x 509, x-509, X.509v3 og X509v3 (H2023 19).</li>
         </ul></div>
 
       <h4 class="ov-h"><span class="ov-tag">Inspera</span> Hva kan sertifikatet brukes til?</h4>
@@ -538,8 +538,8 @@
       <h4 class="ov-h"><span class="ov-tag">Inspera</span> Mekanisme og problem</h4>
       <p class="pki-q">Hvilken mekanisme løser problemet?</p>
       <div id="ov-pki-11"></div>
-      <h4 class="ov-h"><span class="ov-tag">Inspera</span> Revokeringsflyt</h4>
-      <p class="pki-q">Hva skjer når et sertifikat må tilbakekalles? Velg det riktige alternativet i hver nedtrekksliste, så flyten blir riktig.</p>
+      <h4 class="ov-h"><span class="ov-tag">Inspera</span> Når den private nøkkelen er på avveie</h4>
+      <p class="pki-q">Hva må skje nå? Velg det riktige alternativet i hver nedtrekksliste, så flyten blir riktig.</p>
       <div id="ov-pki-12"></div>
 
 
@@ -568,38 +568,38 @@
         kort: "Lerkedal bibliotek har nettstedet bibliotek.lerkedal.no. Sertifikatstien er Fjellvik Root R1 (rot) → Fjellvik TLS CA 2 (mellomliggende CA) → bibliotek.lerkedal.no (subjektsertifikat)." }
     };
   </script>
-  <script src="assets/js/core.js?v=20261128h"></script>
-  <script src="assets/js/symboler.js?v=20261128h"></script>
-  <script src="assets/js/begreper-data.js?v=20261128h"></script>
-  <script src="assets/js/begrep-tips.js?v=20261128h"></script>
-  <script src="assets/js/pseudocode.js?v=20261128h"></script>
-  <script src="assets/js/stepplayer.js?v=20261128h"></script>
-  <script src="assets/js/varline.js?v=20261128h"></script>
-  <script src="assets/js/inspera.js?v=20261128h"></script>
-  <script src="assets/js/dra.js?v=20261128h"></script>
-  <script src="assets/js/ovelse.js?v=20261128h"></script>
-  <script src="assets/js/bank.js?v=20261128h"></script>
-  <script src="assets/js/eksamensbank/h2025.js?v=20261128h"></script>
-  <script src="assets/js/eksamensbank/h2024.js?v=20261128h"></script>
-  <script src="assets/js/eksamensbank/h2023.js?v=20261128h"></script>
-  <script src="assets/js/eksamensbank/h2022.js?v=20261128h"></script>
-  <script src="assets/js/eksamensbank/h2021.js?v=20261128h"></script>
-  <script src="assets/js/eksamensbank/h2020.js?v=20261128h"></script>
-  <script src="assets/js/eksamensbank/h2019.js?v=20261128h"></script>
-  <script src="assets/js/eksamensbank/h2018.js?v=20261128h"></script>
-  <script src="assets/js/blokkvekt.js?v=20261128h"></script>
-  <script src="assets/js/figurer/fig-felles.js?v=20261128h"></script>
-  <script src="assets/js/figurer/fig-h2025.js?v=20261128h"></script>
-  <script src="assets/js/figurer/fig-husk.js?v=20261128h"></script>
-  <script src="assets/js/figurer/forklar-c.js?v=20261128h"></script>
-  <script src="assets/js/figurer/fig-h2024.js?v=20261128h"></script>
-  <script src="assets/js/figurer/fig-h2023.js?v=20261128h"></script>
-  <script src="assets/js/figurer/fig-h2022.js?v=20261128h"></script>
-  <script src="assets/js/figurer/fig-h2021.js?v=20261128h"></script>
-  <script src="assets/js/figurer/fig-h2020.js?v=20261128h"></script>
-  <script src="assets/js/figurer/fig-h2019.js?v=20261128h"></script>
-  <script src="assets/js/figurer/fig-h2018.js?v=20261128h"></script>
-  <script src="assets/js/viz-pki.js?v=20261128h"></script>
+  <script src="assets/js/core.js?v=20261128j"></script>
+  <script src="assets/js/symboler.js?v=20261128j"></script>
+  <script src="assets/js/begreper-data.js?v=20261128j"></script>
+  <script src="assets/js/begrep-tips.js?v=20261128j"></script>
+  <script src="assets/js/pseudocode.js?v=20261128j"></script>
+  <script src="assets/js/stepplayer.js?v=20261128j"></script>
+  <script src="assets/js/varline.js?v=20261128j"></script>
+  <script src="assets/js/inspera.js?v=20261128j"></script>
+  <script src="assets/js/dra.js?v=20261128j"></script>
+  <script src="assets/js/ovelse.js?v=20261128j"></script>
+  <script src="assets/js/bank.js?v=20261128j"></script>
+  <script src="assets/js/eksamensbank/h2025.js?v=20261128j"></script>
+  <script src="assets/js/eksamensbank/h2024.js?v=20261128j"></script>
+  <script src="assets/js/eksamensbank/h2023.js?v=20261128j"></script>
+  <script src="assets/js/eksamensbank/h2022.js?v=20261128j"></script>
+  <script src="assets/js/eksamensbank/h2021.js?v=20261128j"></script>
+  <script src="assets/js/eksamensbank/h2020.js?v=20261128j"></script>
+  <script src="assets/js/eksamensbank/h2019.js?v=20261128j"></script>
+  <script src="assets/js/eksamensbank/h2018.js?v=20261128j"></script>
+  <script src="assets/js/blokkvekt.js?v=20261128j"></script>
+  <script src="assets/js/figurer/fig-felles.js?v=20261128j"></script>
+  <script src="assets/js/figurer/fig-h2025.js?v=20261128j"></script>
+  <script src="assets/js/figurer/fig-husk.js?v=20261128j"></script>
+  <script src="assets/js/figurer/forklar-c.js?v=20261128j"></script>
+  <script src="assets/js/figurer/fig-h2024.js?v=20261128j"></script>
+  <script src="assets/js/figurer/fig-h2023.js?v=20261128j"></script>
+  <script src="assets/js/figurer/fig-h2022.js?v=20261128j"></script>
+  <script src="assets/js/figurer/fig-h2021.js?v=20261128j"></script>
+  <script src="assets/js/figurer/fig-h2020.js?v=20261128j"></script>
+  <script src="assets/js/figurer/fig-h2019.js?v=20261128j"></script>
+  <script src="assets/js/figurer/fig-h2018.js?v=20261128j"></script>
+  <script src="assets/js/viz-pki.js?v=20261128j"></script>
   <script>
   (function () {
     "use strict";
@@ -931,7 +931,7 @@
           { s: "Bare Fjellvik skal kunne utstede sertifikater for lerkedal.no", svar: [2], explain: "<p>Domeneeieren legger en CAA-record i DNS som sier hvilke CA-er som får utstede for domenet. Andre CA-er skal da nekte (ukesoppgaven om PKI, oppg. 6b).</p>" },
           { s: "Et gyldig sertifikat på en phishingside med lignende domenenavn", svar: [3], explain: "<p>Sertifikatet er korrekt utstedt. Dette er tillitsforvirring, og ingen av mekanismene løser det.</p>" } ] } },
       { key: "ov-pki-12", opphav: { type: "egen", kilder: ["ukesoppgaven om PKI, oppg. 9", "PKI-lysarket s. 23"] },
-        title: "Revokeringsflyt", points: 3, inspera: { type: "N",
+        title: "Når den private nøkkelen er på avveie", points: 3, inspera: { type: "N",
         regelTekst: "1 for hvert riktig, -1 for hvert feil, 0 for ubesvart, maks 3, minimum 0.", regel: { riktig: 1, feil: -1, blankt: 0, min: 0, maks: 3 },
         tekst: "<p>Petters private nøkkel er stjålet. Han bør be CA-en om å {0}. Etterpå må han {1}. Med must-staple vil en angriper som bruker det gamle sertifikatet, mangle {2}.</p>",
         felt: [

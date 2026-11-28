@@ -247,7 +247,8 @@
       for (var sv = 0; sv < N; sv++) for (var k = 0; k < N; k++) {
         var sel = st.mode !== "plasser" && st.rute === sv + ":" + k;
         var sum = sv + k, g = svg("g", { class: "rk-cell rk-" + sone(sum) + (st.feil === sv + ":" + k ? " rk-cell-feil" : "") + (sel ? " is-sel" : ""), "data-s": sv, "data-k": k,
-          tabindex: "0", role: "button", "aria-pressed": sel ? "true" : "false", "aria-label": "Sannsynlighet " + sv + ", konsekvens " + k + ", R = " + sum });
+          tabindex: "0", role: "button", "aria-pressed": sel ? "true" : "false", "aria-label": "Sannsynlighet " + sv + ", konsekvens " + k + ", R = " + sum + ", " + vurd(sum) });
+        g.appendChild(svg("title", {}, "R = " + sum + ": " + vurd(sum)));
         g.appendChild(svg("rect", { x: cellX(k), y: cellY(sv), width: C, height: C }));
         g.appendChild(svg("text", { x: cellX(k) + 5, y: cellY(sv) + 13, class: "rk-sum" }, String(sum)));
         (function (sv2, k2) {
@@ -957,7 +958,7 @@
     Object.keys(P).forEach(function (k) {
       var g = svg("g", { class: "rk-corner", tabindex: "0", role: "button", "aria-pressed": "true", "aria-label": H[k][0] });
       g.appendChild(svg("circle", { cx: P[k][0], cy: P[k][1], r: 22 }));
-      paa[k] = svg("text", { x: P[k][0], y: P[k][1] + 4, "text-anchor": "middle", class: "rk-corner-paa" }, "✓ på");
+      paa[k] = svg("text", { x: P[k][0], y: P[k][1] + 4, "text-anchor": "middle", class: "rk-corner-paa" }, "finnes");
       g.appendChild(paa[k]);
       g.appendChild(svg("text", { x: NAVN[k].x, y: NAVN[k].y, "text-anchor": NAVN[k].a, class: "rk-corner-navn" }, H[k][0]));
       g.addEventListener("click", function () { on[k] = !on[k]; paint(); });
@@ -974,7 +975,7 @@
       Object.keys(gs).forEach(function (k) {
         gs[k].classList.toggle("is-off", !on[k]);
         gs[k].setAttribute("aria-pressed", on[k] ? "true" : "false");
-        paa[k].textContent = on[k] ? "✓ på" : "✗ av";
+        paa[k].textContent = on[k] ? "finnes" : "fjernet";
       });
       mid.setAttribute("class", "rk-tri-mid" + (all ? "" : " is-off"));
       info.innerHTML = "<ul class=\"small\">" + Object.keys(H).map(function (k) {

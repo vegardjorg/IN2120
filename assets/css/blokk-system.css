@@ -138,6 +138,7 @@ a.badge { text-decoration: none; }
 .sys-flyt-r.nei { border-left-color: var(--sys-bad); }
 .sys-flyt-r.nei .sys-note { color: var(--color-on-tone-danger); }
 .sys-flyt-r.warn { border-left-color: var(--sys-warn); }
+.sys-flyt-r.vern .sys-note { color: var(--color-on-tone-ok); }
 .sys-flyt-r.gra { opacity: .45; }
 .sys-logg { display: flex; flex-wrap: wrap; gap: .3rem .6rem; align-items: center; }
 .sys-hash { font-size: 12px; padding: .1rem .4rem; border-left: 3px solid var(--sys-line); }

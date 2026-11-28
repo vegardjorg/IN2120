@@ -7,12 +7,12 @@
   <link rel="icon" href="data:,">
   <meta name="description" content="Kryptografi i IN2120: styrke og nøkkelrom, XOR og engangsnøkkel, ECB, CBC og CTR steg for steg, hashfunksjoner, MAC, asymmetrisk og hybrid kryptering, Diffie–Hellman og fremoverhemmelighold, digital signatur og postkvantekrypto – med stegspillere, Inspera-øvinger og eksamensoppgavene.">
   <script>(function(){try{var d=document.documentElement;var t=localStorage.getItem('in-theme');if(t!=='dark'&&t!=='system')t='light';if(t!=='system')d.setAttribute('data-theme',t);var l=localStorage.getItem('in-level');if(l!=='eli5'&&l!=='teknisk')l='normal';d.setAttribute('data-level',l);}catch(e){document.documentElement.setAttribute('data-theme','light');document.documentElement.setAttribute('data-level','normal');}})();</script>
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261128h">
-  <link rel="stylesheet" href="assets/css/viz.css?v=20261128h">
-  <link rel="stylesheet" href="assets/css/figurer.css?v=20261128h">
-  <link rel="stylesheet" href="assets/css/ovelse.css?v=20261128h">
-  <link rel="stylesheet" href="assets/css/blokk-krypto.css?v=20261128h">
-  <link rel="stylesheet" href="assets/css/begrep-tips.css?v=20261128h">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261128j">
+  <link rel="stylesheet" href="assets/css/viz.css?v=20261128j">
+  <link rel="stylesheet" href="assets/css/figurer.css?v=20261128j">
+  <link rel="stylesheet" href="assets/css/ovelse.css?v=20261128j">
+  <link rel="stylesheet" href="assets/css/blokk-krypto.css?v=20261128j">
+  <link rel="stylesheet" href="assets/css/begrep-tips.css?v=20261128j">
 </head>
 <body data-page="krypto">
   <a class="skip-link" href="#main">Hopp til innhold</a>
@@ -371,7 +371,7 @@
           <li><b>Sant/usant om hashfunksjoner:</b> <a href="#fane=eksamen&amp;oppg=o-H2021-3_4">H2021 3.4</a> og <a href="#fane=eksamen&amp;oppg=o-H2022-5_2">H2022 5.2</a>.</li>
           <li><b>Hvilke krav oppfyller en gitt funksjon?</b> <a href="#fane=eksamen&amp;oppg=o-H2023-21">H2023 21</a>: H(x) = x + 1, og oppgaven sier at hver input gir sin egen output. Svaret er «lett å beregne» og «kollisjonsresistent». H er ikke enveis (trekk fra 1, så har du x), og den komprimerer ikke (store x gir store H(x)). <a href="#fane=eksamen&amp;oppg=o-H2024-18">H2024 18</a>: velg kravene blant alternativer som også har med salt og nøkler (svar: lett å beregne og sterk kollisjonsresistens).</li>
           <li><b>Hvilken hash er sikker?</b> SHA-2 sikker og SHA-1 usikker i H2023 17 og H2024 14.</li>
-          <li><b>Begrepsmatrisene:</b> «enveis», «sjekke integritet» og «OS lagrer passord ved hjelp av» (H2025 6).</li>
+          <li><b>Begrepsmatrisene:</b> «en-veis» (H2023 6), «enveis … sjekke integritet» (H2024 6) og «OS lagrer passord ved hjelp av» (H2025 6).</li>
         </ol>
         <p>Hver del under er merket: <span class="tag tag-kjerne">kommer ofte</span>, <span class="tag">eksamensbasert</span> (spurt om minst én gang) eller <span class="tag tag-fordyp">Fordypning, ikke nødvendig til eksamen</span>.</p></div>
 
@@ -476,7 +476,7 @@
         <p><span class="tag tag-kjerne">kommer ofte</span> MAC mot digital signatur var med hvert år fra H2021 til H2024. Oppgavene er av tre slag:</p>
         <ol>
           <li><b>Hvem kan validere?</b> <a href="#fane=eksamen&amp;oppg=o-H2021-1_4">H2021 1.4</a> (hvem kan validere MAC og signatur) og H2023 17 a (MAC er ikke bevis for en tredjepart).</li>
-          <li><b>MAC, DigSig, Begge eller Ingen:</b> <a href="#fane=eksamen&amp;oppg=o-H2022-5_3">H2022 5.3</a>, <a href="#fane=eksamen&amp;oppg=o-H2023-15">H2023 15</a> og <a href="#fane=eksamen&amp;oppg=o-H2024-12">H2024 12</a> (enkel mot ubenektelig, nøkkeltyper, lekket nøkkel).</li>
+          <li><b>MAC, DigSig, Begge eller Ingen:</b> matrisen i <a href="#fane=eksamen&amp;oppg=o-H2022-5_3">H2022 5.3</a>. Samme stoff som nedtrekk i setninger: <a href="#fane=eksamen&amp;oppg=o-H2023-15">H2023 15</a> og <a href="#fane=eksamen&amp;oppg=o-H2024-12">H2024 12</a> (enkel mot ubenektelig, nøkkeltyper, lekket nøkkel).</li>
           <li><b>Felles MAC-nøkkel i en rettssak:</b> H2024 38 (en MAC laget med felles nøkkel kan ikke vise hvem av nøkkelinnehaverne som sendte; bruk PKI og signatur).</li>
         </ol>
         <p>Se også sammenligningen i fanen <a href="#fane=signatur">Signatur</a>. Hver del under er merket: <span class="tag tag-kjerne">kommer ofte</span>, <span class="tag">eksamensbasert</span> (spurt om minst én gang) eller <span class="tag tag-fordyp">Fordypning, ikke nødvendig til eksamen</span>.</p></div>
@@ -493,7 +493,7 @@
       <div id="ex-mac"></div>
 
       <h4 class="kr-del">2 · MAC-flyten steg for steg <span class="tag tag-kjerne">kommer ofte</span></h4>
-      <p>Diagrammet har én kolonne per person. Bokser i en kolonne er noe den personen gjør. Piler mellom kolonnene er meldinger som sendes. Rød tekst viser at noe går galt (et angrep, eller en sjekk som feiler og er merket ✗), og grønn tekst med ✓ at sjekken går gjennom. Steget du står på, har grå bakgrunn.</p>
+      <p>Diagrammet har én kolonne per person. Bokser i en kolonne er noe den personen gjør. Piler mellom kolonnene er meldinger som sendes. Rød tekst viser at angriperen lykkes eller at noen blir lurt. Grønn tekst viser at forsvaret virker: noe ekte godtas, eller et angrep blir oppdaget og avvist. Hver farget rad sier også med ord hva som skjedde. Steget du står på, har grå bakgrunn.</p>
       <h4 class="ov-h"><span class="ov-tag">Øving</span> MAC-flyten steg for steg</h4>
       <p class="ov-intro">Her ser du hvordan Alice lager en MAC og Bob sjekker den. Velg et eksempel øverst (ærlig melding, Mallory endrer meldingen, eller en dommer som skal avgjøre), og bla med «Neste». Med «Gjett før hvert steg» på svarer du på et spørsmål før neste steg vises.</p>
       <p class="case-ctx" data-case="leke"></p>
@@ -676,7 +676,7 @@
           <li><b>Hybrid gir det ikke.</b> Øktnøklene er låst med samme langtidsnøkkel.</li>
         </ol></div>
 
-      <h4 class="ov-h"><span class="ov-tag">Inspera</span> DH og fremoverhemmelighold</h4>
+      <h4 class="ov-h"><span class="ov-tag">Inspera</span> Nordlys mot Skumring</h4>
       <div class="ov-intro">To firmaer kommer med hver sin påstand om forbindelsen mellom dem. Les situasjonen i a) og b), og velg det alternativet som sier riktig om påstanden stemmer.</div>
       <div id="ov-dh"></div>
       <h4 class="ov-h"><span class="ov-tag">Øving</span> Fritekst: fremoverhemmelighold</h4>
@@ -719,7 +719,7 @@
       <div id="ex-signatur"></div>
 
       <h4 class="kr-del">2 · Signaturflyten steg for steg <span class="tag tag-kjerne">kommer ofte</span></h4>
-      <p>Diagrammet har én kolonne per person. Bokser i en kolonne er noe den personen gjør, og piler mellom kolonnene er meldinger som sendes. Rød tekst viser at noe går galt (et angrep, eller en sjekk som feiler og er merket ✗), og grønn tekst med ✓ at sjekken går gjennom. Steget du står på, har grå bakgrunn.</p>
+      <p>Diagrammet har én kolonne per person. Bokser i en kolonne er noe den personen gjør, og piler mellom kolonnene er meldinger som sendes. Rød tekst viser at angriperen lykkes eller at noen blir lurt. Grønn tekst viser at forsvaret virker: noe ekte godtas, eller et angrep blir oppdaget og avvist. Hver farget rad sier også med ord hva som skjedde. Steget du står på, har grå bakgrunn.</p>
       <h4 class="ov-h"><span class="ov-tag">Øving</span> Signaturflyten steg for steg</h4>
       <p class="ov-intro">Her ser du hvordan Alice signerer en melding og Bob verifiserer signaturen. Velg et eksempel øverst (ærlig, Mallory endrer meldingen, Mallory bytter nøkkel, eller en dommer), og bla med «Neste». Med «Gjett før hvert steg» på svarer du på et spørsmål før neste steg vises.</p>
       <p class="small muted">Hashen er ekte SHA-256 av meldingen (de første tegnene vises). Sig og Ver vises som symboler.</p>
@@ -777,7 +777,7 @@
       <h4 class="ov-h"><span class="ov-tag">Inspera</span> MAC, DigSig, Begge eller Ingen</h4>
       <div class="ov-intro">Velg for hver egenskap om den gjelder MAC, digital signatur (DigSig), begge eller ingen av dem.</div>
       <div id="ov-signatur-1"></div>
-      <h4 class="ov-h"><span class="ov-tag">Inspera</span> Krypter og signer</h4>
+      <h4 class="ov-h"><span class="ov-tag">Inspera</span> Ida sender et hemmelig dokument til Leo</h4>
       <div id="ov-signatur-2"></div>
       <h4 class="ov-h"><span class="ov-tag">Test deg selv</span> Signatur</h4>
       <p class="ov-intro">Velg ett svar på hvert spørsmål. Når svaret er rettet, får du en forklaring.</p>
@@ -883,39 +883,39 @@
         kort: "Blokk og nøkkel er 4 bit. E(X, K): ta X ⊕ K og roter én plass mot venstre. D(Y, K): roter én plass mot høyre, så ⊕ K. Fast nøkkel K = 0111." }
     };
   </script>
-  <script src="assets/js/core.js?v=20261128h"></script>
-  <script src="assets/js/symboler.js?v=20261128h"></script>
-  <script src="assets/js/begreper-data.js?v=20261128h"></script>
-  <script src="assets/js/begrep-tips.js?v=20261128h"></script>
-  <script src="assets/js/pseudocode.js?v=20261128h"></script>
-  <script src="assets/js/stepplayer.js?v=20261128h"></script>
-  <script src="assets/js/varline.js?v=20261128h"></script>
-  <script src="assets/js/inspera.js?v=20261128h"></script>
-  <script src="assets/js/dra.js?v=20261128h"></script>
-  <script src="assets/js/ovelse.js?v=20261128h"></script>
-  <script src="assets/js/bank.js?v=20261128h"></script>
-  <script src="assets/js/eksamensbank/h2025.js?v=20261128h"></script>
-  <script src="assets/js/eksamensbank/h2024.js?v=20261128h"></script>
-  <script src="assets/js/eksamensbank/h2023.js?v=20261128h"></script>
-  <script src="assets/js/eksamensbank/h2022.js?v=20261128h"></script>
-  <script src="assets/js/eksamensbank/h2021.js?v=20261128h"></script>
-  <script src="assets/js/eksamensbank/h2020.js?v=20261128h"></script>
-  <script src="assets/js/eksamensbank/h2019.js?v=20261128h"></script>
-  <script src="assets/js/eksamensbank/h2018.js?v=20261128h"></script>
-  <script src="assets/js/blokkvekt.js?v=20261128h"></script>
-  <script src="assets/js/figurer/fig-felles.js?v=20261128h"></script>
-  <script src="assets/js/figurer/fig-h2025.js?v=20261128h"></script>
-  <script src="assets/js/figurer/fig-husk.js?v=20261128h"></script>
-  <script src="assets/js/figurer/forklar-a.js?v=20261128h"></script>
-  <script src="assets/js/figurer/fig-h2024.js?v=20261128h"></script>
-  <script src="assets/js/figurer/fig-h2023.js?v=20261128h"></script>
-  <script src="assets/js/figurer/fig-h2022.js?v=20261128h"></script>
-  <script src="assets/js/figurer/fig-h2021.js?v=20261128h"></script>
-  <script src="assets/js/figurer/fig-h2020.js?v=20261128h"></script>
-  <script src="assets/js/figurer/fig-h2019.js?v=20261128h"></script>
-  <script src="assets/js/figurer/fig-h2018.js?v=20261128h"></script>
-  <script src="assets/js/viz-krypto.js?v=20261128h"></script>
-  <script src="assets/js/viz-dhfarge.js?v=20261128h"></script>
+  <script src="assets/js/core.js?v=20261128j"></script>
+  <script src="assets/js/symboler.js?v=20261128j"></script>
+  <script src="assets/js/begreper-data.js?v=20261128j"></script>
+  <script src="assets/js/begrep-tips.js?v=20261128j"></script>
+  <script src="assets/js/pseudocode.js?v=20261128j"></script>
+  <script src="assets/js/stepplayer.js?v=20261128j"></script>
+  <script src="assets/js/varline.js?v=20261128j"></script>
+  <script src="assets/js/inspera.js?v=20261128j"></script>
+  <script src="assets/js/dra.js?v=20261128j"></script>
+  <script src="assets/js/ovelse.js?v=20261128j"></script>
+  <script src="assets/js/bank.js?v=20261128j"></script>
+  <script src="assets/js/eksamensbank/h2025.js?v=20261128j"></script>
+  <script src="assets/js/eksamensbank/h2024.js?v=20261128j"></script>
+  <script src="assets/js/eksamensbank/h2023.js?v=20261128j"></script>
+  <script src="assets/js/eksamensbank/h2022.js?v=20261128j"></script>
+  <script src="assets/js/eksamensbank/h2021.js?v=20261128j"></script>
+  <script src="assets/js/eksamensbank/h2020.js?v=20261128j"></script>
+  <script src="assets/js/eksamensbank/h2019.js?v=20261128j"></script>
+  <script src="assets/js/eksamensbank/h2018.js?v=20261128j"></script>
+  <script src="assets/js/blokkvekt.js?v=20261128j"></script>
+  <script src="assets/js/figurer/fig-felles.js?v=20261128j"></script>
+  <script src="assets/js/figurer/fig-h2025.js?v=20261128j"></script>
+  <script src="assets/js/figurer/fig-husk.js?v=20261128j"></script>
+  <script src="assets/js/figurer/forklar-a.js?v=20261128j"></script>
+  <script src="assets/js/figurer/fig-h2024.js?v=20261128j"></script>
+  <script src="assets/js/figurer/fig-h2023.js?v=20261128j"></script>
+  <script src="assets/js/figurer/fig-h2022.js?v=20261128j"></script>
+  <script src="assets/js/figurer/fig-h2021.js?v=20261128j"></script>
+  <script src="assets/js/figurer/fig-h2020.js?v=20261128j"></script>
+  <script src="assets/js/figurer/fig-h2019.js?v=20261128j"></script>
+  <script src="assets/js/figurer/fig-h2018.js?v=20261128j"></script>
+  <script src="assets/js/viz-krypto.js?v=20261128j"></script>
+  <script src="assets/js/viz-dhfarge.js?v=20261128j"></script>
   <script>
   (function () {
     "use strict";
@@ -1124,7 +1124,7 @@
             { s: "Krever at sender og mottaker deler en hemmelig nøkkel", svar: [0], explain: "MAC = Hash(M, K): begge må ha den samme hemmelige K. Signaturen bruker nøkkelpar og trenger ingen delt hemmelighet." },
             { s: "Verifiseres med avsenderens offentlige nøkkel", svar: [1], explain: "Signaturen sjekkes med avsenderens offentlige nøkkel: H = Ver(S, " + kp("A", "pub") + "). En MAC har ingen offentlig nøkkel." },
             { s: "Bygger på en hashfunksjon", svar: [2], explain: "MAC er en nøkkelstyrt hash; signaturen signerer hashen." }] } },
-      "ov-signatur-2": { key: "ov-krypto-10", points: 3.5, title: "Krypter og signer", opphav: { type: "egen", variantAv: ["H2025-9", "H2024-19"], kilder: ["kryptolysarket s. 49–63"] },
+      "ov-signatur-2": { key: "ov-krypto-10", points: 3.5, title: "Ida sender et hemmelig dokument til Leo", opphav: { type: "egen", variantAv: ["H2025-9", "H2024-19"], kilder: ["kryptolysarket s. 49–63"] },
         oppgave: "<p>Ida sender et hemmelig og signert dokument til Leo. Velg riktig ord i hvert felt (ordene kan brukes flere ganger).</p>",
         inspera: { type: "D", regelTekst: "0,5 for hver riktig, −0,5 for hver feil, 0 for ubesvart, maks 3,5, minimum 0.",
           regel: { riktig: 0.5, feil: -0.5, blankt: 0, min: 0, maks: 3.5 },
@@ -1226,7 +1226,7 @@
       ],
       pqc: [
         { q: "Hvilken av disse algoritmene rammes hardest av kvantedatamaskiner?", options: ["AES", "SHA-2", "RSA"], answer: 2, explain: "RSA bygger på faktorisering, som en stor kvantedatamaskin kan løse. AES og SHA-2 rammes lite; der holder det med lange nok nøkler og hasher." },
-        { q: "Hva er ML-KEM til?", options: ["Digital signatur", "Nøkkelinnkapsling (nøkkeletablering)", "Hashing"], answer: 1, explain: "KEM står for key encapsulation mechanism, en måte å etablere en felles nøkkel på. Postkvantesignaturene heter ML-DSA og SLH-DSA." },
+        { q: "Hva er <span data-bt-off>ML-KEM</span> til?", options: ["Digital signatur", "Nøkkelinnkapsling (nøkkeletablering)", "Hashing"], answer: 1, explain: "KEM står for key encapsulation mechanism, en måte å etablere en felles nøkkel på. Postkvantesignaturene heter ML-DSA og SLH-DSA." },
         { q: "Hvilken PQC-standard er hashbasert?", options: ["SLH-DSA", "ML-DSA", "ML-KEM"], answer: 0, explain: "SLH-DSA (SPHINCS+). ML-DSA og ML-KEM er gitterbaserte." }
       ]
     };

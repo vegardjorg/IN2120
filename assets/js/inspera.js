@@ -84,6 +84,8 @@
   function arr(v) { return v == null ? [] : [].concat(v); }
   function hash(s) { var h = 5381; for (var i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0; return h.toString(36); }
   function html(node, v) { node.innerHTML = v == null ? "" : String(v); return node; }
+  /* Forklaring med FEIL/RIKTIG-merke (IN.domMerk i core.js). */
+  function exHtml(node, v) { return html(node, v != null && IN.domMerk ? IN.domMerk(String(v)) : v); }
   /* ✓/✗/– ved et svarfelt (D/N/T: rett etter feltet) eller i et alternativ (F1/FF: sist i labelen). */
   var SYM = { right: "✓", wrong: "✗", blank: "–" };
   function symNode(n, state) {
@@ -468,7 +470,7 @@
               rts[ci].hidden = !f;
             });
             var ex = state && row.explain && (vis || opts.iKort) ? row.explain : null;
-            [exW, exN].forEach(function (n) { html(n, ex); n.hidden = !ex; });
+            [exW, exN].forEach(function (n) { exHtml(n, ex); n.hidden = !ex; });
           },
           inputs: inputs
         });
@@ -897,7 +899,7 @@
           li.appendChild(el("div", { html: head }));
           var nh = u.naer && !u.isRight(u.get()) ? u.naer() : null;
           if (nh) li.appendChild(html(el("div", { class: "insp-naer small" }), nh));
-          if (u.explain) li.appendChild(html(el("div", { class: "insp-ex small" }), u.explain));
+          if (u.explain) li.appendChild(exHtml(el("div", { class: "insp-ex small" }), u.explain));
           ul.appendChild(li);
         });
         det.appendChild(ul);
@@ -965,7 +967,7 @@
           (u.label && units.length > 1 ? "<b>" + u.label + "</b> → " : "") + "<b>" + u.fasit + "</b>" }));
         var nh2 = st === "wrong" && u.naer ? u.naer() : null;
         if (nh2) li.appendChild(html(el("div", { class: "insp-naer small" }), nh2));
-        if (u.explain) li.appendChild(html(el("div", { class: "insp-ex small" }), u.explain));
+        if (u.explain) li.appendChild(exHtml(el("div", { class: "insp-ex small" }), u.explain));
         ul.appendChild(li);
       });
       if (n) fasitBox.appendChild(el("div", { class: "insp-fasit-d insp-straks" }, [

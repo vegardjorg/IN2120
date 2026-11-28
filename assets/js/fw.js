@@ -424,7 +424,7 @@
 
     var sp = IN.stepPlayer(w, {
       presets: presets, customInput: false, navTopp: true, fastHoyde: true,
-      legend: [{ label: "✔ feltet passer", color: "var(--fw-acc)" }, { label: "✘ feltet passer ikke", color: "var(--fw-drop)" }, { label: "– ikke oppgitt = hva som helst", color: "var(--color-outline)" }],
+      legend: [{ label: "✔ feltet passer", color: "var(--color-primary)" }, { label: "✘ feltet passer ikke", color: "var(--color-on-surface-variant)" }, { label: "– ikke oppgitt = hva som helst", color: "var(--color-outline)" }],
       generate: function (inp) {
         cur = inp;
         var pk = inp[0] === "*" ? egen : cfg.pakker[inp[0]];

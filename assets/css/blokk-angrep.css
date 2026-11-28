@@ -69,8 +69,9 @@
 @media (prefers-reduced-motion: reduce) { .an-sql-step { transition: none; } }
 
 /* ---------- Logganalyse ---------- */
-.an-logg-t td.an-ok { color: var(--color-on-tone-ok); font-weight: 700; }
-.an-logg-t td.an-feil { color: var(--color-on-tone-danger); }
+/* Nøytral: «innlogget» kan være angriperen (logg C), så resultatet bærer ingen farge. */
+.an-logg-t td.an-ok { font-weight: 700; }
+.an-logg-t td.an-feil { color: var(--color-on-surface-variant, inherit); }
 .an-logg-cnt { margin: .3rem 0 .6rem; }
 .an-logg-msg { min-height: 2.6em; }
 .an-logg-msg.ok { color: var(--color-on-tone-ok); }

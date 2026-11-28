@@ -371,7 +371,7 @@
     var verdict = el("div", { class: "iam-blp-v", "aria-live": "polite" });
     var tw = el("div", { class: "iam-tw" }), tab = el("table", { class: "iam-blp-t" });
     tw.appendChild(tab);
-    function yes(b) { return b ? '<span class="iam-y">✓ ja</span>' : '<span class="iam-n">✗ nei</span>'; }
+    function yes(b) { return b ? '<span class="iam-y">tillatt</span>' : '<span class="iam-n">nektet</span>'; }
     function paint() {
       sMaks.value = String(st.maks); sAkt.value = String(st.akt); sObj.value = String(st.obj);
       IN.qsa("option", sAkt).forEach(function (o) { o.disabled = +o.value > st.maks; });
@@ -437,7 +437,7 @@
       ctl.appendChild(el("label", { class: "fld" }, [el("span", { html: f.lbl + ' <span class="tag">' + f.kat + "</span>" }), s]));
     });
     var out = el("div", { class: "iam-blp-v", "aria-live": "polite" });
-    function ok(b) { return b ? '<span class="iam-y">✓</span>' : '<span class="iam-n">✗</span>'; }
+    function ok(b) { return b ? '<span class="iam-y">holder:</span>' : '<span class="iam-n">holder ikke:</span>'; }
     function paint() {
       var c = [
         ["Rollen er lege", st.rolle === 0, "subjektattributt"],

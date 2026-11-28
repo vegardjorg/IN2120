@@ -560,11 +560,11 @@
           el("span", { class: "small muted", text: hhmmss(t * 30) })]));
       }
       var hit = godta.filter(function (t) { return calc.otp(K, t) === tastet; })[0];
-      res.className = "aut-login " + (hit != null ? "ok" : "nei");
+      res.className = "aut-login " + (hit != null || locked != null ? "ok" : "nei");
       res.innerHTML = "Brukeren taster <b class=\"mono\">" + tastet + "</b>. " + (hit != null ?
         "Tjeneren finner koden i vindu " + hit + (hit === ts ? " (nå)" : hit < ts ? " (forrige, brikken går litt etter)" : " (neste, brikken går litt før)") + " → <b>godkjent</b>." :
-        (locked != null ? "Koden hører til et vindu tjeneren ikke godtar lenger → <b>avvist</b>. En kode som er fanget opp senere, er verdiløs." :
-          "Klokkene har drevet mer enn ett vindu fra hverandre → <b>avvist</b>. Derfor må klokkene være synkrone."));
+        (locked != null ? "Koden hører til et vindu tjeneren ikke godtar lenger → <b>avvist: gammel kode virker ikke (vernet virker)</b>. En kode som er fanget opp senere, er verdiløs." :
+          "Klokkene har drevet mer enn ett vindu fra hverandre → <b>avvist: den ekte brukeren slipper ikke inn</b>. Derfor må klokkene være synkrone."));
     }
     clear(host); host.appendChild(wrap);
     paint();
@@ -735,7 +735,7 @@
         { s: 1, f: 3, t: 2, l: "utfordring C" },
         { s: 1, f: 2, t: 1, l: "1  videresender C" },
         { s: 2, f: 0, t: 1, l: "2  lokal autentikator", cls: "lok" },
-        { s: 3, self: 1, l: "domene fjellbank-sikker.no: ingen passnøkkel ✗", cls: "bad" },
+        { s: 3, self: 1, l: "feil domene fjellbank-sikker.no: signerer ikke (vernet virker)", cls: "ok" },
         { s: 4, f: 2, t: 0, l: "«Passnøkkel feilet, skriv passordet»", cls: "bad" }
       ],
       steps: [

@@ -71,8 +71,9 @@
 .iam-blp-ctl .fld { flex-direction: column; align-items: flex-start; gap: 2px; }
 .iam-blp-ctl select { font: inherit; font-size: var(--text-sm); padding: 3px 6px; }
 .iam-blp-v p { margin: .3em 0; }
-.iam-y { color: var(--color-on-tone-ok); font-weight: 700; }
-.iam-n { color: var(--color-on-tone-danger); font-weight: 700; }
+/* Nøytral: både «tillatt» og «nektet» er policyen som virker, så ingen grønn/rød. */
+.iam-y { font-weight: 700; }
+.iam-n { color: var(--color-on-surface-variant); font-weight: 700; }
 .iam-blp-t tbody tr { cursor: pointer; }
 .iam-blp-t tbody tr:hover { background-image: linear-gradient(var(--state-hover), var(--state-hover)); }
 /* Radknappen (gradering): trykkbart svarmål som .qz-choice; valgt rad = primærkant */

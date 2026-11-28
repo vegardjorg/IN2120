@@ -59,8 +59,9 @@ table.fw-tab thead th { border-bottom: 1px solid var(--color-outline); font-weig
 .fw-any { color: var(--color-outline); }
 .fw-polrad td, li.fw-polrad { font-size: 12.5px; color: var(--color-on-surface-variant); }
 .fw-mk { margin-left: .25em; font-weight: 700; }
-.fw-mk-ja { color: var(--fw-acc); }
-.fw-mk-nei { color: var(--fw-drop); }
+/* Treffmerker er nøytrale: grønt og rødt er forbeholdt ACCEPT og DROP. */
+.fw-mk-ja { color: var(--color-primary); }
+.fw-mk-nei { color: var(--color-on-surface-variant); font-weight: 400; }
 .fw-kort { list-style: none; margin: 0; padding: 0; font-size: 12.5px; }
 .fw-kort li { display: flex; flex-wrap: wrap; gap: .2rem .4rem; align-items: baseline; padding: .3rem .35rem; border-bottom: 1px solid var(--color-outline-variant); }
 .fw-kort .fw-nr { font-weight: 700; min-width: 1.1rem; }
