@@ -484,9 +484,11 @@
           regelMerknad: "Manuell retting: 2 p per beskrevet måte, inntil 1 p ekstra for tilnærmet fungerende kode.",
           deler: [{ del: "Svar", poeng: 5, sporsmal: null, grense: "en til to setninger per måte" }]
         },
-        avvik: "Guiden beskriver måtene sensoren godtar med egne ord, men gjengir ikke kommandoer eller kode. Ekstrapoenget for kode dekkes derfor ikke. Sensorteksten finnes i qa-fila (s. 16).",
+        avvik: null,
         losning: ["Se hvilken kommando brukeren får kjøre som root: en tolk for et fullt programmeringsspråk.",
           "En tolk kan kjøre hvilken som helst kode. Får den kjøre som root, kan brukeren i praksis gjøre alt root kan.",
+          "Delen som krever sudo (pseudokode): python3 kjøres som root, og en tolk kan starte et skall, som da arver root-rettighetene.<pre>sudo python3 -c 'import os; os.system(\"/bin/bash\")'</pre>Resultatet er et interaktivt skall som kjører som root. Vil du ha et fullverdig tty, bruk <code>import pty; pty.spawn(\"/bin/bash\")</code> i stedet.",
+          "Andre måter samme rettighet kan misbrukes på: skrive til vilkårlige filer som root (for eksempel legge seg selv i <code>/etc/sudoers</code> eller lage et SUID-skall), eller lese hemmeligheter som passordhashene i <code>/etc/shadow</code>.",
           "Prinsippet: sudo-regler som gir root-tilgang til tolker, skall eller redigeringsprogram, gir full root-tilgang."],
         tips: ["Les sudo-listen og spør: kan dette programmet starte andre programmer eller skrive til vilkårlige filer? Da er det en eskaleringsvei.", "Forsvaret er minste privilegium: gi sudo bare til smale, faste kommandoer."]
       },

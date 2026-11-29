@@ -764,6 +764,7 @@
           "Sårbarheten: brukeren har fått lov til å kjøre et fillesingsprogram som root uten begrensning. Det betyr i praksis lesetilgang til alle filer på maskinen.",
           "Hvorfor det gir root: filer som bare root skal kunne lese, inneholder hemmeligheter. Den viktigste er fila med passordhashene. Hashene kan knekkes offline, og et knekt root- eller administratorpassord gir full tilgang.",
           "Andre hemmeligheter som blir lesbare: andre brukeres private SSH-nøkler, konfigurasjonsfiler med passord og lignende.",
+          "Delen som krever sudo (pseudokode): rettigheten <code>cat</code> brukes til å lese ut filer bare root skal kunne lese.<pre>sudo cat /etc/shadow &gt; shadow.txt     # passordhashene\nsudo cat /etc/passwd &gt; passwd.txt     # brukerlista\nsudo cat /home/annenbruker/.ssh/id_rsa # eller en privat nøkkel</pre>Resten skjer offline, uten sudo: <code>unshadow passwd.txt shadow.txt</code> slår sammen filene (passordfila først), og et knekkeprogram som <code>john</code> prøver passord mot hashene til et knekkes.",
           "Forsvar:<ul><li>gi sudo bare for det som trengs, aldri for generelle verktøy som kan lese eller skrive vilkårlige filer</li><li>kjør et program med faste argumenter i stedet</li><li>gå gjennom sudo-oppsettet jevnlig</li></ul>"
         ],
         tips: ["To måter = to typer hemmeligheter som blir lesbare: passordhashene (knekkes offline) og andres private filer/nøkler.", "Mange vanlige verktøy gir mer makt enn de ser ut til når de kjøres med sudo. Det er derfor minste privilegium er så viktig her."]
@@ -862,7 +863,8 @@
         losning: [
           "Brannmuren sitter mellom to segmenter, så trafikken går gjennom den og ikke til den. Regelen hører derfor hjemme i kjeden for videresendt trafikk (FORWARD), ikke INPUT eller OUTPUT.",
           "Regelen skal være så smal som mulig: kilde = web-tjeneren, mål = database-tjeneren, protokoll = TCP, destinasjonsport = databasetjenesten, handling = godta.",
-          "Alt annet er allerede blokkert, så én godta-regel lagt til er nok. Det er minste privilegium på nettverksnivå: én kilde, ett mål, én tjeneste."
+          "Alt annet er allerede blokkert, så én godta-regel lagt til er nok. Det er minste privilegium på nettverksnivå: én kilde, ett mål, én tjeneste.",
+          "Kommandoen, med protokoll (som avviket påpeker, ellers virker ikke portfilteret):<pre>iptables -A FORWARD -s 1.2.3.1 -d 5.6.7.1 -p tcp --dport 1433 -j ACCEPT</pre>Rekkefølgen på argumentene teller ikke. Uten <code>-p tcp</code> avvises <code>--dport</code>, så da blir svaret bare delvis riktig."
         ],
         tips: ["Spør deg: går trafikken til brannmuren, fra den, eller gjennom den?", "Hvis brannmuren også blokkerer trafikk ut av det indre segmentet, må svarene slippes tilbake, typisk med en tilstandsbasert regel for etablerte forbindelser tar seg av det; oppgaven spør ikke om det."]
       },
