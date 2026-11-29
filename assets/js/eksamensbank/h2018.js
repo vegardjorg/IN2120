@@ -1362,7 +1362,7 @@
     points: 3, block: "angrep", tema: ["SQL-injeksjon", "webapplikasjon", "innlogging"],
     gjenganger: ["H2024-23"],
     ordrett: true,
-    oppgave: "<p>Assume a Web login, where the user can enter an email address and a password. The entered parameters (<em>&lt;email&gt;</em> and <em>&lt;passwd&gt;</em>) are forwarded to the following SQL statement inside the Web application:</p><pre><code>SELECT userid FROM user WHERE email = '&lt;email&gt;' AND passwd = '&lt;passwd&gt;';</code></pre><p>If the SQL result is not empty, the user is authenticated.<br>An attacker enters as email:</p><pre><code>admin@company.com</code></pre><p>and as password:</p><pre><code>' OR '1'='1</code></pre><p><em>[Inndata som starter med en apostrof, slik at passordstrengen avsluttes, og deretter legger til en OR-betingelse som alltid er sann.]</em></p>",
+    oppgave: "<p>Assume a Web login, where the user can enter an email address and a password. The entered parameters (<em>&lt;email&gt;</em> and <em>&lt;passwd&gt;</em>) are forwarded to the following SQL statement inside the Web application:</p><pre><code>SELECT userid FROM user WHERE email = '&lt;email&gt;' AND passwd = '&lt;passwd&gt;';</code></pre><p>If the SQL result is not empty, the user is authenticated.<br>An attacker enters as email:</p><pre><code>admin@company.com</code></pre><p>and as password:</p><pre><code>x' or '1' = '1</code></pre><p><em>[Inndata som starter med en apostrof, slik at passordstrengen avsluttes, og deretter legger til en OR-betingelse som alltid er sann.]</em></p>",
     inspera: {
       type: "K",
       regelTekst: "Points: max 2 / Points: max 1",
@@ -1374,7 +1374,7 @@
       ]
     },
     avvik: null,
-    losning: ["A) Med passord <code>' OR '1'='1</code> blir setningen:<pre>SELECT userid FROM user WHERE email = 'admin@company.com' AND passwd = '' OR '1'='1';</pre>Apostrofen avslutter passordstrengen, og OR-betingelsen som alltid er sann gjør hele WHERE-uttrykket sant for alle rader. Spørringen returnerer alle userid-er (ikke tomt), og angriperen blir autentisert (som admin) uten å kunne passordet.", "B) SQL-injeksjon."],
+    losning: ["A) Med passord <code>x' or '1' = '1</code> blir setningen:<pre>SELECT userid FROM user WHERE email = 'admin@company.com' AND passwd = 'x' or '1' = '1';</pre>Apostrofen avslutter passordstrengen, og OR-betingelsen som alltid er sann gjør hele WHERE-uttrykket sant for alle rader. Spørringen returnerer alle userid-er (ikke tomt), og angriperen blir autentisert (som admin) uten å kunne passordet.", "B) SQL-injeksjon."],
     tips: ["Poenget er at inndata endrer selve SQL-setningen, ikke bare verdiene den sammenligner.", "AND binder sterkere enn OR: (email = … AND passwd = …) OR (alltid sant) er sant for alle rader.", "Tiltak: parametriserte spørringer (prepared statements), ikke filtrering av enkelttegn."]
   });
   P("H2018-10.2",
@@ -1386,7 +1386,7 @@
       { del: "A)", fasit: "<p>The WHERE statement is evaluated to \"TRUE\", SQL statement returns the complete userid table and the attacker is authenticated as admin.</p>", kriterier: "<p>Points: max 2</p>" },
       { del: "B)", fasit: "<p>SQL injection</p>", kriterier: "<p>Points: max 1</p>" }
     ],
-    "Fordelingen 1 + 1 i A) er antatt. Passordinndata fra arket er maskert.");
+    "Fordelingen 1 + 1 i A) er antatt.");
   hv("H2018-10.2",
     "<p>Tenk deg en vakt som leser lappen din høyt som en ordre: «Slipp inn hvis e-posten er ___ og passordet er ___.» Skriver du noe i passordfeltet som endrer selve ordren til «… eller slipp inn uansett», slipper du inn uten passord.</p>",
     "<p>Applikasjonen limer brukerens tekst rett inn i SQL-setningen. Tegn i inndata kan da endre betydningen av setningen: en apostrof avslutter strengen, og en OR-betingelse som alltid er sann, gjør hele WHERE-uttrykket sant. Spørringen gir da treff, og applikasjonen tror innloggingen lyktes. Dette heter SQL-injeksjon.</p>",

@@ -1,7 +1,6 @@
 /* IN2120 · eksamensbank H2023. Kilde: UiO, IN2120 eksamen H2023 (Inspera-utskrift med rettenøkkel og
    retteinstrukser, behandlet som sensorveiledning). Oppgavetekst og fasit ordrett.
-   Våre forklaringer (explain/losning/tips/hvorfor/svar) med egne ord.
-   Kommandolinjer fra modellsvarene (oppg. 29 og 32) er beskrevet med ord, ikke gjengitt. */
+   Våre forklaringer (explain/losning/tips/hvorfor/svar) med egne ord. */
 (function () {
   "use strict";
   var IN = (window.IN = window.IN || {});
