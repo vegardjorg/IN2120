@@ -366,7 +366,14 @@
     var maks = r.maks != null ? r.maks : (o.points != null ? +o.points : null), min = r.min != null ? r.min : 0;
     var manual = t === "K" || t === "E";
     var key = o.key || id, storeKey = "in2120:insp:" + key;
-    var fpr = hash(JSON.stringify(q));
+    var legacyFpr = hash(JSON.stringify(q)), fpr = legacyFpr;
+    if (manual) {
+      // Hjelpeord og tomme svarrammer endrer ikke selve oppgaven.
+      var answerSpec = JSON.parse(JSON.stringify(q));
+      delete answerSpec.stikkord;
+      (answerSpec.deler || []).forEach(function (d) { delete d.ramme; });
+      fpr = hash(JSON.stringify(answerSpec));
+    }
     var units = [];          // { id, kind, get(), right(v), blank(v), mark(state), fasit, explain, label }
     var checked = false;
 
@@ -888,9 +895,20 @@
     function restore() {
       try {
         var s = JSON.parse(IN.store.get(storeKey, "null"));
-        if (!s || s.h !== fpr || !Array.isArray(s.a) || s.a.length !== units.length) return;
+        if (!s || !Array.isArray(s.a) || s.a.length !== units.length) return;
+        var same = s.h === fpr || s.h === legacyFpr;
+        if (!same && (!manual || !s.a.every(function (a) { return typeof a === "string"; }))) return;
         units.forEach(function (u, i) { u.set(s.a[i]); });
         if (manual) {
+          // Behold tidligere fritekst som utkast også når oppgaven/rubrikken er endret.
+          // Gamle poeng og avkrysninger kan da ikke brukes ukritisk.
+          if (!same) {
+            if (s.a.some(function (a) { return !!norm(a); })) body.appendChild(el("p", {
+              class: "insp-man small muted", role: "status",
+              text: "Tekstsvaret er hentet fra en tidligere oppgaveversjon. Kontroller svaret og vurder det på nytt."
+            }));
+            return;
+          }
           if (sj && Array.isArray(s.k) && s.k.length === sj.punkter.length) checks = s.k.map(Boolean);
           if (s.c) vurder(false);
           return;
@@ -1049,6 +1067,20 @@
     });
     wrap.addEventListener("input", function (e) { if (e.target.tagName === "TEXTAREA" || e.target.type === "text") { if (!checked) persist(); } });
     restore();
+    if (manual) {
+      wrap.addEventListener("focusout", function (e) {
+        if (e.target.tagName === "TEXTAREA") persist();
+      });
+      // Oppdatering/lukking trenger ikke å utløse blur. Lagre det aktive feltet
+      // synkront også da; inaktive oppgaver skal ikke overskrive nyere svar.
+      function saveFocusedDraft() {
+        if (wrap.contains(document.activeElement)) persist();
+      }
+      window.addEventListener("pagehide", saveFocusedDraft);
+      document.addEventListener("visibilitychange", function () {
+        if (document.visibilityState === "hidden") saveFocusedDraft();
+      });
+    }
     straksAlle();
 
     return { key: key, maks: maks, manual: manual, score: score, check: check, reset: reset, node: wrap,
