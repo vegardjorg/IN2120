@@ -56,7 +56,9 @@
     data.id = "o-" + String(o.key).replace(/[^A-Za-z0-9_-]/g, "_");
     var on = oppgaveNode(x);
     data.oppgave = on.node;
-    return IN.examTask(host, data, { insp: on.insp });
+    var rendered = IN.examTask(host, data, { insp: on.insp });
+    if (rendered) rendered._inspApi = on.insp;
+    return rendered;
   }
 
   IN.examBank = function (host, opts) {

@@ -109,7 +109,7 @@
     }
     if (tegnet) {
       fig.classList.add("har-tegning");
-      fig.appendChild(el("figcaption", { class: "small muted", text: o.year && o.oppgave_nr ? "Figuren fra eksamensarket, tegnet på nytt." : (o.figurTekst || "Figur laget for øvingen.") }));
+      fig.appendChild(el("figcaption", { class: "small muted", text: o.mock ? (o.figurTekst || "Egen figur til prøveeksamenen.") : o.year && o.oppgave_nr ? "Figuren fra eksamensarket, tegnet på nytt." : (o.figurTekst || "Figur laget for øvingen.") }));
     } else {
       if (!f) return null;
       if (draw) IN.clear(fig);
@@ -373,7 +373,7 @@
     var wrap = el("div", { class: "insp insp-" + t + (opts.compact ? " insp-compact" : ""), "data-key": key });
 
     // Opphav: eksamensoppgave (banken: year + oppgave_nr) eller øving laget for guiden (o.opphav, se IN.opphavTekst).
-    var fraEksamen = !!(o.year && o.oppgave_nr);
+    var fraEksamen = !o.mock && !!(o.year && o.oppgave_nr);
     if (!fraEksamen && !opts.utenOpphav) {
       wrap.appendChild(el("p", { class: "insp-opphav small", html: IN.opphavTekst(o.opphav) }));
     }
@@ -639,7 +639,7 @@
     }
 
     /* --- K / E: manuelt rettet, med sjekkliste for egenvurdering --- */
-    var sj = null, vurdert = false, vurd = null, checks = [], egen = null, hintNodes = [];
+    var sj = null, vurdert = false, vurd = null, checks = [], egen = null, hintNodes = [], helperNote = null;
     if (manual) {
       var deler = q.deler && q.deler.length ? q.deler : [{ del: "", poeng: o.points }];
       deler.forEach(function (d, di) {
@@ -654,7 +654,7 @@
       });
       sj = sjekkliste(o);
       body.appendChild(el("p", { class: "insp-man small muted", html: "Rettes ikke automatisk. Skriv svaret, trykk <b>«Vurder svaret mitt»</b> og kryss av det svaret ditt dekker. " +
-        (opts.iKort ? "Anbefalt løsning og sensors retteinstrukser står i fanene <b>«Løsning»</b> og <b>«Sensorveiledning»</b>." : "Da ser du også <b>«Anbefalt løsning»</b> og sensors retteinstrukser.") }));
+        (o.mock ? "Eget løsningsforslag og foreslåtte vurderingsmomenter står under <b>«Løsning»</b>. Historisk grunnlag står under <b>«Tidligere sensor»</b>." : opts.iKort ? "Anbefalt løsning og sensors retteinstrukser står i fanene <b>«Løsning»</b> og <b>«Sensorveiledning»</b>." : "Da ser du også <b>«Anbefalt løsning»</b> og sensors retteinstrukser.") }));
     }
 
     /* --- Knapper, resultat og fasit --- */
@@ -666,10 +666,16 @@
       bar.appendChild(el("button", { class: "btn", type: "button", text: "↺ Nullstill", onclick: function () { reset(); } }));
     } else {
       bar.appendChild(el("button", { class: "btn primary insp-vurder", type: "button", text: "Vurder svaret mitt", onclick: function () { vurder(true); } }));
+      if (q.stikkord && IN.textRubric) bar.appendChild(el("button", { class: "btn insp-tolk", type: "button", text: "Tolk stikkord", onclick: tolkStikkord }));
+      if (o.mock) bar.appendChild(el("button", { class: "btn insp-ramme", type: "button", text: "Legg inn svarramme", onclick: fyllRamme }));
       bar.appendChild(el("button", { class: "btn", type: "button", text: "↺ Nullstill", onclick: function () { reset(); } }));
       vurd = el("div", { class: "insp-vurd", hidden: true, tabindex: "-1" });
     }
     wrap.appendChild(bar); wrap.appendChild(res); if (vurd) wrap.appendChild(vurd); wrap.appendChild(fasitBox);
+    if (manual && o.mock) {
+      helperNote = el("p", { class: "small muted insp-helper-note", role: "status", hidden: true });
+      wrap.insertBefore(helperNote, vurd);
+    }
     host.appendChild(wrap);
     if (!opts.iKort) tittel();
 
@@ -759,12 +765,33 @@
       if (opts.onScore) opts.onScore({ key: key, score: egen, maks: maks, manual: true });
       try { document.dispatchEvent(new CustomEvent("in:insp", { detail: { key: key, score: egen, maks: maks, manual: true } })); } catch (e) {}
     }
+    function fyllRamme() {
+      var filled = 0;
+      units.forEach(function (u, i) {
+        if (!u.isBlank(u.get())) return;
+        var d = (q.deler || [])[i] || {};
+        u.set(d.ramme || "Konklusjon: [skriv her]\n\nBegrunnelse: [skriv her]"); filled++;
+      });
+      persist();
+      if (helperNote) { helperNote.hidden = false; helperNote.textContent = filled ? "Svarramme lagt inn i " + filled + " tomme felt. Eksisterende tekst er beholdt. Bytt ut [skriv her] med dine egne svar." : "Ingen tomme svarfelt. Eksisterende tekst er beholdt."; }
+      wrap.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+    function tolkStikkord() {
+      if (!manual || !q.stikkord || !IN.textRubric) return null;
+      vurder(false);
+      var result = IN.textRubric.suggest(q.stikkord, sj.punkter, units.map(function (u) { return { del: u.del, text: u.get() }; }));
+      checks = result.map(function (r) { return r.hit; });
+      IN.qsa('.insp-sj input[type="checkbox"]', vurd).forEach(function (inp, i) { inp.checked = !!checks[i]; });
+      paintEgen(); persist(); report();
+      if (helperNote) { helperNote.hidden = false; helperNote.textContent = "Stikkordforslag: " + checks.filter(Boolean).length + " av " + checks.length + " momenter, " + num(egen) + " av " + num(maks) + " poeng. Kontroller og endre avkrysningene: stikkord alene beviser ikke at forklaringen er riktig."; }
+      return result;
+    }
     function buildVurd() {
       IN.clear(vurd); hintNodes = [];
       var fs = el("fieldset", { class: "insp-sj" });
       fs.appendChild(el("legend", { text: "Hva dekker svaret ditt?" }));
       var kildeTxt = { egen: "", svar: "Punktene er hentet fra den anbefalte løsningen.", sensor: "Punktene er hentet ordrett fra sensorveiledningen.", blandet: "Punktene er hentet fra den anbefalte løsningen og (ordrett) fra sensorveiledningen.", fallback: "" }[sj.kilde] || "";
-      fs.appendChild(el("p", { class: "small muted insp-sj-intro", text: "Kryss av det svaret ditt faktisk dekker. Sammenlign med den anbefalte løsningen og sensorveiledningen " + (opts.iKort ? "(knappene under åpner fanene i kortet). " : "under. ") + kildeTxt }));
+      fs.appendChild(el("p", { class: "small muted insp-sj-intro", text: o.mock ? "Kontroller det svaret ditt faktisk dekker, og endre avkrysningene ved behov. «Tolk stikkord» gir et forslag, ikke en faglig vurdering. Sammenlign med «Løsning» og «Tidligere sensor»." : "Kryss av det svaret ditt faktisk dekker. Sammenlign med den anbefalte løsningen og sensorveiledningen " + (opts.iKort ? "(knappene under åpner fanene i kortet). " : "under. ") + kildeTxt }));
       if (!norm(allText())) fs.appendChild(el("p", { class: "small insp-sj-tom", text: "Du har ikke skrevet noe ennå. Skriv et svar først, så blir vurderingen ærligere." }));
       var i = 0;
       sj.grupper.forEach(function (g) {
@@ -800,7 +827,12 @@
       if (user) { report(); try { vurd.focus({ preventScroll: false }); } catch (e) {} }
       return { score: egen, maks: maks, manual: true };
     }
-    if (manual) wrap.addEventListener("input", function (e) { if (vurdert && e.target.tagName === "TEXTAREA") paintHints(); });
+    if (manual) wrap.addEventListener("input", function (e) {
+      if (vurdert && e.target.tagName === "TEXTAREA") {
+        paintHints();
+        if (helperNote && !helperNote.hidden && helperNote.textContent.indexOf("Stikkordforslag:") === 0) helperNote.textContent = "Teksten er endret etter stikkordforslaget. Trykk «Tolk stikkord» igjen, eller oppdater avkrysningene selv.";
+      }
+    });
 
     function score() {
       if (manual) return { score: vurdert ? egenScore() : null, maks: maks, manual: true };
@@ -925,7 +957,7 @@
       checked = false;
       units.forEach(function (u) { u.set(u.ff ? false : null); if (u.mark) u.mark(""); });
       IN.clear(res); IN.clear(fasitBox);
-      if (manual) { vurdert = false; checks = []; egen = null; if (vurd) { IN.clear(vurd); vurd.hidden = true; } wrap.removeAttribute("data-egen-score"); }
+      if (manual) { vurdert = false; checks = []; egen = null; if (vurd) { IN.clear(vurd); vurd.hidden = true; } if (helperNote) helperNote.hidden = true; wrap.removeAttribute("data-egen-score"); }
       try { localStorage.removeItem(storeKey); } catch (e) {}
       if (opts.onScore) opts.onScore({ key: key, score: null, maks: maks, manual: manual });
       try { document.dispatchEvent(new CustomEvent("in:insp", { detail: { key: key, score: null, maks: maks, manual: manual } })); } catch (e) {}
@@ -1006,12 +1038,22 @@
     }
 
     // Lagre underveis (uten å rette)
-    wrap.addEventListener("change", function () { if (!checked) persist(); });
+    wrap.addEventListener("change", function () {
+      if (o.mock && !manual && checked) {
+        checked = false; IN.clear(res); IN.clear(fasitBox);
+        units.forEach(function (u) { if (u.mark) u.mark(""); });
+        if (IN.progress) IN.progress.set("kort:" + IN.pageId() + ":o-" + key, { status: null });
+        try { document.dispatchEvent(new CustomEvent("in:insp", { detail: { key: key, score: null, maks: maks, manual: false } })); } catch (e) {}
+      }
+      if (!checked) persist();
+    });
     wrap.addEventListener("input", function (e) { if (e.target.tagName === "TEXTAREA" || e.target.type === "text") { if (!checked) persist(); } });
     restore();
     straksAlle();
 
     return { key: key, maks: maks, manual: manual, score: score, check: check, reset: reset, node: wrap,
+      answers: function () { return units.map(function (u) { return u.get(); }); },
+      suggestKeywords: tolkStikkord, fillFrame: fyllRamme,
       vurder: function () { return vurder(true); }, sjekkliste: sj,
       status: function () {
         if (manual) return vurdert ? { score: egenScore(), maks: maks, manual: true } : null;

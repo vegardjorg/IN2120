@@ -45,6 +45,7 @@
     /* ready:false = vises nedtonet i menyen som «kommer», uten lenke. Sett true når siden er bygget. */
     { id: "index",         href: "index.html",               label: "Forside",                ready: true },
     { id: "eksamen",       href: "eksamen.html",             label: "Øv på et helt sett",     ready: true },
+    { id: "mock2026",      href: "mock2026.html",            label: "Prøveeksamen 2026",      ready: true },
     { id: "grunnbegreper", href: "01-grunnbegreper.html",    label: "1 · Grunnbegreper og fysisk", ready: true },
     { id: "krypto",        href: "02-krypto.html",           label: "2 · Kryptografi",        ready: true },
     { id: "pki",           href: "03-pki.html",              label: "3 · PKI",                ready: true },
@@ -987,13 +988,15 @@
     oppgave: { long: "Oppgave", short: "Oppgave" },
     demo:    { long: "Steg for steg", short: "Steg" },
     losning: { long: "Løsning", short: "Løsning" },
-    sensor:  { long: "Sensorveiledning", short: "Sensor" }
+    sensor:  { long: "Sensorveiledning", short: "Sensor" },
+    grunnlag: { long: "Tidligere sensor", short: "Tidligere sensor" },
+    relevans: { long: "Hvorfor relevant?", short: "Relevans" }
   };
   IN.EXAM_TABS = TABDEF;
   // Fanen en dyplenke ber om: &vis=oppgave|demo|losning|sensor, &demo=1, &perfekt=1 / &svar=1
   IN.examTabFromHash = function (h) {
     h = String(h == null ? location.hash : h);
-    return (h.match(/[#&]vis=(oppgave|demo|losning|sensor)\b/) || [])[1] ||
+    return (h.match(/[#&]vis=(oppgave|demo|losning|sensor|grunnlag|relevans)\b/) || [])[1] ||
       (/[#&]demo=1\b/.test(h) ? "demo" : /[#&](svar|perfekt)=1\b/.test(h) ? "losning" : null);
   };
   function fmtP(x) { return String(Math.round(x * 100) / 100).replace(".", ","); }
@@ -1036,6 +1039,8 @@
     if (demos.length) order.push("demo");
     if (pf || hasLos || d.kjerne || d.tips) order.push("losning");
     if (pf && pf.sensor && type !== "mock") order.push("sensor");
+    if (d.sensorgrunnlag) order.push("grunnlag");
+    if (d.relevans) order.push("relevans");
     if (pf && pf.sensor && type === "mock" && window.console) console.warn("perfekt: «sensor» ignoreres på mock-oppgaver (" + (d.key || d.title) + ")");
 
     var body = el("div", { class: "examtask-body" });
@@ -1148,7 +1153,9 @@
           }
         }
       },
-      sensor: function (p) { buildSensor(p, d, pf, type, order.indexOf("losning") >= 0); }
+      sensor: function (p) { buildSensor(p, d, pf, type, order.indexOf("losning") >= 0); },
+      grunnlag: function (p) { setContent(p, d.sensorgrunnlag); },
+      relevans: function (p) { setContent(p, d.relevans); }
     };
 
     order.forEach(function (k) { body.appendChild(panes[k]); });
