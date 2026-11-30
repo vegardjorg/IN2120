@@ -65,7 +65,7 @@
     if (!host) return;
     var active = document.body.getAttribute("data-page");
     var row = el("div", { class: "nav-row" });
-    var inner = el("div", { class: "nav-inner" });
+    var inner = el("div", { class: "nav-inner", id: "topnav-links" });
     // Merket står utenfor den rullbare lenkeraden, så det aldri rulles ut av syne når aktiv side sentreres.
     row.appendChild(el("a", { class: "nav-brand", href: "index.html",
       html: 'IN<span>2120</span>' }));
@@ -79,18 +79,36 @@
       }));
     });
     // Temaknapp ligger helt ute til siden (utenfor lenkeraden), med luft, så den ikke er i veien for menyen.
+    function scrollButton(direction, label, symbol) {
+      return el("button", { class: "nav-scroll", type: "button", "aria-label": label,
+        "aria-controls": "topnav-links", title: label, text: symbol,
+        onclick: function () {
+          var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          inner.scrollBy({ left: direction * Math.max(160, inner.clientWidth * 0.75), behavior: reduced ? "auto" : "smooth" });
+        } });
+    }
+    var left = scrollButton(-1, "Bla menyen mot venstre", "‹");
+    var right = scrollButton(1, "Bla menyen mot høyre", "›");
+    row.appendChild(left);
     row.appendChild(inner);
+    row.appendChild(right);
     clear(host);
     host.appendChild(row);
     host.appendChild(buildThemeToggle());
 
     // Vis vannrett scroll-hint (uttoning) på menyen bare når lenkene faktisk er bredere enn plassen.
     function syncNavScroll() {
+      // Mål plassen uten pilene, så de ikke selv holder en ellers kort meny i overflow.
+      // På mobil er pilene display:none og tar ingen plass.
+      var reserved = left.offsetWidth ? left.offsetWidth + right.offsetWidth + 2 * (parseFloat(window.getComputedStyle(row).columnGap) || 0) : 0;
+      row.classList.toggle("nav-overflow", inner.scrollWidth > inner.clientWidth + reserved + 2);
       var over = inner.scrollWidth > inner.clientWidth + 2;
       inner.classList.toggle("scroll-x", over);
       // Uttoning bare på den siden der det finnes flere lenker
       inner.classList.toggle("fade-l", over && inner.scrollLeft > 2);
       inner.classList.toggle("fade-r", over && inner.scrollLeft + inner.clientWidth < inner.scrollWidth - 2);
+      left.disabled = inner.scrollLeft <= 2;
+      right.disabled = inner.scrollLeft + inner.clientWidth >= inner.scrollWidth - 2;
     }
     syncNavScroll();
     // Mobil: rull aktiv side inn i menyen, så man ser hvor man er
@@ -107,6 +125,7 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(centerActive);
     window.addEventListener("resize", syncNavScroll);
     inner.addEventListener("scroll", syncNavScroll);
+    if (window.ResizeObserver) new ResizeObserver(syncNavScroll).observe(inner);
   }
 
   /* ---------- Tema (lys/mørk/system) ---------- */
