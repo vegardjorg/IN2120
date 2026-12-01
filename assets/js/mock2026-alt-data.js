@@ -992,6 +992,19 @@
     29:['Nøkkelrom: [skriv her]\nTid i sekunder og timer: [skriv her]','Krav til søketid: [skriv her]\nUtregning: [skriv her]\nMinste antall tegn: [skriv her]','Salt beskytter mot: [skriv her]\nSalt beskytter ikke mot: [skriv her]','Rammeverk, nivå og begrunnelse: [skriv her]\nAutentisering og nødvendige egenskaper: [skriv her]']
   };
   tasks.forEach(function (o) {
+    // Skilletegn mellom formler må ikke kunne leses som multiplikasjon.
+    // Hver formel/hjelpeverdi får derfor sitt eget felt, uten prikkseparator.
+    o.oppgave = o.oppgave.replace(/<p class="small muted">(Hjelpetall|Formler):([\s\S]*?)<\/p>/g, function (whole, title, body) {
+      var rows = [], last = 0, match, pattern = /<code>([\s\S]*?)<\/code>/g;
+      var labels = title === 'Formler' ? ['Hyppighet (hendelser/år)', 'Konsekvens (MNOK per hendelse)', 'Risiko (MNOK/år)', 'Risikoreduksjon (MNOK/år)', 'Netto gevinst (MNOK/år)', 'ROI (forholdstall)'] : [];
+      while ((match = pattern.exec(body))) {
+        rows.push('<li>' + (labels[rows.length] ? '<b>' + labels[rows.length] + '</b>' : '') + '<code>' + match[1] + '</code></li>');
+        last = pattern.lastIndex;
+      }
+      if (!rows.length) return whole;
+      var tail = body.slice(last).replace(/^[\s.·]+/, '').trim();
+      return '<section class="mock-formula-reference" aria-label="' + title + '"><h4>' + title + '</h4><ul class="mock-formula-list">' + rows.join('') + '</ul></section>' + (tail ? '<p class="small muted">' + tail + '</p>' : '');
+    });
     if (o.inspera.type !== 'E') return;
     var n=Number(o.key.split('-').pop());
     o.inspera.stikkord=wordRules[n];

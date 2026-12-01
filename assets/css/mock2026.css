@@ -6,6 +6,11 @@
 .mock-case-fig { margin: 14px 0; padding: 10px; background: var(--color-surface-container-lowest); border: 1px solid var(--color-outline-variant); border-radius: 10px; }
 .mock-case-access { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 14px; }
 .mock-table-scroll { max-width:100%; overflow-x:auto; }
+.mock-formula-reference { margin:16px 0; }
+.mock-formula-list { display:grid; gap:8px; margin:8px 0; padding:0; list-style:none; }
+.mock-formula-list > li { display:flex; flex-direction:column; gap:5px; padding:12px 14px; border:1px solid var(--color-outline-variant); border-left:4px solid var(--color-outline-variant); border-radius:8px; background:var(--color-surface-container-lowest); min-width:0; }
+.mock-formula-list > li:nth-child(even) { background:var(--color-surface-container-high); }
+.mock-formula-list code { background:transparent; padding:0; white-space:normal; overflow-wrap:anywhere; line-height:1.7; }
 #mock-exam .bank-insp, #mock-exam .insp, #mock-exam .et-content { min-width:0; max-width:100%; }
 .mock-network-dialog { width:min(960px,94vw); max-width:94vw; max-height:90vh; box-sizing:border-box; overflow:auto; padding:20px; border:1px solid var(--color-outline-variant); border-radius:var(--radius-lg); background:var(--color-surface-container-lowest); color:var(--color-on-surface); }
 .mock-network-dialog::backdrop { background:rgb(0 0 0 / .6); }
