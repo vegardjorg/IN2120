@@ -12,6 +12,17 @@
     ["Case: NordVind Energi AS", 48]
   ];
   var tasks = [];
+  // Samme oppslag i felles casetekst og i selve risikooppgaven.
+  var riskReference = '<aside class="mock-risk-reference" aria-label="Risikoskalaer og risikonivå">' +
+    '<h4>Risikotabell til oppgaven</h4>' +
+    '<p><b>Sannsynlighetsnivå:</b> Aldri (0), Sjelden (1), Usannsynlig (2), Mulig (3), Sannsynlig (4), Snarest (5).</p>' +
+    '<p><b>Konsekvensnivå:</b> Ingen (0), Ubetydelig (1), Liten (2), Betydelig (3), Stor (4), Verst (5).</p>' +
+    '<div class="table-wrap"><table class="tbl"><caption>Sum av sannsynlighetsnivå og konsekvensnivå gir risikonivå</caption>' +
+    '<thead><tr><th scope="col">Sum av nivåene</th><th scope="col">Risikonivå</th></tr></thead><tbody>' +
+    '<tr><td>0–2</td><td>N</td></tr><tr><td>3–4</td><td>VL</td></tr><tr><td>5</td><td>L</td></tr>' +
+    '<tr><td>6</td><td>M</td></tr><tr><td>7</td><td>H</td></tr><tr><td>8</td><td>VH</td></tr>' +
+    '<tr><td>9–10</td><td>E</td></tr></tbody></table></div>' +
+    '<p><b>Akseptgrense:</b> M og lavere aksepteres. Risiko over M skal håndteres.</p></aside>';
 
   function esc(s) {
     return String(s).replace(/[&<>"]/g, function (c) {
@@ -596,7 +607,10 @@
   // 20 · Kvantitativ risiko og ROI (8p · E)
   addE(20, 2, "Ingrid: «Hva er risikoen for løsepengevirus, og hva bør vi betale for?»",
     "<blockquote class=\"mock-note\"><b>Ingrid (daglig leder):</b> «En annen kraftprodusent mistet fakturering og driftssystemer i en hel uke etter løsepengevirus. Hvor stor er risikoen for oss, og hvilket tiltak gir mest igjen for pengene?»</blockquote>" +
-    "<p>Sikkerhetsgruppen har vurdert hendelsen <i>«løsepengevirus krypterer ERP-tjeneren»</i> i dagens situasjon: <b>Sannsynlighet = Mulig (3)</b>, <b>Konsekvens = Stor (4)</b>. Bruk risikomodellen fra casen (<code>S = 40</code> hendelser/år for nivå 5, <code>V = 200 MNOK</code> for nivå 5, akseptnivå <b>M og lavere</b>).</p>" +
+    "<p>Sikkerhetsgruppen har vurdert hendelsen <i>«løsepengevirus krypterer ERP-tjeneren»</i> i dagens situasjon: <b>Sannsynlighet = Mulig (3)</b>, <b>Konsekvens = Stor (4)</b>. Bruk risikotabellen, kalibreringen og forutsetningene nedenfor.</p>" +
+    riskReference +
+    '<p><b>Kalibrering for denne oppgaven:</b> Nivå 5 for sannsynlighet tilsvarer <code>S = 40</code> hendelser/år. Nivå 5 for konsekvens tilsvarer <code>V = 200 MNOK</code> per hendelse. <code>P_kvan</code> er forventet antall hendelser per år, <code>K_kvan</code> er tap per hendelse, og <code>R_kvan</code> er forventet tap per år. <b>1 MNOK = 1 million kroner.</b></p>' +
+    '<p><b>Forutsetninger:</b> Bruk de oppgitte effektene og årlige kostnadene. Når begge tiltak innføres, gjelder begge nivåendringene samtidig, og kostnadene legges sammen. Se bort fra andre effekter og krav enn dem som er oppgitt; begrunn anbefalingen ut fra økonomisk nytte og akseptgrensen. ROI kan oppgis som forholdstall eller prosent, men skriv hvilken form du bruker.</p>' +
     "<p class=\"small muted\">Formler: <code>P_kvan = S · 10^(P_kval − 5)</code> · <code>K_kvan = V · 10^(K_kval − 5)</code> · <code>R_kvan = P_kvan · K_kvan</code> · <code>Risikoreduksjon = R_før − R_etter</code> · <code>Netto gevinst = Risikoreduksjon − Kostnad</code> · <code>ROI = Netto gevinst / Kostnad</code>.</p>" +
     "<table class=\"tbl\"><thead><tr><th>Tiltak</th><th>Effekt</th><th>Årlig kostnad</th></tr></thead><tbody>" +
     "<tr><td><b>T1</b> Nettverkssegmentering og rask gjenoppretting</td><td>Konsekvens fra Stor (4) til Betydelig (3)</td><td>2,0 MNOK</td></tr>" +
@@ -931,6 +945,7 @@
       '</figure>' +
       '<h4>Risikomodell</h4>' +
       '<p>NordVind Energi AS bruker kursets kvantitative og kvalitative risikomodell med kalibrering <code>S = 40</code> hendelser/år for nivå 5 (Snarest) og <code>V = 200 MNOK</code> for nivå 5 (Verst). Selskapet aksepterer risiko på nivå <b>M og lavere</b>.</p>' +
+      riskReference +
     '</article>';
 
   // Hver regel følger ett vurderingspunkt. AND mellom grupper, OR mellom
