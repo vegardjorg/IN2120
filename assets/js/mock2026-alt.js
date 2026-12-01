@@ -31,6 +31,55 @@
     networkDialog.addEventListener("click", function (e) { if (e.target === networkDialog) close.click(); });
   }
 
+  function distinguishQuestion(card, o) {
+    var original = card.querySelector('.bank-oppg'), intro = original && original.querySelector('.bank-otekst');
+    var input = original && original.querySelector('.bank-insp');
+    if (!original || !input) return;
+    var manual = ['E', 'K'].indexOf(o.inspera.type) >= 0;
+    // Rene instruksjoner er selve oppgaven. Situasjoner, tall og referanser
+    // er opplysninger. Oppgave 14 har hele spørsmålet i introduksjonen.
+    var hasInfo = intro && (manual && o.key !== 'MOCK2026ALT-14' || /MOCK2026ALT-(6|7|15|17|22)$/.test(o.key));
+    // Flytt selve avkryssingsinstruksen til det hvite oppgaveområdet.
+    if (o.key === 'MOCK2026ALT-6') intro.innerHTML = o.oppgave.replace(/Kryss av for <b>alle<\/b> påstandene som er riktige\./, '');
+    if (o.key === 'MOCK2026ALT-17') intro.innerHTML = o.oppgave.replace(/^<p>[\s\S]*?<br>/, '<p>');
+    var answerArea = el('section', { class: 'mock-question-area', id: o.key + '-questions', tabindex: '-1', 'aria-labelledby': o.key + '-question-title' });
+    answerArea.appendChild(el('h3', { id: o.key + '-question-title', class: 'mock-area-title', text: manual ? 'Delspørsmål og dine svar' : 'Oppgave – svar her' }));
+    var instructions = {
+      'MOCK2026ALT-6': 'Kryss av for alle påstandene som er riktige.',
+      'MOCK2026ALT-7': 'Fyll ut risikoverdi, risikonivå og om risikoen må håndteres for hver hendelse.',
+      'MOCK2026ALT-15': 'Regn ut feilratene i prosent og velg riktig effekt av terskelendringen.',
+      'MOCK2026ALT-17': 'Kryss av for alle UPS-typene som håndterer hvert strømproblem. Det kan være flere kryss i samme rad.',
+      'MOCK2026ALT-22': 'Velg fase i Cyber Kill Chain for hver hendelse og ATT&CK-taktikk for de tre angitte hendelsene.'
+    };
+    if (instructions[o.key]) answerArea.appendChild(el('p', { text: instructions[o.key] }));
+    if (!hasInfo && intro) answerArea.appendChild(intro);
+    answerArea.appendChild(input); original.appendChild(answerArea);
+    if (!hasInfo) return;
+    var info = el('details', { class: 'mock-task-info', id: o.key + '-information', open: true });
+    var infoSummary = el('summary', null, [
+      el('strong', { text: 'Opplysninger til oppgaven' }),
+      el('span', { class: 'mock-info-hint', text: 'Situasjon, tall og oppslag · kan foldes sammen' })
+    ]);
+    info.appendChild(infoSummary); info.appendChild(intro); original.insertBefore(info, answerArea);
+    var currentQuestion = answerArea;
+    function goToQuestions() { currentQuestion.scrollIntoView({ block: 'start' }); currentQuestion.focus({ preventScroll: true }); }
+    function goToInfo(target) {
+      currentQuestion = target || answerArea; info.open = true;
+      infoSummary.scrollIntoView({ block: 'start' }); infoSummary.focus({ preventScroll: true });
+    }
+    var shortcuts = el('nav', { class: 'mock-task-shortcuts', 'aria-label': 'Finn opplysninger eller spørsmål i oppgave ' + o.nr }, [
+      el('button', { type: 'button', class: 'btn sm primary', text: 'Til delspørsmål og svar ↓', onclick: function () { currentQuestion = answerArea; goToQuestions(); } }),
+      el('button', { type: 'button', class: 'btn sm', text: 'Til opplysningene ↑', onclick: function () { goToInfo(answerArea); } })
+    ]);
+    original.insertBefore(shortcuts, info);
+    info.appendChild(el('button', { type: 'button', class: 'btn sm mock-info-return', text: 'Tilbake til spørsmålet ↓', onclick: goToQuestions }));
+    IN.qsa('.insp-del', answerArea).forEach(function (part) {
+      part.tabIndex = -1;
+      var head = part.querySelector('.insp-del-h');
+      if (head) head.appendChild(el('button', { type: 'button', class: 'mock-part-reference', text: 'Se opplysningene ↑', onclick: function () { goToInfo(part); } }));
+    });
+  }
+
   try {
     var probe = "in2120:mock2026alt:storage-test";
     localStorage.setItem(probe, "1"); localStorage.removeItem(probe);
@@ -105,6 +154,7 @@
     ex.oppgaver.filter(function (o) { return o.section === i + 1; }).forEach(function (o) {
       o.nr = ex.oppgaver.indexOf(o) + 1;
       var card = IN.examBank.card(sec, { ex: ex, y: ex.id, o: o, utenSprak: true });
+      distinguishQuestion(card, o);
       if (i === 1) {
         var access = el("nav", { class: "mock-case-access", "aria-label": "Felles grunnlag for oppgave " + o.nr }, [
           el("a", { class: "btn sm", href: "#case-nordvind", text: "Til case og risikomodell" }),
