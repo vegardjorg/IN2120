@@ -12,6 +12,24 @@
   var autos = ex.oppgaver.filter(function (o) { return ["E", "K"].indexOf(o.inspera.type) < 0; });
   var manualMax = ex.oppgaver.filter(function (o) { return ["E", "K"].indexOf(o.inspera.type) >= 0; }).reduce(function (s, o) { return s + o.points; }, 0);
   var autoMax = ex.points - manualMax;
+  var networkDialog = null;
+
+  function showNetwork() {
+    if (!networkDialog) return;
+    if (networkDialog.showModal) networkDialog.showModal(); else networkDialog.setAttribute("open", "");
+  }
+
+  function buildNetworkDialog(figure) {
+    var close = el("button", { class: "btn sm", type: "button", text: "Lukk nettverkskart" });
+    networkDialog = el("dialog", { class: "mock-network-dialog", "aria-labelledby": "mock-network-title" }, [
+      el("h2", { id: "mock-network-title", text: "NordVind Energi – nettverkskart" }),
+      el("p", { class: "small", text: "Rull selve kartet sidelengs på liten skjerm. Lukk med knappen eller Escape for å gå tilbake til oppgaven." }), close
+    ]);
+    var scroll = el("div", { class: "mock-network-scroll", tabindex: "0", role: "region", "aria-label": "Nettverkskart, kan rulles sidelengs" });
+    scroll.appendChild(figure.cloneNode(true)); networkDialog.appendChild(scroll); document.body.appendChild(networkDialog);
+    close.addEventListener("click", function () { if (networkDialog.close) networkDialog.close(); else networkDialog.removeAttribute("open"); });
+    networkDialog.addEventListener("click", function (e) { if (e.target === networkDialog) close.click(); });
+  }
 
   try {
     var probe = "in2120:mock2026alt:storage-test";
@@ -66,6 +84,11 @@
     if (i === 1 && ex.caseHtml) {
       var caseWrap = el("div");
       caseWrap.innerHTML = ex.caseHtml;
+      var figure = caseWrap.querySelector(".mock-case-fig");
+      if (figure) {
+        buildNetworkDialog(figure);
+        figure.appendChild(el("button", { class: "btn sm", type: "button", text: "Forstørr nettverkskart", onclick: showNetwork }));
+      }
       sec.appendChild(caseWrap);
     }
     host.appendChild(sec);
@@ -82,6 +105,14 @@
     ex.oppgaver.filter(function (o) { return o.section === i + 1; }).forEach(function (o) {
       o.nr = ex.oppgaver.indexOf(o) + 1;
       var card = IN.examBank.card(sec, { ex: ex, y: ex.id, o: o, utenSprak: true });
+      if (i === 1) {
+        var access = el("nav", { class: "mock-case-access", "aria-label": "Felles grunnlag for oppgave " + o.nr }, [
+          el("a", { class: "btn sm", href: "#case-nordvind", text: "Til case og risikomodell" }),
+          el("button", { class: "btn sm", type: "button", text: "Vis nettverkskart", onclick: showNetwork })
+        ]);
+        var questionPane = card.querySelector('[data-et-pane="oppgave"]') || card.querySelector('[role="tabpanel"]');
+        if (questionPane) questionPane.insertBefore(access, questionPane.firstChild);
+      }
       cards[o.key] = card;
       var jump = el("a", { class: "mock-jump", href: "#" + card.id }, [
         el("span", { text: String(o.nr) }),
@@ -98,6 +129,14 @@
       links.appendChild(jump);
       readScore(o);
     });
+  });
+
+  // Tabeller med svarfelt får lokal rulling. En bred tabell skal ikke utvide
+  // hele mobilens dokumentbredde eller skjule resten av navigasjonen.
+  IN.qsa("table", host).forEach(function (table) {
+    if (table.closest(".table-wrap")) return;
+    var wrap = el("div", { class: "table-wrap mock-table-scroll", tabindex: "0", role: "region", "aria-label": "Oppgavetabell, kan rulles sidelengs" });
+    table.parentNode.insertBefore(wrap, table); wrap.appendChild(table);
   });
 
   host.addEventListener("input", paint);

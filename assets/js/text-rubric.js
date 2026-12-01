@@ -5,6 +5,7 @@
   var IN = window.IN = window.IN || {};
   function normal(s) {
     return String(s || "").toLowerCase().replace(/<[^>]*>/g, " ")
+      .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, function (power) { return " ^" + power.split("").map(function (c) { return "⁰¹²³⁴⁵⁶⁷⁸⁹".indexOf(c); }).join(""); })
       .replace(/ø/g, "o").replace(/æ/g, "ae").replace(/å/g, "a")
       .replace(/[^a-z0-9]+/g, " ").replace(/\s+/g, " ").trim();
   }

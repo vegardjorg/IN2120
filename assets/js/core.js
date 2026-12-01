@@ -1085,6 +1085,8 @@
     });
     var curTab = order[0], resetOnOpen = false, builders = null;
     function show(id, focus) {
+      // Automatoppgaver har rettenøkkel under Løsning, ikke en egen sensorfane.
+      if (id === "sensor" && !btns.sensor && btns.losning) id = "losning";
       if (!btns[id]) return false;
       resetOnOpen = false;
       curTab = id;
@@ -1348,8 +1350,8 @@
     tab.appendChild(tb); wrap.appendChild(tab); host.appendChild(wrap);
   }
   IN.simpleTable = simpleTable;
-  function richParts(host, p) {
-    [].concat(p.kode || [], p.sql || []).forEach(function (s) { sqlBlock(host, s); });
+  function richParts(host, p, skipCode) {
+    [].concat(skipCode ? [] : p.kode || [], p.sql || []).forEach(function (s) { sqlBlock(host, s); });
     [].concat(p.formel || []).forEach(function (s) { host.appendChild(el("pre", { class: "et-pf-pre et-formel", text: String(s) })); });
     if (p.tabell) [].concat(p.tabell).forEach(function (t) { simpleTable(host, t); });
   }
@@ -1377,7 +1379,7 @@
       var main = el("div", { class: "et-pf-main" });
       if (sv.tekst) main.appendChild(el("div", { class: "et-pf-txt", html: proseHTML(sv.tekst) }));
       if (sv.kode) { var ch = el("div", { class: "et-pf-code" }); main.appendChild(ch); codeBlock(ch, sv.kode); }
-      richParts(main, sv);
+      richParts(main, sv, true);
       if (sv.fig) {
         var fig = el("figure", { class: "exam-fig et-pf-fig" }), fh = el("div", { class: "exam-fig-h" });
         fig.appendChild(fh);

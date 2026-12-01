@@ -35,7 +35,7 @@
     if (!sources || !sources.length) {
       return '<p class="callout"><b>Ingen direkte parallell i H2018–H2025.</b> Temaet dekkes av årets forelesninger/pensum, men har ikke en direkte sammenlignbar sensorveiledning i arkivet. Vurderingskriteriene i dette settet er laget for øving.</p>';
     }
-    return '<p class="callout"><b>Historisk sensorgrunnlag fra lignende oppgaver (ikke offisiell 2026-fasit).</b> Hvert punkt viser hvilken eksamen det er hentet fra og hva det ble spurt om der, slik at sammenligningen ikke blir misvisende.</p>' +
+    return '<p class="callout"><b>Historisk sensorgrunnlag fra lignende oppgaver (ikke offisiell 2026-fasit).</b> Hvert punkt viser hvilken eksamen det er hentet fra og hva det ble spurt om der. Lenken åpner sensorveiledningen der den finnes; for automatoppgaver åpnes rettenøkkelen under Løsning.</p>' +
       sources.map(function (s) {
         var id = s.key.replace(/[^A-Za-z0-9_-]/g, "_");
         return '<section class="mock-source">' +
@@ -141,7 +141,7 @@
       kolonner: ["Konfidensialitet", "Integritet", "Tilgjengelighet"],
       rader: [
         { s: "Full diskkryptering på tjenestemobiler og bærbare PC-er.", svar: [0], explain: "Hindrer at uvedkommende kan lese innholdet ved tyveri eller tap: konfidensialitet." },
-        { s: "Kryptografisk hashkjede i revisjonsloggen der hver linje inneholder hashen av forrige linje.", svar: [1], explain: "Gjør uautoriserte endringer eller sletting i loggen oppdagbare: integritet." },
+        { s: "Kryptografisk hashkjede i revisjonsloggen, med et separat beskyttet kontrollpunkt for kjeden.", svar: [1], explain: "Bidrar til integritetskontroll når et kontrollpunkt eller kjedehodet er beskyttet. Uten slik forankring kan en angriper omskrive hele loggen og beregne kjeden på nytt." },
         { s: "Geografisk redundant reservetjener som automatisk tar over ved strøm- eller maskinvarefeil.", svar: [2], explain: "Sikrer at tjenesten fortsatt kan brukes når primærsystemet feiler: tilgjengelighet." },
         { s: "Kryptografisk signering av programvarepakker før utsending til brukere.", svar: [1], explain: "Bekrefter at koden ikke er endret underveis og stammer fra riktig utgiver: integritet." }
       ]
@@ -151,7 +151,7 @@
      src("H2024-3", "Tilsvarende KIT-matrise der ulike angrep skulle kobles til brutt sikkerhetsmål.", "Samme skille mellom innsyn, endring og manglende tilgang; minuspoeng ved feil gjør at man må fokusere på primærmålet.")],
     ["Kryptering skjuler innhold, signatur og hashkjede avslører endring, og reservetjener holder tjenesten oppe.",
      "Skille mellom K, I og T handler om tiltakets hovedformål: hemmelighold, vern mot uautorisert endring, eller kontinuerlig drift.",
-     "Diskkryptering alene hindrer ikke sletting (tilgjengelighet), men beskytter primært konfidensialitet ved fysisk tap. Hashkjeder og signaturer sikrer integritet."]);
+     "Diskkryptering alene hindrer ikke sletting (tilgjengelighet), men beskytter primært konfidensialitet ved fysisk tap. Signaturer og hashkjeder med beskyttet forankring gir integritetskontroll; en uforankret hashkjede kan omskrives sammen med loggen."]);
 
   // 3 · Autorisering og tilgangskontroll (2p · F1 med 2 deler)
   addAuto(3, 1, "Autorisering og brudd på tilgangskontroll",
@@ -204,14 +204,14 @@
 
   // 4 · Omstokket alfabet og nøkkelrom (3p · E)
   addE(4, 1, "Monoalfabetisk substitusjon og nøkkelrom",
-    "<p>Et substitusjonschiffer erstatter hver bokstav i det norske alfabetet (29 bokstaver, A–Å) med en annen bokstav fra samme alfabet. Nøkkelen er en omstokking (permutasjon) av alfabetet, slik at antall mulige nøkler er <code>29!</code>.</p><p class=\"small muted\">Hjelpetall: <code>29! ≈ 8,8 · 10³⁰</code> · <code>10³ ≈ 2¹⁰</code> · <code>2³ = 8</code>.</p>",
+    "<p>Et substitusjonschiffer erstatter hver bokstav i det norske alfabetet (29 bokstaver, A–Å) med en bokstav fra samme alfabet. Nøkkelen er en omstokking (permutasjon) av alfabetet, slik at antall mulige nøkler er <code>29!</code>.</p><p class=\"small muted\">Hjelpetall: <code>29! ≈ 8,8 · 10³⁰</code> · <code>10³ ≈ 2¹⁰</code> · <code>2³ = 8</code>.</p>",
     [
       p("A)", 1, "Omtrent hvor mange bit tilsvarer nøkkelrommet? Vis utregningen.", "kort utregning",
         "Nøkkelrommet tilsvarer omtrent <b>103 bit</b>: <code>29! ≈ 8,8 · 10³⁰ ≈ 2³ · (10³)¹⁰ ≈ 2³ · (2¹⁰)¹⁰ = 2¹⁰³</code> (eksakt ca. 102,8 bit).",
         [[0.5, "Bruker 10³ ≈ 2¹⁰ (eller log₂) riktig på 10³⁰ → 2¹⁰⁰."], [0.5, "Legger til faktoren ~8 ≈ 2³ og lander på ca. 103 bit."]],
         { formel: "29! ≈ 8,8 · 10³⁰ ≈ 2³ · (10³)¹⁰ ≈ 2³ · (2¹⁰)¹⁰ = 2¹⁰³  ⇒  ≈ 103 bit" }),
       p("B)", 1, "Sammenlign med AES-128. Er nøkkelrommet stort nok til å motstå rent uttømmende nøkkelsøk? Svar med maks to setninger.", "maks to setninger",
-        "Nøkkelrommet på ca. 103 bit er 2²⁵ (ca. 33 millioner) ganger mindre enn AES-128, men likevel altfor stort til rent uttømmende søk i praksis. Selv med enorme regneressurser ville det tatt mange milliarder år å prøve alle nøklene.",
+        "Nøkkelrommet på ca. 103 bit er 2²⁵ (ca. 33 millioner) ganger mindre enn AES-128, men likevel altfor stort til rent uttømmende søk i praksis. Tidsbruken avhenger av antall nøkkelprøver per sekund; stort nøkkelrom alene sier ikke noe om svakheter som frekvensanalyse.",
         [[0.5, "Sammenligner konkret med 128 bit (mindre enn AES-128)."], [0.5, "Konkluderer riktig med at ~103 bit fortsatt er for stort for rent uttømmende søk."]]),
       p("C)", 1, "Likevel kan chifferet knekkes raskt. Forklar hvorfor med maks to setninger.", "maks to setninger",
         "Chifferet er monoalfabetisk, slik at hver klartekstbokstav alltid blir til den samme chifferbokstaven. Dermed bevares bokstav- og mønsterfrekvensene i språket, og en angriper kan knekke det med frekvensanalyse uten å søke gjennom hele nøkkelrommet.",
@@ -221,15 +221,15 @@
      src("H2021-4.1", "Utregning av antall nøkler og tilsvarende bitlengde (2p).", "Vektla korrekt omregning mellom antall nøkler og bitlengde (log₂).")],
     ["Selv om det finnes ufattelig mange måter å stokke alfabetet på, avslører hyppige bokstaver som E og R koden med en gang.",
      "Stort nøkkelrom er nødvendig, men aldri tilstrekkelig: strukturelle svakheter (som frekvensbevaring) omgår uttømmende søk fullstendig.",
-     "log₂(29!) ≈ 102,81 bit gir god beskyttelse mot ren brute-force, men monoalfabetisk substitusjon lekker statistisk struktur (unigram-, bigram- og ordfrekvenser)."]);
+     "log₂(29!) ≈ 102,80 bit gir god beskyttelse mot ren brute-force, men monoalfabetisk substitusjon lekker statistisk struktur (unigram-, bigram- og ordfrekvenser)."]);
 
   // 5 · Sikker oppstart og målt oppstart (2p · E)
   addE(5, 1, "Sikker oppstart (UEFI) og målt oppstart (TPM)",
     "<p>Moderne datamaskiner bruker ofte både sikker oppstart (Secure Boot) og målt oppstart (Measured Boot) for å beskytte oppstartskjeden.</p>",
     [
       p("A)", 1, "Hva utgjør tillitsankeret i sikker oppstart med UEFI? Svar med maks to setninger.", "maks to setninger",
-        "Tillitsankeret er plattformnøkkelen (PK) og tilhørende betrodde sertifikater/offentlige nøkler lagret i fastvaren (UEFI) på hovedkortet. De brukes til å verifisere digitale signaturer på oppstartskomponentene før de får kjøre.",
-        [[1, "Peker på offentlige nøkler/sertifikater (plattformnøkkel/PK) lagret beskyttet i UEFI-fastvaren."]]),
+        "I kursets modell er <b>plattformnøkkelen (PK)</b> i UEFI tillitsankeret som beskytter styringen av hvilke nøkler og oppstartskomponenter som skal godtas. Selve oppstartskoden kontrolleres mot godkjenningsdatabasen <b>db</b> og sperrelisten <b>dbx</b>; PK brukes ikke direkte til å verifisere hver oppstartskomponent.",
+        [[1, "Identifiserer plattformnøkkelen (PK) i UEFI som kursets tillitsanker. Forklarer at den beskytter tillitsoppsettet; ikke bland PK med db/dbx som brukes ved kontroll av oppstartskoden."]]),
       p("B)", 1, "Hva er hovedforskjellen mellom sikker oppstart og målt oppstart (med TPM)? Svar med maks to setninger.", "maks to setninger",
         "Sikker oppstart <b>hindrer</b> usignert eller uautorisert kode fra å starte ved å verifisere signaturer underveis. Målt oppstart stopper ikke oppstarten selv, men beregner kryptografiske hasher av hvert steg og lagrer dem sikkert i TPM-ens PCR-registre, slik at tilstanden senere kan kontrolleres (attestasjon) eller brukes til å låse opp nøkler.",
         [[0.5, "Sikker oppstart: verifiserer signaturer og blokkerer uautorisert kode."], [0.5, "Målt oppstart: hasher/måler hvert steg inn i TPM (PCR) uten å blokkere direkte, for kontroll/forsegling."]])
@@ -238,7 +238,7 @@
      src("H2018-5.3", "Fritekst om TPM sine tre hovedtjenester og BitLocker (4p).", "La vekt på sikker måling/integritetskontroll (PCR), forsegling/beskyttet nøkkellagring og fjernattestasjon.")],
     ["Sikker oppstart er dørvakten som stopper feil kode; målt oppstart er loggboka som noterer nøyaktig hva som startet.",
      "Sikker oppstart håndhever signerte komponenter (forebyggende), mens målt oppstart dokumenterer oppstartstilstanden i TPM (detekterende / grunnlag for forsegling).",
-     "UEFI Secure Boot bygger en verifikasjonskjede fra PK/KEK/db. Measured Boot utvider PCR-verdier (PCR_ny = H(PCR_gammel || måling)) i TPM for attestasjon og disk-krypteringsforsegling."]);
+     "UEFI Secure Boot bruker PK til å beskytte tillitsoppsettet, KEK til autoriserte oppdateringer av db/dbx, og db/dbx til kontroll av tillatt og sperret oppstartskode. Measured Boot utvider PCR-verdier (PCR_ny = H(PCR_gammel || måling)) i TPM for attestasjon og disk-krypteringsforsegling."]);
 
   // 6 · Bottnett og DDoS (2p · FF)
   addAuto(6, 1, "Bottnett og distribuerte tjenestenektangrep",
@@ -259,7 +259,7 @@
       ],
       svar: [0, 2, 3, 5],
       explain: [
-        "Riktig: Mirai skannet etter åpne Telnet/SSH-porter og logget inn med en kort liste over fabrikkpassord.",
+        "Riktig: Mirai skannet etter åpne Telnet-porter (23/2323) og logget inn med en kort liste over fabrikkpassord.",
         "Feil: Det var et tjenestenektangrep (tilgjengelighet), ikke datatyveri.",
         "Riktig: Bottmaster styrer bottene gjennom en C2-infrastruktur.",
         "Riktig: Selv om selve webtjenerne virket, førte DNS-bortfallet til at brukerne ikke fant IP-adressene deres.",
@@ -524,19 +524,19 @@
       multi: true,
       kolonner: ["F-UPS", "LI-UPS", "O-UPS", "G-UPS"],
       rader: [
-        { s: "Strømbrudd som varer i flere døgn", svar: [3], explain: "Bare generator + UPS (G-UPS) kan levere strøm over flere døgn; batterier alene går tomme." },
-        { s: "Kortvarig spenningsfall (undervoltage / sag)", svar: [1, 2, 3], explain: "LI-UPS regulerer spenningen, og O-UPS/G-UPS regenererer alltid ren strøm. F-UPS slår ofte ikke inn raskt nok på milde fall." },
-        { s: "Langvarig strømbrudd (minutter til noen timer)", svar: [0, 1, 2, 3], explain: "Alle UPS-typer har batteri til å håndtere bortfall en begrenset periode (eller kontrollert nedstenging)." },
+        { s: "Strømbrudd i flere døgn, utover dimensjonert batteritid", svar: [3], explain: "G-UPS kan gi utholdenhet utover batteritiden når generatoren har nok drivstoff, vedlikehold og kapasitet." },
+        { s: "Moderat spenningsfall som skal korrigeres uten batteriovergang", svar: [1, 2, 3], explain: "LI-UPS regulerer spenningen innenfor sitt reguleringsområde. O-UPS/G-UPS bruker dobbelkonvertering. F-UPS har ikke tilsvarende aktiv spenningsregulering; batteriovergang er en annen mekanisme." },
+        { s: "Strømbrudd innenfor UPS-ens dimensjonerte batteritid", svar: [0, 1, 2, 3], explain: "Alle typene kan levere batterikraft innenfor dimensjonert driftstid. Antall minutter/timer avhenger av batterikapasitet, last og virkningsgrad, ikke bare UPS-type." },
         { s: "Kortvarig strømutfall (millisekunder uten omkoblingstid)", svar: [2, 3], explain: "F-UPS og LI-UPS har en kort omkoblingstid; bare O-UPS og G-UPS leverer kontinuerlig fra inverteren uten brudd." },
-        { s: "Frekvensavvik og elektrisk støy", svar: [1, 2, 3], explain: "LI-UPS filtrerer/regulerer, mens O-UPS og G-UPS isolerer lasten fullstendig via likeretter og vekselretter." },
-        { s: "Overspenning (langvarig for høy spenning)", svar: [0, 1, 2, 3], explain: "Alle fire typene beskytter mot overspenning (F-UPS/LI-UPS via vern/batteriovergang, O-UPS/G-UPS via dobbelkonvertering)." }
+        { s: "Kontinuerlig regulering av utgangsfrekvens uten batteriovergang", svar: [2, 3], explain: "O-UPS/G-UPS kan gi frekvensuavhengig drift med riktig konfigurert dobbelkonvertering. LI-UPS regulerer spenning, men følger normalt nettfrekvensen på nettstrøm; ved uakseptabel frekvens kan den gå på batteri. Støyfiltrering er en annen egenskap og må ikke blandes med frekvensregulering." },
+        { s: "For høy nettspenning, med batteriovergang tillatt ved behov", svar: [0, 1, 2, 3], explain: "Innenfor utstyrets spesifikasjoner kan alle beskytte lasten: F-UPS går på batteri, LI-UPS kan regulere eller gå på batteri, mens O-UPS/G-UPS dobbelkonverterer. Varigheten er begrenset av batteritid hvis nettspenningen ikke kan brukes." }
       ]
     },
-    "Flere døgn: kun G-UPS · Spenningsfall: LI, O, G · Strømbrudd: alle fire · Kortvarig utfall (null omkobling): O, G · Frekvens/støy: LI, O, G · Overspenning: alle fire.",
+    "Flere døgn utover batteritiden: G-UPS med tilstrekkelig drivstoff · Moderat spenningsfall uten batteriovergang: LI, O, G · Brudd innenfor dimensjonert batteritid: alle fire · Null omkoblingstid: O, G · Kontinuerlig frekvensregulering uten batteriovergang: O, G · For høy nettspenning med batteriovergang tillatt: alle fire. Støyfiltrering og frekvensregulering er forskjellige egenskaper.",
     [],
     ["Jo lenger mot høyre i tabellen, desto mer beskyttelse: online lager helt ny strøm hele tiden, og generator trengs når batteriet ikke rekker.",
      "F-UPS har omkoblingstid og begrenset spenningsregulering; LI-UPS legger til spenningsregulering; O-UPS gir null omkoblingstid; G-UPS gir langvarig utholdenhet.",
-     "I fysisk sikkerhet dimensjoneres UPS-typen etter både strømkvalitetskrav (omkoblingstid/støy) og maksimal avbruddstid (RTO/MTD)."]);
+     "Velg topologi etter krav til spennings-/frekvenskvalitet og omkoblingstid. Dimensjoner deretter batteri og eventuell generator etter last, nødvendig driftstid og gjenopprettingskrav; UPS-type alene bestemmer ikke antall timer."]);
 
   // 18 · EU-regelverk og EØS (2p · FF)
   addAuto(18, 1, "EU-forordninger, direktiver og Norge (EØS)",
@@ -583,7 +583,7 @@
         "<b>Falsk negativ</b> er farligst fordi et reelt angrep får utvikle seg uoppdaget. Ledelsen bør gjøre det enkelt å varsle og møte alle meldinger (også falske positiver) med takk og støtte uten skyldfordeling, slik at terskelen for å si fra forblir lav.",
         [[0.5, "Peker på falsk negativ som farligst med kort begrunnelse."], [0.5, "Konkret ledelsestiltak (lav terskel, psykologisk trygghet / ingen straff ved falsk alarm, enkel rapportering)."]])
     ],
-    [src("H2020-6.3", "Fritekst om svakheter i sikkerhetskultur og tiltak (3p).", "Belønner konkrete tiltak fra ledelsen som senker terskelen for å varsle og styrker sikkerhetskulturen fremfor bare generelle ønsker om kurs.")],
+    [src("H2020-6.3", "Fritekst om svakheter i sikkerhetskultur og tiltak (4p).", "Belønner konkrete tiltak fra ledelsen som senker terskelen for å varsle og styrker sikkerhetskulturen fremfor bare generelle ønsker om kurs.")],
     ["Det er mye bedre å si fra én gang for mye enn én gang for lite – derfor må sjefen takke selv når det var falsk alarm.",
      "Falske positiver koster litt undersøkelsestid, mens falske negativer lar et angrep pågå uoppdaget. Positiv tilbakemelding på varsling er avgjørende for meldekultur.",
      "Som i teknisk IDS er det en avveining mellom FP og FN, men i menneskelig deteksjon vil straff eller latterliggjøring ved FP raskt drive FN kraftig opp."]);
@@ -703,13 +703,13 @@
     "<li>All annen trafikk skal blokkeres.</li></ol>",
     [
       p("A)", 5, "Skriv brannmurreglene med <code>iptables -A</code>. Bruk kjedene <code>FORWARD</code> og <code>INPUT</code>. Pass på rekkefølgen!", "iptables-regler",
-        "Reglene må plassere spesifikke tillatelser og eksplisitte blokkeringer mot OT-nettet før den brede regelen for kontornettet, og avslutte med DROP (eller bruke policy DROP):",
+        "Her er én korrekt løsning. I dette regelsettet står OT-blokkeringene før den brede kontorregelen; en alternativ løsning med avgrensede tillatelser og avsluttende DROP er like gyldig. Vurder effekten på trafikken, ikke om reglene er skrevet helt likt:",
         [
-          [1, "Regel 1: FORWARD til 10.20.1.10 tcp --dport 443 ACCEPT (ikke fra OT-nettet)."],
-          [1, "Regel 2: FORWARD fra 10.20.2.50 til 10.20.3.5 tcp --dport 443 ACCEPT."],
-          [1, "Regel 3–4 (rekkefølge!): Stopper OT-nett som kilde (-s 10.20.3.0/24 -j DROP) OG stopper øvrig trafikk mot OT-nett (-d 10.20.3.0/24 -j DROP) før kontornettet tillates bredt ut."],
-          [1, "Regel 5: Kontornett (-s 10.20.2.0/24 -j ACCEPT) etter at OT-nettet er sperret som mål, samt INPUT -s 10.20.2.50 -p tcp --dport 22 -j ACCEPT."],
-          [1, "Regel 6: Eksplisitt avsluttende DROP i både FORWARD og INPUT (eller -P DROP) slik at all annen trafikk blokkeres."]
+          [1, "Tillater HTTPS fra internett til kundeportalen 10.20.1.10, uten samtidig å åpne OT-nettet som kilde."],
+          [1, "Tillater HTTPS fra 10.20.2.50 til SCADA 10.20.3.5, og blokkerer andre nye forbindelser inn i OT-nettet."],
+          [1, "Hindrer nye forbindelser ut av OT-nettet. Både eksplisitt DROP og fravær av tillatelse i en korrekt standardnekt-løsning godtas."],
+          [1, "Tillater kontornett til internett/DMZ, men ikke generelt til OT; administrasjon av brannmuren tillates med SSH bare fra 10.20.2.50."],
+          [1, "Korrekt standardnekt i INPUT og FORWARD (avsluttende DROP eller policy DROP), og en regelrekkefølge som samlet håndhever policyen. Ekvivalente regelsett godtas."]
         ],
         {
           kode:
@@ -734,7 +734,7 @@
     ],
     [src("H2025-24", "Tolke tilstandsløse iptables-regler (FORWARD vs INPUT og regelrekkefølge) (2p).", "Vektlegger at iptables evaluerer ovenfra og ned og stopper ved første treff, samt skillet mellom FORWARD (rutet trafikk) og INPUT (til brannmuren selv)."),
      src("H2023-32", "Skrive én iptables-regel for å åpne trafikk gjennom brannmuren (2p).", "Sensor ga 1p for minst «iptables» og 2 riktige argumenter, og full pott for riktig kjede, kilde/mål, protokoll, port og handling.")],
-    ["Tenk på iptables som en sjekkliste ovenfra og ned: slipp aldri hele kontornettet gjennom før du har sperret døra til OT-nettet først!",
+    ["iptables leser reglene ovenfra og ned. En bred tillatelse må ikke åpne dører som policyen krever lukket; smalere tillatelser kan gjøre egne sperreregler overflødige.",
      "Fellen i denne oppgaven er regel 4 («kontornettet til internett og DMZ»): hvis du skriver -s 10.20.2.0/24 -j ACCEPT før du blokkerer -d 10.20.3.0/24, får hele kontornettet tilgang til OT-nettet.",
      "Tilsvarende må -s 10.20.3.0/24 -j DROP stå før HTTPS-regelen til 10.20.1.10, ellers kan en maskin i OT-nettet starte HTTPS til DMZ."]);
 
@@ -769,14 +769,13 @@
         "En <b>SBOM (Software Bill of Materials)</b> er en maskinlesbar oversikt over alle komponenter, biblioteker og versjoner (også indirekte) som inngår i en applikasjon. Når en kompromittert pakke avsløres, kan NordVind Energi raskt søke i SBOM-en og slå fast nøyaktig hvilke systemer som er berørt.",
         [[0.5, "Forklarer hva SBOM er (oversikt over komponenter/avhengigheter og versjoner)."], [0.5, "Forklarer nytten: rask kartlegging av hvilke systemer som bruker den berørte pakken."]]),
       p("C)", 2, "Foreslå to konkrete tiltak som kunne stoppet eller begrenset skaden i dette angrepet, og forklar kort hvorfor hvert virker.", "to tiltak med begrunnelse",
-        "1. <b>Låse eksakte pakkeversjoner med hash-kontroll (lockfile / <code>npm ci</code>) og deaktivere automatiske installasjonsskript (<code>--ignore-scripts</code>):</b> hindrer at uverifiserte nye versjoner trekkes inn automatisk og at ondsinnede livssyklusskript kjører under installasjon.<br>" +
-        "2. <b>Minste privilegium, kortlivede tokens og MFA på npm/GitHub (uten langlivede nøkler på utviklermaskinen):</b> selv om et skript kjører lokalt, får det ikke varige publiseringsrettigheter til å spre skadevaren videre.",
+        "1. <b>Bruk kontrollert lockfile og <code>npm ci --ignore-scripts</code> i et isolert byggemiljø:</b> låsing motvirker uventede versjonsbytter, mens <code>--ignore-scripts</code> stopper installasjonsskriptet i scenariet. Hash-kontroll beviser ikke at en låst pakke er ufarlig, og skadevare kan fortsatt kjøre når pakken senere brukes.<br>2. <b>Fjern publiseringstokens fra utviklings- og installasjonsmiljøet:</b> bruk separat publiseringsjobb med kortlivede, begrensede rettigheter og beskyttet godkjenning. MFA ved innlogging alene stopper ikke misbruk av et allerede stjålet token som tillater publisering uten ny godkjenning.",
         [[1, "Tiltak 1 (f.eks. lockfile/versjonslåsing, --ignore-scripts, eller isolert byggemiljø) med klar begrunnelse."],
-         [1, "Tiltak 2 (f.eks. kortlivede/begrensede tokens, MFA ved publisering, eller hemmelighetsskanning) med klar begrunnelse."]])
+         [1, "Et annet relevant tiltak med begrunnelse, f.eks. ingen publiseringstokens i byggemiljøet, kortlivede/begrensede rettigheter eller separat godkjenning av publisering. MFA alene skal ikke fremstilles som vern mot alle former for tokenmisbruk."]])
     ],
     [],
     ["Når én skrue i en underleverandørs del er forgiftet, må du ha en innholdsfortegnelse (SBOM) for å finne ut hvilke maskiner som har den skruen.",
-     "Transitive avhengigheter skaper en stor og ofte usynlig angrepsflate. Låste versjoner, deaktiverte installasjonsskript og kortlivede/MFA-beskyttede tokens bryter angrepskjeden.",
+     "Transitive avhengigheter skaper en stor og ofte usynlig angrepsflate. Låste versjoner gir kontroll over oppdateringer, men er ingen garanti mot skadevare. Deaktiverte installasjonsskript og separasjon av publiseringsrettigheter kan bryte denne angrepskjeden; MFA alene tilbakekaller ikke et stjålet token.",
      "Merk at SBOM er et synlighets- og responsverktøy; det hindrer ikke selve kompromitteringen, men reduserer tiden til deteksjon og utbedring dramatisk."]);
 
   // 26 · KI-sikkerhet og KI-forordningen (5p · E)
@@ -858,16 +857,16 @@
         "Et unikt salt per bruker hindrer gjenbruk av forhåndsberegnede tabeller (rainbow tables) og skjuler om flere brukere har samme passord. Det hindrer <b>ikke</b> målrettet offline gjetting/uttømmende søk mot én bestemt brukers passordhash.",
         [[0.5, "Riktig beskyttelse: stopper rainbow tables / felles forhåndsberegning og like hasher."], [0.5, "Riktig begrensning: stopper ikke individuell offline gjetting mot én hash."]]),
       p("D)", 2, "Anbefal hvordan VindOpt AS bør autentisere seg mot SCADA-tjeneren. Nevn anbefalt tillitsnivå og minst én autentiseringsfaktor som står imot phishing. Svar med maks tre setninger.", "maks tre setninger",
-        "Ettersom konsekvensen av misbruk er svært alvorlig, bør NordVind Energi kreve <b>høyeste tillitsnivå (NIST AAL3 / eIDAS Høyt)</b> med flerfaktorautentisering. Bruk en <b>phishing-resistent kryptografisk faktor</b>, som en FIDO2/WebAuthn-maskinvarebrikke (f.eks. YubiKey / enhetsbundet passnøkkel) eller klientsertifikat på smartkort, kombinert med VPN/hoppvert og tidsbegrenset tilgang.",
-        [[1, "Oppgir høyt tillitsnivå (NIST AAL3 eller eIDAS Høyt) begrunnet i alvorlig skadepotensial."],
-         [1, "Anbefaler konkret phishing-resistent faktor (FIDO2/WebAuthn-brikke, passnøkkel eller smartkort/klientsertifikat)."]])
+        "På grunn av alvorlig skadepotensial anbefales et høyt garantinivå, for eksempel <b>NIST AAL3</b>; eIDAS bruker betegnelsen <b>Høyt</b> i sitt eget rammeverk, uten at kravene er identiske. Ved AAL3 brukes phishing-resistent kryptografisk autentisering med <b>maskinvarebeskyttet, ikke-eksporterbar privatnøkkel</b> og en ekstra faktor, som PIN eller biometri. En korrekt konfigurert FIDO2/WebAuthn-brikke med enhetsbundet passnøkkel eller et smartkort kan brukes, men <b>synkroniserbare passnøkler tilfredsstiller ikke AAL3</b>; begrens også tilgang via VPN/hoppvert og tidsavgrensning.",
+        [[1, "Anbefaler høyt garantinivå begrunnet i alvorlig skadepotensial, for eksempel NIST AAL3 eller eIDAS Høyt. Ikke krev at rammeverkene beskrives som identiske."],
+         [1, "Anbefaler konkret phishing-resistent flerfaktorautentisering. Ved AAL3 må privatnøkkelen være maskinvarebeskyttet og ikke-eksporterbar/enhetsbundet; synkroniserbar passnøkkel eller FIDO2-navnet alene er ikke tilstrekkelig."]])
     ],
     [src("H2024-11", "Passordlengde økt fra 10 til 14 tegn – beregne faktor for økt nøkkelrom (1p).", "Bruker eksponentregning på tegnsett^lengde for å vurdere motstand mot uttømmende søk."),
      src("H2022-8.1", "Koble passordtiltak (salt, hashing, m.m.) til riktig sikkerhetskrav (2p).", "Presiserer at salt beskytter mot forhåndsberegnede oppslag og identiske hasher, ikke individuell gjetting."),
-     src("H2025-27", "Fritekst om synkroniserte passnøkler, phishing og NIST AAL3 (3p).", "Knytter NIST AAL3 til maskinvarebasert, phishing-resistent kryptografisk autentisering.")],
+     src("H2025-27", "Fritekst om synkroniserte passnøkler, phishing og NIST AAL3 (3p).", "Sensor krever at passnøkler ikke kan synkroniseres ved høyeste nivå, men er bundet til én enhet, typisk en autentiseringsbrikke.")],
     ["9 tegn knekkes på under et døgn – og salt bremser ikke én tyv som bare angriper akkurat din lås.",
-     "Bruk alltid eksponentregning med totallspotenser (64 = 2⁶) for å regne raskt uten kalkulator. For kritisk OT/SCADA er passord alene uakseptabelt.",
-     "NIST SP 800-63B AAL3 krever maskinvarebasert kryptografisk autentisator og verifier-impersonation resistance (phishing-motstand), som FIDO2 eller PKI-smartkort."]);
+     "Bruk alltid eksponentregning med potenser av to (64 = 2⁶) for å regne raskt uten kalkulator. For kritisk OT/SCADA er passord alene uakseptabelt.",
+     "AAL3 stiller krav til hele autentiseringsløsningen, blant annet phishing-motstand, ikke-eksporterbar maskinvarebeskyttet privatnøkkel og to faktorer. Et produktnavn som FIDO2 eller smartkort er ikke i seg selv dokumentasjon på alle kravene. Synkroniserbare passnøkler er utelukket."]);
 
   /* =========================================================================
      CASE-BESKRIVELSE OG NETTVERKSDIAGRAM FOR DEL 2 (NORDVIND ENERGI AS)
@@ -933,6 +932,56 @@
       '<h4>Risikomodell</h4>' +
       '<p>NordVind Energi AS bruker kursets kvantitative og kvalitative risikomodell med kalibrering <code>S = 40</code> hendelser/år for nivå 5 (Snarest) og <code>V = 200 MNOK</code> for nivå 5 (Verst). Selskapet aksepterer risiko på nivå <b>M og lavere</b>.</p>' +
     '</article>';
+
+  // Hver regel følger ett vurderingspunkt. AND mellom grupper, OR mellom
+  // synonymer i en gruppe. Forslagene er bevisst hjelp til egenvurdering,
+  // ikke kontroll av at regnestykker, kode eller årsaksforklaringer er gyldige.
+  var wordRules = {
+    4: [[['log','10 30','2 100']],[['103','102 8']],[['128','aes']],[['stort','upraktisk','umulig','uttommende']],[['frekvens','sprakstatistikk']],[['bevar','samme','en til en'],['bokstav','monster','frekvens']]],
+    5: [[['plattformnokkel','pk'],['uefi','fastvare']],[['signatur'],['hindr','stopp','blokker','avvis']],[['pcr','tpm'],['mal','hash','registrer']]],
+    8: [[['xor','⊕','delta','forskjell'],['klartekst','p','p2']],[['1001 0010','10010010','0x92']],[['bit','formbar','malleab'],['snur','endring','tilsvarende','samme']],[['mac','signatur','aead','gcm'],['oppdag','avvis','integritet','autentiser']]],
+    10: [[['alice'],['hash']],[['privat'],['signer']],[['bob'],['hash']],[['offentlig'],['verifiser','kontroller']],[['privat'],['bare','kun','ubenekt','tredjepart']],[['mac'],['delt','begge','felles','bob kunne']]],
+    11: [[['a 3','a er 3','a blir 3','a 2 4 mod 13 16 mod 13 3']],[['b 6','b er 6','b blir 6','b 2 5 mod 13 32 mod 13 6']],[['k 9','k er 9','k blir 9','100 mod 13 9']],[['p'],['g'],['offentlig','synlig','ser'],['hemmelig','ikke']],[['diskret log','eksponent'],['stor','vanskelig','umulig','beregn']]],
+    12: [[['silo','uavhengige hierarki']],[['rot','rotlager'],['stol','betrodd','forhandsinstall']],[['enhver','vilkarlig','hvilket som helst'],['ca','domene']],[['eurotrust','kryss'],['alternativ','annen','fortsatt'],['kjede','sti','sertifikat']]],
+    13: [[['skadevare','c2','datalekk','eksfiltr','ondsinnet']],[['mitm','mann i midten','proxy','falsk rot'],['les','avlytt','endre','manipul']],[['utsteder','issuer','sertifikatkjede'],['intern','bedrift','virksomhet']]],
+    14: [[['tcp','udp','transport'],['443','https']],[['ipsec'],['nettverkslag','ip lag']],[['port'],['ip hod','nettverkslag','ikke port','ikke noe port']]],
+    19: [[['falsk positiv'],['legitim','ufarlig','godkjent']],[['falsk negativ'],['phishing','angrep','uvedkommende'],['ikke','overser','lar vaere']],[['falsk negativ'],['uoppdaget','angrep','farlig']],[['enkel','lav terskel','trygg','stotte','takk','uten skyld','uten straff']]],
+    20: [[['7']],[['h','hoy']],[['0 4']],[['20']],[['8 0','8 mnok','8 millioner']],[['2 6','260']],[['5 0','500']],[['0 08','4 72','0 72'],['netto','marginal','kostnad','gevinst']],[['t2'],['bare','alene','kun'],['netto','marginal','kostnad']],[['m'],['aksept','innenfor']],[['ingrid','ledelse','risikoeier']]],
+    21: [[['27001'],['krav','sertifiser']],[['27002'],['veiled','tiltakskatalog','beste praksis']],[['isms','ledelsessystem'],['omfang','scope']],[['soa','relevans'],['begrunn'],['status','implementer','innfort']],[['nsm'],['tiltak','praktisk','gjennomfor','utform']]],
+    23: [[['forward'],['10 20 1 10'],['443'],['accept']],[['10 20 2 50'],['10 20 3 5'],['443'],['accept']],[['10 20 3 0','ot'],['drop','standardnekt','ikke tillat','ingen tillat']],[['10 20 2 0','kontor'],['input'],['22'],['10 20 2 50']],[['input'],['forward'],['drop']],[['policy','standard'],['accept','drop']],[['drop'],['avslutt','nederst','policy','standard']]],
+    24: [[['alert'],['tcp']],[['10 20 3 0 24'],['502'],['!10','utenfor','negasjon']],[['msg'],['sid']],[['ot siden','ot nettet','ot segment','speilport','span','tap']],[['trafikk'],['inn','brannmur','ser','sikt']]],
+    25: [[['forsyningskjede','supply chain']],[['tillit','betrodd','transitiv','indirekte','avhengighet']],[['komponent','bibliotek','avhengighet'],['versjon','oversikt']],[['berort','hvilke system','rask','kartlegg']],[['lockfile','versjonslas','ignore scripts','isolert'],['hindr','stopp','begrens','kontroll']],[['token','rettighet','publiser','privileg'],['fjern','ingen','separat','begrens','kortlivet','kortlived']]],
+    26: [[['dataforgift','poison']],[['tren']],[['valid','kildekontroll','avvik','kvalitetssikr']],[['indirekte prompt','indirect prompt']],[['e post','ekstern','ubetrodd'],['instruks','indirekte','skjult']],[['privileg','ikke gi','fjern tilgang','godkjen','filtrer']],[['begrenset','limited']],[['transparen','apenhet','inform','opplys']]],
+    27: [[['avslut','oppsig']],[['tilgang','kunnskap'],['motiv','hevn','lojal','konflikt']],[['sperr','reduser','trekk tilbake','roter','rotasjon']],[['logg','overvak','to person','frita','fritak']],[['ondsinn','hevngjerr','spion']],[['vilje','motiv','bevisst'],['ikke','uviten','uhell']]],
+    28: [[['flom','vann','stormflo'],['fukt','brann','varme','korrosjon']],[['sensor','overvak'],['temperatur','fukt','royk','vann']],[['online','dobbelkonverter'],['diesel','aggregat','generator']],[['null','uten avbrudd','uten brudd','ren strom']],[['2 0 kwh','2 kwh']],[['2 5'],['0 8','80','1 25']]],
+    29: [[['2 54','64 9']],[['18 2','2 16']],[['6l','6 l','2 63','38 25']],[['11']],[['salt'],['rainbow','forhandsberegn','identiske','samme passord']],[['ikke'],['individuell','en hash','en bruker','malrettet']],[['aal3','aal 3','eidas','hoyt'],['alvorlig','skade','konsekvens']],[['phishing'],['faktor','pin','biometri'],['ikke eksporterbar','enhetsbundet','ikke synkron','maskinvarebeskyttet']]]
+  };
+  var frames = {
+    4:['Omregning til bit: [skriv her]\n\nSvar: [skriv her] bit','Sammenligning: [skriv her]\nPraktisk betydning: [skriv her]','Svakhet: [skriv her]\nHvordan den utnyttes: [skriv her]'],
+    5:['Tillitsanker og rolle: [skriv her]','Sikker oppstart: [skriv her]\nMålt oppstart: [skriv her]'],
+    8:['Metode: [skriv her]\nUtregning: [skriv her]\nNy chiffertekst: [skriv her]','Hvorfor endringen virker: [skriv her]','Tiltak: [skriv her]\nHvorfor det virker: [skriv her]'],
+    10:['Alice, trinn 1: [skriv her]\nAlice, trinn 2: [skriv her]\nBob, trinn 1: [skriv her]\nBob, trinn 2: [skriv her]','Digital signatur: [skriv her]\nForskjellen fra MAC: [skriv her]'],
+    11:['A = [skriv her]\nB = [skriv her]\nK = [skriv her]\nUtregning: [skriv her]','Synlige verdier: [skriv her]\nHemmelige verdier: [skriv her]\nHvorfor stort p: [skriv her]'],
+    12:['Modell: [skriv her]\nHvordan tilliten fungerer: [skriv her]','Omfang og begrunnelse: [skriv her]','Hvorfor tilbakekallingen ikke er tilstrekkelig: [skriv her]'],
+    13:['Legitim grunn og mekanisme: [skriv her]','Mulig misbruk og konsekvens: [skriv her]','Hva jeg kontrollerer: [skriv her]\nHva som avslører inspeksjon: [skriv her]'],
+    14:['Portnumre og HTTPS: [skriv her]\nIPsec: [skriv her]\nHvorfor lagplasseringen betyr noe: [skriv her]'],
+    19:['Falsk positiv, eksempel: [skriv her]\nFalsk negativ, eksempel: [skriv her]','Farligste feil og hvorfor: [skriv her]\nLedelsestiltak: [skriv her]'],
+    20:['Risikoverdi: [skriv her]\nNivå: [skriv her]','Hendelser per år: [skriv her]\nKonsekvens i MNOK: [skriv her]\nRisiko i MNOK/år: [skriv her]\nUtregning: [skriv her]','T1, restrisiko/reduksjon/kostnad/ROI: [skriv her]\nT2, restrisiko/reduksjon/kostnad/ROI: [skriv her]','Begge tiltak, risiko og kostnad: [skriv her]\nSammenligning og anbefaling: [skriv her]','Restrisiko og nivå: [skriv her]\nHvem godkjenner: [skriv her]'],
+    21:['27001: [skriv her]\n27002: [skriv her]\nHva sertifiseres: [skriv her]','SoA: [skriv her]\nHvordan NSM kan brukes: [skriv her]'],
+    23:['Regler i riktig rekkefølge:\n[skriv her]','Standardpolicy: [skriv her]\nHvordan annen trafikk blokkeres: [skriv her]'],
+    24:['Snort-regel:\n[skriv her]','Plassering: [skriv her]\nHvilken trafikk sensoren ser: [skriv her]'],
+    25:['Angrepstype: [skriv her]\nHvorfor krevende: [skriv her]','Hva SBOM inneholder: [skriv her]\nHvordan den brukes: [skriv her]','Tiltak 1 og virkning: [skriv her]\nTiltak 2 og virkning: [skriv her]'],
+    26:['Navn: [skriv her]\nFase: [skriv her]\nTiltak og virkning: [skriv her]','Navn: [skriv her]\nHvorfor indirekte: [skriv her]\nTiltak og virkning: [skriv her]','Risikokategori: [skriv her]\nHovedkrav: [skriv her]'],
+    27:['Fase og begrunnelse: [skriv her]','Tiltak 1: [skriv her]\nTiltak 2: [skriv her]','Type innsider: [skriv her]\nHvorfor opplæring hjelper lite: [skriv her]'],
+    28:['Risiko 1: [skriv her]\nRisiko 2: [skriv her]\nMiljøsensorer: [skriv her]','UPS-valg og begrunnelse: [skriv her]','Energibehov: [skriv her]\nKorreksjon for utnyttelsesgrad: [skriv her]\nBatterikapasitet: [skriv her] kWh'],
+    29:['Nøkkelrom: [skriv her]\nTid i sekunder og timer: [skriv her]','Krav til søketid: [skriv her]\nUtregning: [skriv her]\nMinste antall tegn: [skriv her]','Salt beskytter mot: [skriv her]\nSalt beskytter ikke mot: [skriv her]','Rammeverk, nivå og begrunnelse: [skriv her]\nAutentisering og nødvendige egenskaper: [skriv her]']
+  };
+  tasks.forEach(function (o) {
+    if (o.inspera.type !== 'E') return;
+    var n=Number(o.key.split('-').pop());
+    o.inspera.stikkord=wordRules[n];
+    o.inspera.deler.forEach(function (part,i) { part.ramme=frames[n][i]; });
+  });
 
   IN.MOCK2026_ALT = {
     id: "MOCK2026ALT",
