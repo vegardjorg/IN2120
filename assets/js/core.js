@@ -1377,7 +1377,10 @@
       var box = el("div", { class: "et-pf-del" });
       if (sv.del) box.appendChild(el("div", { class: "et-pf-dl", text: sv.del }));
       var main = el("div", { class: "et-pf-main" });
-      if (sv.tekst) main.appendChild(el("div", { class: "et-pf-txt", html: proseHTML(sv.tekst) }));
+      if (sv.svarNivaa) {
+        var answerText = el("div", { class: "et-pf-txt" }); main.appendChild(answerText);
+        IN.explain(answerText, sv.svarNivaa, { noSwitch: true });
+      } else if (sv.tekst) main.appendChild(el("div", { class: "et-pf-txt", html: proseHTML(sv.tekst) }));
       if (sv.kode) { var ch = el("div", { class: "et-pf-code" }); main.appendChild(ch); codeBlock(ch, sv.kode); }
       richParts(main, sv, true);
       if (sv.fig) {
