@@ -998,12 +998,12 @@
       var rows = [], last = 0, match, pattern = /<code>([\s\S]*?)<\/code>/g;
       var labels = title === 'Formler' ? ['Hyppighet (hendelser/år)', 'Konsekvens (MNOK per hendelse)', 'Risiko (MNOK/år)', 'Risikoreduksjon (MNOK/år)', 'Netto gevinst (MNOK/år)', 'ROI (forholdstall)'] : [];
       while ((match = pattern.exec(body))) {
-        rows.push('<li>' + (labels[rows.length] ? '<b>' + labels[rows.length] + '</b>' : '') + '<code>' + match[1] + '</code></li>');
+        rows.push('<tr>' + (labels[rows.length] ? '<th scope="row">' + labels[rows.length] + '</th><td>' : '<td colspan="2">') + '<code>' + match[1] + '</code></td></tr>');
         last = pattern.lastIndex;
       }
       if (!rows.length) return whole;
       var tail = body.slice(last).replace(/^[\s.·]+/, '').trim();
-      return '<section class="mock-formula-reference" aria-label="' + title + '"><h4>' + title + '</h4><ul class="mock-formula-list">' + rows.join('') + '</ul></section>' + (tail ? '<p class="small muted">' + tail + '</p>' : '');
+      return '<section class="mock-formula-reference" aria-label="' + title + '"><h4>' + title + '</h4><table class="mock-formula-table"><tbody>' + rows.join('') + '</tbody></table></section>' + (tail ? '<p class="small muted">' + tail + '</p>' : '');
     });
     if (o.inspera.type !== 'E') return;
     var n=Number(o.key.split('-').pop());
