@@ -7,12 +7,12 @@
   <link rel="icon" href="data:,">
   <meta name="description" content="Systemsikkerhet i IN2120: privilegienivåer (ringer), prosess og virtuelt minne, bufferoverflyt med kanarifugl, NX og ASLR, virtualisering og containere, sikker oppstart med UEFI, TPM og TEE, sidekanaler og skjulte kanaler, og sårbarheter med zero-day og CVSS – med visualiseringer, øving og eksamensoppgavene.">
   <script>(function(){try{var d=document.documentElement;var t=localStorage.getItem('in-theme');if(t!=='dark'&&t!=='system')t='light';if(t!=='system')d.setAttribute('data-theme',t);var l=localStorage.getItem('in-level');if(l!=='eli5'&&l!=='teknisk')l='normal';d.setAttribute('data-level',l);}catch(e){document.documentElement.setAttribute('data-theme','light');document.documentElement.setAttribute('data-level','normal');}})();</script>
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261202b">
-  <link rel="stylesheet" href="assets/css/viz.css?v=20261202b">
-  <link rel="stylesheet" href="assets/css/figurer.css?v=20261202b">
-  <link rel="stylesheet" href="assets/css/ovelse.css?v=20261202b">
-  <link rel="stylesheet" href="assets/css/blokk-system.css?v=20261202b">
-  <link rel="stylesheet" href="assets/css/begrep-tips.css?v=20261202b">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261202c">
+  <link rel="stylesheet" href="assets/css/viz.css?v=20261202c">
+  <link rel="stylesheet" href="assets/css/figurer.css?v=20261202c">
+  <link rel="stylesheet" href="assets/css/ovelse.css?v=20261202c">
+  <link rel="stylesheet" href="assets/css/blokk-system.css?v=20261202c">
+  <link rel="stylesheet" href="assets/css/begrep-tips.css?v=20261202c">
 </head>
 <body data-page="system">
   <a class="skip-link" href="#main">Hopp til innhold</a>
@@ -30,6 +30,7 @@
       <button data-tab="tiltrodd">Sikker oppstart, TPM og TEE</button>
       <button data-tab="kanaler">Side- og skjulte kanaler</button>
       <button data-tab="sarbarhet">Sårbarheter og CVSS</button>
+      <button data-tab="fysisk">Fysisk: UPS og backup</button>
       <button data-tab="eksamen">Eksamensoppgaver</button>
     </div>
 
@@ -561,6 +562,72 @@
       <div id="tf-sarbarhet"></div>
     </section>
 
+    <!-- ===================== 7 · FYSISK SIKKERHET: UPS OG BACKUP ===================== -->
+    <section data-panel="fysisk">
+      <h3>Fysisk sikkerhet: strømkontinuitet (UPS) og backuplokasjoner</h3>
+      <div class="callout snarvei"><span class="lbl">Hva er dette, og hvor mye pensum?</span>
+        <p><span class="tag">pensum, ikke spurt før</span> Fysisk og personellsikkerhet er en <b>egen forelesning</b> (lysarket om fysisk sikkerhet, del 1B), ikke en del av systemlysarket. Vi har lagt strømkontinuitet og backup her fordi de hører sammen med driftssikkerhet. To ting å holde fra hverandre:</p>
+        <ul>
+          <li><b>På årets lysark (pensum):</b> strømbrudd er listet som en fysisk risiko (s. 32), og <b>backuplokasjonene</b> kald, varm/inaktiv og varm/aktiv står på s. 33. Dette er trygt å kunne.</li>
+          <li><span class="sys-ukjent">Utover årets lysark:</span> selve <b>UPS-typene</b> (frakoblet, linjeinteraktiv, online, aggregat) står ikke på 2026-lysarket. Skillet standby mot online var pensum i det tidligere emnet <b>INF3510</b> (eksamen 2010) og dukker opp i eldre eksamen. Detaljene her er en utdyping – nyttige for forståelsen og for gruppetime-prøveeksamenen, men merket tydelig som ikke-pensum.</li>
+        </ul>
+        <p class="small">Merkene: <span class="tag">pensum, ikke spurt før</span> = står på et lysark, men ikke spurt om på eksamen H2021–H2025, og <span class="sys-ukjent">utover lysarket / ikke pensum</span> = fagstoff utenfor kursets egne kilder.</p></div>
+
+      <h4 class="sys-del">1 · Hvorfor strømkontinuitet <span class="tag">pensum, ikke spurt før</span></h4>
+      <div class="callout begrep"><span class="lbl">Begrep</span>
+        <ul>
+          <li><b>Kontinuitet i tekniske støttesystemer</b> (lysarket om fysisk sikkerhet s. 32): god fysisk sikkerhet skal beskytte mot både uhell, naturkrefter og overlagte handlinger. Lysarket lister <b>ild og røyk, vannskade, strømbrudd, strukturell kollaps og jordskjelv</b> som fysiske risikoer.</li>
+          <li><b>UPS (Uninterruptible Power Supply, avbruddsfri strømforsyning):</b> en enhet som gir last som servere strøm videre når nettstrømmen svikter, slik at utstyret ikke slår seg brått av. Et batteri dekker en begrenset <b>driftstid</b> (dimensjonert etter last og batteristørrelse); for lengre brudd trengs et <b>aggregat</b> (generator). Selve ordet UPS er allmenn fagkunnskap, men typeinndelingen under står ikke på årets lysark.</li>
+        </ul></div>
+      <div id="ex-fysisk"></div>
+
+      <h4 class="sys-del">2 · UPS-typene <span class="sys-ukjent">utover lysarket</span></h4>
+      <p class="small muted fig-vis-led">Fire måter å koble en UPS på. Lengre mot høyre/nedover gir mer beskyttelse: online lager ren strøm hele tiden, og et aggregat trengs når batteriet ikke rekker. «Strømveien», ikke en krets.</p>
+      <div id="fk-ups-varianter"></div>
+      <div class="callout begrep"><span class="lbl">Begrep · UPS-typer <span class="sys-ukjent">(utover lysarket)</span></span>
+        <ul>
+          <li><b>F-UPS – frakoblet (offline/standby):</b> nettstrømmen går normalt rett til lasten. Ved brudd kobler en bryter inn batteriet via en inverter. Det gir en kort <b>omkoblingstid</b> (typisk noen millisekunder), og den gir ingen aktiv spenningsregulering i vanlig drift.</li>
+          <li><b>LI-UPS – linjeinteraktiv:</b> en spenningsregulator (AVR) retter opp moderate over- og underspenninger <b>uten</b> å gå på batteri. Den går først på batteri ved reelt bortfall, med kortere omkobling enn en ren F-UPS.</li>
+          <li><b>O-UPS – online (dobbelkonvertering):</b> strømmen går alltid gjennom likeretter (AC→DC) og inverter (DC→AC), med batteriet på DC-bussen. Lasten får ren strøm og det er <b>ingen omkoblingstid</b> (0 ms). Denne tilsvarer «true online» hos INF3510.</li>
+          <li><b>G-UPS – aggregat + online:</b> en online UPS kombinert med et diesel-/gassaggregat. Batteriet dekker de første minuttene, og aggregatet starter og tar over ved <b>strømbrudd som varer lenger enn batteritiden</b>.</li>
+        </ul></div>
+      <div class="sys-forbehold">
+        <p><b>Forbehold</b></p>
+        <ul>
+          <li><span class="sys-ukjent">Utover lysarket:</span> firedelingen F/LI/O/G og ordet «dobbelkonvertering» står ikke på 2026-lysarket. Det er en vanlig bransjeinndeling (jf. klassene i standarden IEC 62040-3), tatt med for forståelsen.</li>
+          <li><b>Tidligere pensum:</b> INF3510 (2010, oppg. 7a) spurte bare om forskjellen på <b>standby/offline</b> og <b>true online</b> UPS. Kjernen der er den samme som F-UPS mot O-UPS: standby har en kort omkobling, online mater lasten kontinuerlig og fjerner strømkvalitetsproblemer.</li>
+          <li><b>UPS-typen alene bestemmer ikke hvor lenge du har strøm.</b> Driftstiden avhenger av batterikapasitet, last og virkningsgrad. Topologien velges etter krav til omkoblingstid og strømkvalitet; batteri og eventuelt aggregat dimensjoneres etter last og nødvendig driftstid.</li>
+          <li><b>Øving:</b> UPS-typene brukes i gruppetime-prøveeksamenen – <a href="mock2026-alt.html#o-MOCK2026ALT-17">Oppgave 17</a> (matrise: hvilke typer håndterer hvert strømproblem) og <a href="mock2026-alt.html#o-MOCK2026ALT-28">Oppgave 28</a> (case med valg av UPS-type og batteriberegning). Begge er laget for guiden, ikke ekte eksamensoppgaver.</li>
+        </ul></div>
+
+      <h4 class="sys-del">3 · Backuplokasjoner <span class="tag">pensum, ikke spurt før</span></h4>
+      <div class="callout begrep"><span class="lbl">Begrep</span>
+        <ul>
+          <li><b>Backuplokasjon (reservelokasjon):</b> et alternativt sted å kjøre driften fra hvis det primære stedet faller ut. Lysarket (s. 33) skiller på hvor mye som står klart, altså en avveining mellom <b>kostnad</b> og <b>hvor fort du er oppe igjen</b>:
+            <ul>
+              <li><b>Kald (cold):</b> har strøm, men lite utstyr. Billig, men kan ta måneder å få i drift.</li>
+              <li><b>Varm/inaktiv (warm):</b> har strøm og utstyr klart. Tar timer til dager.</li>
+              <li><b>Varm/aktiv (hot):</b> full operasjonell reserve. Oppe på minutter til timer, men dyrest.</li>
+            </ul></li>
+          <li><b>Tommelregelen:</b> finn først hvor lenge virksomheten tåler å være nede, og velg så den <b>billigste</b> reserven som er rask nok.</li>
+        </ul></div>
+      <p class="small muted fig-vis-led">De tre reservelokasjonene langs kostnad og gjenopprettingstid.</p>
+      <div id="fk-backup-lokasjon"></div>
+      <p>Vil du øve på valget med konkrete virksomheter (barnehage, nettbutikk, nettbank), ligger det en interaktiv oppgave i <a href="01-grunnbegreper.html#fane=fysisk">grunnbegrepsblokka (Fysisk skjerming)</a> der du velger den billigste reserven som holder, og ser om tilgjengeligheten strekker til.</p>
+
+      <h4 class="sys-del">4 · Feller <span class="sys-ukjent">utover lysarket</span></h4>
+      <div class="callout felle"><span class="lbl">Feller</span>
+        <details class="grense"><summary>Er en online UPS alltid best?</summary>
+          <p>Den gir best strømkvalitet og null omkoblingstid, men koster mer, taper mer energi og er overkill der en kort omkobling er uproblematisk. Velg etter kravene til omkoblingstid og strømkvalitet, ikke «mest mulig».</p></details>
+        <details class="grense"><summary>Dekker en UPS et strømbrudd på flere timer?</summary>
+          <p>Bare hvis batteriet er dimensjonert for det, og det blir fort dyrt. Lange brudd dekkes av et <b>aggregat</b> (G-UPS); UPS-en bygger bro over de minuttene aggregatet trenger på å starte.</p></details>
+        <ul>
+          <li><b>Omkoblingstid er ikke det samme som driftstid.</b> Omkoblingstiden (0 ms for online) sier hvor raskt UPS-en tar over; driftstiden sier hvor lenge batteriet varer.</li>
+          <li><b>Spenningsregulering er ikke frekvensregulering.</b> En LI-UPS regulerer spenning, men følger normalt nettfrekvensen; kontinuerlig frekvensuavhengig drift får du med dobbelkonvertering (O/G-UPS).</li>
+          <li><b>«Varm» backup er to ting:</b> varm/inaktiv (utstyr klart, ikke i drift) og varm/aktiv (full operasjonell reserve). De koster og presterer ulikt.</li>
+        </ul></div>
+    </section>
+
     <!-- ===================== EKSAMEN ===================== -->
     <section data-panel="eksamen">
       <h3>Eksamensoppgaver</h3>
@@ -578,37 +645,37 @@
         kort: "En kommune med egen driftsgruppe: skytjener med VM-er for 40 kunder, bibliotekets nettsted som 15 mikrotjenester i containere, VPN-gateway og intranett." }
     };
   </script>
-  <script src="assets/js/core.js?v=20261202b"></script>
-  <script src="assets/js/symboler.js?v=20261202b"></script>
-  <script src="assets/js/begreper-data.js?v=20261202b"></script>
-  <script src="assets/js/begrep-tips.js?v=20261202b"></script>
-  <script src="assets/js/pseudocode.js?v=20261202b"></script>
-  <script src="assets/js/stepplayer.js?v=20261202b"></script>
-  <script src="assets/js/varline.js?v=20261202b"></script>
-  <script src="assets/js/inspera.js?v=20261202b"></script>
-  <script src="assets/js/dra.js?v=20261202b"></script>
-  <script src="assets/js/bank.js?v=20261202b"></script>
-  <script src="assets/js/eksamensbank/h2025.js?v=20261202b"></script>
-  <script src="assets/js/eksamensbank/h2024.js?v=20261202b"></script>
-  <script src="assets/js/eksamensbank/h2023.js?v=20261202b"></script>
-  <script src="assets/js/eksamensbank/h2022.js?v=20261202b"></script>
-  <script src="assets/js/eksamensbank/h2021.js?v=20261202b"></script>
-  <script src="assets/js/eksamensbank/h2020.js?v=20261202b"></script>
-  <script src="assets/js/eksamensbank/h2019.js?v=20261202b"></script>
-  <script src="assets/js/eksamensbank/h2018.js?v=20261202b"></script>
-  <script src="assets/js/blokkvekt.js?v=20261202b"></script>
-  <script src="assets/js/figurer/fig-felles.js?v=20261202b"></script>
-  <script src="assets/js/figurer/fig-h2025.js?v=20261202b"></script>
-  <script src="assets/js/figurer/fig-husk.js?v=20261202b"></script>
-  <script src="assets/js/figurer/forklar-c.js?v=20261202b"></script>
-  <script src="assets/js/figurer/fig-h2024.js?v=20261202b"></script>
-  <script src="assets/js/figurer/fig-h2023.js?v=20261202b"></script>
-  <script src="assets/js/figurer/fig-h2022.js?v=20261202b"></script>
-  <script src="assets/js/figurer/fig-h2021.js?v=20261202b"></script>
-  <script src="assets/js/figurer/fig-h2020.js?v=20261202b"></script>
-  <script src="assets/js/figurer/fig-h2019.js?v=20261202b"></script>
-  <script src="assets/js/figurer/fig-h2018.js?v=20261202b"></script>
-  <script src="assets/js/viz-system.js?v=20261202b"></script>
+  <script src="assets/js/core.js?v=20261202c"></script>
+  <script src="assets/js/symboler.js?v=20261202c"></script>
+  <script src="assets/js/begreper-data.js?v=20261202c"></script>
+  <script src="assets/js/begrep-tips.js?v=20261202c"></script>
+  <script src="assets/js/pseudocode.js?v=20261202c"></script>
+  <script src="assets/js/stepplayer.js?v=20261202c"></script>
+  <script src="assets/js/varline.js?v=20261202c"></script>
+  <script src="assets/js/inspera.js?v=20261202c"></script>
+  <script src="assets/js/dra.js?v=20261202c"></script>
+  <script src="assets/js/bank.js?v=20261202c"></script>
+  <script src="assets/js/eksamensbank/h2025.js?v=20261202c"></script>
+  <script src="assets/js/eksamensbank/h2024.js?v=20261202c"></script>
+  <script src="assets/js/eksamensbank/h2023.js?v=20261202c"></script>
+  <script src="assets/js/eksamensbank/h2022.js?v=20261202c"></script>
+  <script src="assets/js/eksamensbank/h2021.js?v=20261202c"></script>
+  <script src="assets/js/eksamensbank/h2020.js?v=20261202c"></script>
+  <script src="assets/js/eksamensbank/h2019.js?v=20261202c"></script>
+  <script src="assets/js/eksamensbank/h2018.js?v=20261202c"></script>
+  <script src="assets/js/blokkvekt.js?v=20261202c"></script>
+  <script src="assets/js/figurer/fig-felles.js?v=20261202c"></script>
+  <script src="assets/js/figurer/fig-h2025.js?v=20261202c"></script>
+  <script src="assets/js/figurer/fig-husk.js?v=20261202c"></script>
+  <script src="assets/js/figurer/forklar-c.js?v=20261202c"></script>
+  <script src="assets/js/figurer/fig-h2024.js?v=20261202c"></script>
+  <script src="assets/js/figurer/fig-h2023.js?v=20261202c"></script>
+  <script src="assets/js/figurer/fig-h2022.js?v=20261202c"></script>
+  <script src="assets/js/figurer/fig-h2021.js?v=20261202c"></script>
+  <script src="assets/js/figurer/fig-h2020.js?v=20261202c"></script>
+  <script src="assets/js/figurer/fig-h2019.js?v=20261202c"></script>
+  <script src="assets/js/figurer/fig-h2018.js?v=20261202c"></script>
+  <script src="assets/js/viz-system.js?v=20261202c"></script>
   <script>
   (function () {
     "use strict";
@@ -646,6 +713,11 @@
         eli5: "<p>Et hus får stadig nye sprekker. Noen ganger vet ingen om sprekken ennå, ikke engang snekkeren. Det er en nulldagssprekk. Når sprekkene blir kjent, får de et nummer i et felles register (CVE) og en karakter fra 0 til 10 for hvor farlige de er (CVSS). Du tetter de farligste først. Tyvene vet at det tar tid å tette, så de prøver gjerne de kjente sprekkene først.</p>",
         normal: "<p>Sårbarheter er uunngåelige, så forsvaret er en prosess: finn ut hvilke sårbarheter som gjelder deg, prioriter etter CVSS og oppdater. Det tar tid fordi oppdateringer må testes. Mens du venter, er du sårbar for angrep på <i>kjente</i> hull, og det er dem de fleste angripere bruker.</p><p>Mot nulldagssårbarheter hjelper ikke oppdatering, for det finnes ingen ennå. Da trengs lagene fra systemlysarket s. 6: NX, ASLR, privilegienivåer, overvåking, virtualisering og tiltrodd beregning, som begrenser skaden selv om én feil utnyttes.</p>",
         teknisk: "<p>Hele blokka henger sammen gjennom systemlysarket s. 6:</p><ul><li>sikkerhetsfunksjoner i OS og CPU er fane 1 og 2,</li><li>virtualisering er fane 3, og</li><li>tiltrodd beregning er fane 4.</li></ul><p>Overvåking (IDS, brannmur) behandles i nettverksblokka.</p><p>CVSS-skåren er en alvorlighetsgrad, ikke risikoen for akkurat din virksomhet. Om sårbarheten finnes hos deg, hvor utsatt systemet er og hva det beskytter, må vurderes i tillegg. Spafford-sitatet står på lysarket som motivasjon, ikke som definisjon: gjengi poenget med egne ord.</p>"
+      },
+      "ex-fysisk": {
+        eli5: "<p>En UPS er et stort nødbatteri. Når strømmen går, holder det serveren i gang de sekundene eller minuttene det tar før noe annet tar over, slik at maskinen ikke bare dør midt i alt. Varer strømbruddet lenge, trengs en motor som lager strøm selv (et aggregat). En backuplokasjon er et reservested å jobbe fra hvis hovedstedet blir ødelagt: et billig et står nesten tomt og tar lang tid å gjøre klart, et dyrt et er klart med en gang.</p>",
+        normal: "<p>Strømbrudd er en av de fysiske risikoene på lysarket (s. 32). En UPS gir avbruddsfri strøm i overgangen, mens et aggregat dekker lange brudd. Typene skiller seg i to ting: <i>omkoblingstiden</i> (hvor raskt den tar over) og om den <i>regulerer strømkvaliteten</i>. En online UPS har null omkoblingstid og ren strøm, en frakoblet har en kort omkobling. Dette siste, selve typeinndelingen, står ikke på årets lysark.</p><p>Backuplokasjonene (s. 33) er en avveining mellom kostnad og hvor fort du er i drift igjen: kald (billig, tar måneder), varm/inaktiv (timer til dager) og varm/aktiv (dyrest, nesten umiddelbart).</p>",
+        teknisk: "<p>Topologi og dimensjonering er to ulike valg. Topologien (frakoblet, linjeinteraktiv, online, aggregat) bestemmer omkoblingstid og strømkvalitet; batteri og aggregat dimensjoneres etter last og nødvendig driftstid. Online dobbelkonvertering mater alltid lasten gjennom likeretter og inverter, så det er ingen omkobling og frekvensen kan holdes uavhengig av nettet. <span class=\"sys-ukjent\">Firedelingen og «dobbelkonvertering» er utover lysarket</span>; INF3510 spurte bare om standby mot online.</p><p>Backuplokasjon er et korrigerende tiltak for tilgjengelighet (T). Kravet er tålt nedetid (hvor lenge virksomheten klarer seg uten): velg den billigste lokasjonen som er rask nok. Tidene på lysarket er grove intervaller, ikke garantier.</p>"
       }
     };
     Object.keys(EX).forEach(function (id) {
@@ -938,6 +1010,8 @@
 
     // Ny visuell forklaring (IN.FORKLAR i figurer/forklar-c.js)
     safe("fk-nulldag", function () { IN.FORKLAR["nulldag"]("#fk-nulldag"); });
+    safe("fk-ups-varianter", function () { IN.FORKLAR["ups-varianter"]("#fk-ups-varianter"); });
+    safe("fk-backup-lokasjon", function () { IN.FORKLAR["backup-lokasjon"]("#fk-backup-lokasjon"); });
 
     /* ---------- Eksamensbanken ---------- */
     safe("bank-system", function () { IN.examBank("#bank-system", { block: "system" }); });

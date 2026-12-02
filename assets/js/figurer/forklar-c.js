@@ -14,6 +14,8 @@
      xss-typer      04-angrep · vektorer        lagret og reflektert XSS
      ipsec-moduser  09-nettverk · ipsec         ESP i transport- og tunnelmodus
      nulldag        05-system · sarbarhet       tidslinje fra feil til installert rettelse
+     ups-varianter  05-system · fysisk          F-UPS, LI-UPS, O-UPS, G-UPS (standby mot online; utover lysarket)
+     backup-lokasjon 05-system · fysisk         kald, varm/inaktiv og varm/aktiv reservelokasjoner
      ocsp-stifting  03-pki · revokering         OCSP uten og med stifting
      idporten       08-iam · oidc               ID-porten som IdP mellom tjenesten og eID-leverandørene
      aktorkart      04-angrep · aktorer         ressurser mot motiv, med glidende overganger
@@ -492,5 +494,111 @@
     rekt(s, 6, 262, 328, 38, { fyll: "none", strek: TONE.fare[1], sw: 1.4, stiplet: true });
     linjer(s, 170, 281, ["Innsider: lovlig tilgang innenfor perimeteren,", "kan ha alle motiver, på alle nivåer"], { str: 12, lh: 15, farge: TONE.fare[1] });
     T(s, 170, 322, "Grensene er glidende: samme verktøy, ulike masker.", { str: 12, kursiv: true, farge: DEMPET });
+  };
+
+  /* ---------- ups-varianter: F-UPS, LI-UPS, O-UPS, G-UPS ----------
+     Kilde: IN2120-lysarket om fysisk sikkerhet s. 32 har strømbrudd som fysisk risiko, men ikke UPS-typene. Skillet
+     standby/offline mot «true online» kommer fra det tidligere emnet INF3510 (eksamen 2010, oppg. 7a) og eldre eksamen
+     (eksamensmønster-eldre). Firedelingen F/LI/O/G og dobbelkonvertering er en utdyping utover årets lysark og dukker
+     opp i gruppetime-prøveeksamenen (mock2026-alt, Oppg 17 og 28). Begrepene følger prøvesettets ordbruk. Skjematisk:
+     strømveien, ikke en krets. */
+  IN.FORKLAR["ups-varianter"] = function (host) {
+    var hh = ramme(host, "ups-varianter",
+      "IN2120-lysarket om fysisk sikkerhet s. 32 (strømbrudd); UPS-typene fra det tidligere emnet INF3510 (eksamen 2010 oppg. 7a) og eldre eksamen",
+      "ikke på årets lysark – firedelingen og dobbelkonvertering er utover pensum. Standby mot online er tidligere pensum, og typene brukes i gruppetime-prøveeksamenen (Oppg 17 og 28).");
+    if (!hh) return;
+    var c = F().celler(hh, 4, { kol: 2 });
+    function boks(s, x, y, w, h, l, tone) {
+      rekt(s, x, y, w, h, { fyll: tone ? tone[0] : null, strek: tone ? tone[1] : "var(--color-outline)", sw: tone ? 1.5 : 1.3 });
+      linjer(s, x + w / 2, y + h / 2, Array.isArray(l) ? l : [l], { str: 12.5, lh: 14, farge: tone ? tone[1] : null, fet: true });
+    }
+    function tittel(s, tekst, tone) {
+      rekt(s, 6, 6, 318, 26, { fyll: tone[0], strek: tone[1], sw: 1.4, r: 6 });
+      T(s, 165, 19, tekst, { fet: true, str: 13.5, farge: tone[1] });
+    }
+    function prop(s, l) { linjer(s, 165, 160, l, { str: 12, lh: 15, kursiv: true, farge: DEMPET }); }
+
+    // 1 · F-UPS (frakoblet / offline / standby)
+    var s1 = F().svg(c[0], { w: 330, h: 182, tittel: "F-UPS (frakoblet/standby)",
+      desc: "Nettstrømmen går normalt rett gjennom en bryter til lasten. Batteriet står i beredskap og kobles inn via en inverter først når nettet faller, med en kort omkobling på noen millisekunder. Ingen spenningsregulering underveis." });
+    tittel(s1, "F-UPS · frakoblet (standby)", TONE.varsel);
+    boks(s1, 8, 60, 52, 38, "Nett", null);
+    boks(s1, 132, 60, 66, 38, "Bryter", null);
+    boks(s1, 270, 60, 52, 38, "Last", null);
+    F().pil(s1, [[60, 79], [132, 79]]);
+    F().pil(s1, [[198, 79], [270, 79]]);
+    boks(s1, 120, 116, 90, 30, "Batteri", null);
+    F().pil(s1, [[165, 116], [165, 98]], { stiplet: true });
+    T(s1, 216, 109, "ved brudd", { anker: "start", str: 11, kursiv: true, farge: DEMPET });
+    prop(s1, ["~10 ms brudd ved omkobling.", "Ingen spenningsregulering."]);
+
+    // 2 · LI-UPS (linjeinteraktiv)
+    var s2 = F().svg(c[1], { w: 330, h: 182, tittel: "LI-UPS (linjeinteraktiv)",
+      desc: "Nettstrømmen går gjennom en spenningsregulator (AVR) til lasten. AVR-en retter opp moderate spenningsavvik uten å gå på batteri. Batteriet kobles inn via inverteren først ved reelt bortfall." });
+    tittel(s2, "LI-UPS · linjeinteraktiv", TONE.info);
+    boks(s2, 8, 60, 52, 38, "Nett", null);
+    boks(s2, 124, 60, 82, 38, ["AVR", "(spenning)"], TONE.info);
+    boks(s2, 270, 60, 52, 38, "Last", null);
+    F().pil(s2, [[60, 79], [124, 79]]);
+    F().pil(s2, [[206, 79], [270, 79]]);
+    boks(s2, 120, 116, 90, 30, "Batteri", null);
+    F().pil(s2, [[165, 116], [165, 98]], { stiplet: true });
+    T(s2, 216, 109, "ved brudd", { anker: "start", str: 11, kursiv: true, farge: DEMPET });
+    prop(s2, ["Regulerer spenningen uten", "å gå på batteri."]);
+
+    // 3 · O-UPS (online / dobbelkonvertering)
+    var s3 = F().svg(c[2], { w: 330, h: 182, tittel: "O-UPS (online, dobbelkonvertering)",
+      desc: "Strømmen går alltid gjennom en likeretter (AC til DC) og en inverter (DC til AC) før lasten. Batteriet ligger på DC-bussen mellom dem. Lasten får ren strøm uten avbrudd, og det er ingen omkoblingstid." });
+    tittel(s3, "O-UPS · online (dobbelkonvertering)", TONE.ok);
+    boks(s3, 6, 60, 44, 38, "Nett", null);
+    boks(s3, 64, 60, 64, 38, ["Like-", "retter"], TONE.ok);
+    boks(s3, 190, 60, 64, 38, ["Inver-", "ter"], TONE.ok);
+    boks(s3, 268, 60, 54, 38, "Last", null);
+    F().pil(s3, [[50, 79], [64, 79]]);
+    F().linje(s3, [[128, 79], [190, 79]]);
+    F().pil(s3, [[254, 79], [268, 79]]);
+    T(s3, 142, 71, "DC", { str: 10.5, kursiv: true, farge: DEMPET, halo: true });
+    boks(s3, 124, 116, 70, 30, "Batteri", null);
+    F().pil(s3, [[159, 116], [159, 80]]);
+    prop(s3, ["0 ms · ren strøm hele tiden", "(AC → DC → AC)."]);
+
+    // 4 · G-UPS (aggregat + online UPS)
+    var s4 = F().svg(c[3], { w: 330, h: 182, tittel: "G-UPS (aggregat + online)",
+      desc: "En online UPS kombinert med et diesel- eller gassaggregat. Både nettet og aggregatet kan mate UPS-en. Batteriet dekker de første minuttene, og aggregatet starter og tar over ved strømbrudd som varer lenger enn batteritiden." });
+    tittel(s4, "G-UPS · aggregat + online UPS", TONE.tung);
+    boks(s4, 8, 44, 76, 30, "Aggregat", TONE.tung);
+    boks(s4, 8, 96, 76, 30, "Nett", null);
+    boks(s4, 108, 56, 112, 58, ["Online-UPS", "(O-UPS)"], TONE.ok);
+    boks(s4, 252, 70, 70, 30, "Last", null);
+    F().pil(s4, [[84, 59], [108, 76]]);
+    F().pil(s4, [[84, 111], [108, 94]]);
+    F().pil(s4, [[220, 85], [252, 85]]);
+    prop(s4, ["Aggregatet starter ved brudd", "utover batteritiden."]);
+  };
+
+  /* ---------- backup-lokasjon: kald, varm/inaktiv og varm/aktiv ----------
+     Kilde: IN2120-lysarket om fysisk sikkerhet s. 33 (backuplokasjoner). Samme tredeling som backup-øvingen i
+     risikoblokka (06-risiko, IN.vizGrunn.backup). Tidene er lysarkets grove intervaller. */
+  IN.FORKLAR["backup-lokasjon"] = function (host) {
+    var hh = ramme(host, "backup-lokasjon",
+      "IN2120-lysarket om fysisk sikkerhet s. 33 (backuplokasjoner)",
+      "pensum (fysisk sikkerhet) – samme tredeling brukes i backup-øvingen i risikoblokka (06-risiko).");
+    if (!hh) return;
+    var s = F().svg(hh, { w: 344, h: 236, maks: 520, tittel: "Backuplokasjoner: kald, varm/inaktiv og varm/aktiv",
+      desc: "Tre reservelokasjoner ved siden av hverandre. En kald lokasjon har bare strøm, lite utstyr og tar måneder å få i drift; den er billig. En varm/inaktiv har strøm og utstyr og tar timer til dager. En varm/aktiv er en full operasjonell reserve som er oppe på minutter til timer, men koster mest. Fra venstre mot høyre øker kostnaden og gjenopprettingen går raskere. Velg den billigste reserven som er rask nok." });
+    var kort = [
+      { x: 8, tone: TONE.varsel, t: "Kald", l: ["bare strøm", "måneder", "billig"] },
+      { x: 122, tone: TONE.info, t: "Varm/inaktiv", l: ["strøm + utstyr", "timer–dager", "mellomting"] },
+      { x: 236, tone: TONE.ok, t: "Varm/aktiv", l: ["full reserve", "min–timer", "dyrt"] }
+    ];
+    kort.forEach(function (k) {
+      rekt(s, k.x, 30, 100, 118, { fyll: k.tone[0], strek: k.tone[1], sw: 1.5, r: 10 });
+      T(s, k.x + 50, 52, k.t, { fet: true, str: 13, farge: k.tone[1] });
+      k.l.forEach(function (t, i) { T(s, k.x + 50, 78 + i * 21, t, { str: 12, farge: k.tone[1] }); });
+    });
+    F().pil(s, [[8, 178], [336, 178]]);
+    T(s, 172, 194, "Kostnad: lav → høy", { str: 12.5, kursiv: true });
+    F().pil(s, [[8, 212], [336, 212]]);
+    T(s, 172, 228, "Oppe igjen: tregere → raskere", { str: 12.5, kursiv: true });
   };
 })();
