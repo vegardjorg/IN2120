@@ -169,3 +169,9 @@ a.fs-block:hover, a.fs-block:focus-visible { border-color: var(--a4-c); text-dec
 .guider .btn { min-height: 36px; }
 @media (pointer: coarse) { .guider .btn { min-height: 44px; } }
 @media print { .guider { display: none; } }
+
+/* Anbefaling på forsiden: fokuser på H2025 + gruppetime-prøveeksamen (statistikken under står uendret) */
+.a4-anbefalt { border-left: 4px solid var(--color-primary); margin: var(--d-lg) 0; }
+.a4-anbefalt .anbefalt-h { margin: 0 0 var(--d-sm); font-size: var(--text-lg); }
+.a4-anbefalt p { margin: .4rem 0; }
+.a4-anbefalt .anbefalt-knapper { display: flex; flex-wrap: wrap; gap: 8px; margin-top: var(--d-sm); }

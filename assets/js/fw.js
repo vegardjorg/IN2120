@@ -41,6 +41,26 @@
   function norm(t) { return String(t).replace(/[‐-―−]/g, "-"); }
   function flagg(t) { return norm(t).replace(/^-{2,}/, "--"); }
 
+  /* ---------- Hva hvert argument betyr (tooltip på flaggene) ---------- */
+  var FLAGG = {
+    "-A": "-A <kjede>: legg regelen til (append) nederst i kjeden INPUT, FORWARD eller OUTPUT",
+    "-P": "-P <kjede> <mål>: sett standardpolicyen for kjeden (gjelder når ingen regel treffer)",
+    "-s": "-s <adresse>: kilde (source) – hvem pakken kommer fra",
+    "-d": "-d <adresse>: mål (destination) – hvem pakken skal til",
+    "-p": "-p <protokoll>: protokollen, oftest tcp eller udp",
+    "--dport": "--dport <port>: målport (destination port) – tjenesten pakken vil til. Krever -p tcp eller -p udp",
+    "--sport": "--sport <port>: kildeport (source port) – porten pakken kommer fra. Krever -p tcp eller -p udp",
+    "-j": "-j <mål>: hopp (jump) til ACCEPT (slipp gjennom) eller DROP (forkast) når regelen treffer",
+    "-i": "-i <grensesnitt>: inn-grensesnittet pakken kom inn på",
+    "-o": "-o <grensesnitt>: ut-grensesnittet pakken skal ut på"
+  };
+  FLAGG["--append"] = FLAGG["-A"]; FLAGG["--policy"] = FLAGG["-P"];
+  FLAGG["--source"] = FLAGG["-s"]; FLAGG["--destination"] = FLAGG["-d"];
+  FLAGG["--protocol"] = FLAGG["-p"]; FLAGG["--destination-port"] = FLAGG["--dport"];
+  FLAGG["--source-port"] = FLAGG["--sport"]; FLAGG["--jump"] = FLAGG["-j"];
+  function flaggTittel(f) { return FLAGG[flagg(f)] || null; }
+  FW.FLAGG = FLAGG; FW.flaggTittel = flaggTittel;
+
   /* ---------- Tolking ---------- */
   FW.parse = function (tekst) {
     var regler = [], policy = {};
@@ -161,7 +181,7 @@
     deler.forEach(function (t) {
       if (t === "" || /^\s+$/.test(t)) { ut.push(t); return; }
       var f = flagg(t);
-      if (/^-{1,2}[A-Za-z][\w-]*$/.test(f)) { ut.push(sp("fw-f", t)); forrige = f; return; }
+      if (/^-{1,2}[A-Za-z][\w-]*$/.test(f)) { var tt = flaggTittel(f); ut.push(sp("fw-f", t, tt ? " title=\"" + esc(tt) + "\"" : "")); forrige = f; return; }
       var h;
       if (forrige === "-A" || forrige === "--append" || forrige === "-P" || forrige === "--policy") h = sp("fw-k", t);
       else if (forrige === "-P2") h = jH(t);
@@ -500,7 +520,7 @@
         // Bare kolonnene som minst én regel bruker (kjeden vises alltid)
         var VIS = FELT.filter(function (f) { return f.k === "kjede" || s.rs.some(function (r) { return r[f.k] != null; }); });
         var liste = el(smal ? "ol" : "table", { class: smal ? "fw-kort" : "fw-tab", "aria-label": "Reglene, leses ovenfra" });
-        if (!smal) liste.appendChild(el("thead", {}, [el("tr", {}, [el("th", { text: "#" })].concat(VIS.map(function (f) { return el("th", { class: "mono", text: f.f }); })).concat([el("th", { class: "mono", text: "-j" })]))]));
+        if (!smal) liste.appendChild(el("thead", {}, [el("tr", {}, [el("th", { text: "#" })].concat(VIS.map(function (f) { return el("th", { class: "mono", title: flaggTittel(f.f), text: f.f }); })).concat([el("th", { class: "mono", title: flaggTittel("-j"), text: "-j" })]))]));
         var tb = smal ? liste : el("tbody");
         function celle(r, f, i) {
           var v = r[f.k];
@@ -510,7 +530,8 @@
           if (i === s.at && s.res) st = s.res[FELT.indexOf(f)];
           else if (i < s.at) st = felt(r, s.pk, f.k);
           var mark = st === "ja" ? "<span class=\"fw-mk fw-mk-ja\" aria-label=\"passer\">✔</span>" : st === "nei" ? "<span class=\"fw-mk fw-mk-nei\" aria-label=\"passer ikke\">✘</span>" : "";
-          return (smal ? "<span class=\"fw-l\">" + f.f + "</span> " : "") + h + mark;
+          var _lt = flaggTittel(f.f);
+          return (smal ? "<span class=\"fw-l\"" + (_lt ? " title=\"" + esc(_lt) + "\"" : "") + ">" + f.f + "</span> " : "") + h + mark;
         }
         s.rs.forEach(function (r, i) {
           var cls = i === s.at ? (s.ok ? "fw-hit" : "fw-cur") : i < s.at ? "fw-done" : "";
@@ -518,7 +539,7 @@
             var li = el("li", { class: cls });
             li.appendChild(el("span", { class: "fw-nr mono", text: String(r.nr) }));
             VIS.forEach(function (f) { var c = celle(r, f, i); if (c) li.appendChild(el("span", { class: "fw-b mono" + (i < s.at ? " fw-dim" : ""), html: c })); });
-            li.appendChild(el("span", { class: "fw-b mono", html: "-j " + jH(r.j) }));
+            li.appendChild(el("span", { class: "fw-b mono", html: "<span class=\"fw-l\" title=\"" + esc(flaggTittel("-j")) + "\">-j</span> " + jH(r.j) }));
             tb.appendChild(li);
           } else {
             var tr = el("tr", { class: cls });

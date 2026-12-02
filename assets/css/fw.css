@@ -20,6 +20,8 @@
 
 /* Tokenene (i regler, forklaringer og steg) */
 .fw-f, .fw-cmd, .fw-nr { color: var(--color-on-surface-variant); }
+/* Argumenter med forklaring (tooltip): hint om at de kan holdes over */
+.fw-f[title], .fw-l[title], table.fw-tab th[title] { text-decoration: underline dotted; text-underline-offset: 2px; cursor: help; }
 .fw-k { color: var(--fw-k); font-weight: 700; }
 .fw-p { color: var(--fw-p); font-weight: 600; }
 .fw-port { color: var(--fw-port); font-weight: 600; text-decoration: underline dotted; text-underline-offset: 2px; cursor: help; }
