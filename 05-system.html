@@ -7,12 +7,12 @@
   <link rel="icon" href="data:,">
   <meta name="description" content="Systemsikkerhet i IN2120: privilegienivåer (ringer), prosess og virtuelt minne, bufferoverflyt med kanarifugl, NX og ASLR, virtualisering og containere, sikker oppstart med UEFI, TPM og TEE, sidekanaler og skjulte kanaler, og sårbarheter med zero-day og CVSS – med visualiseringer, øving og eksamensoppgavene.">
   <script>(function(){try{var d=document.documentElement;var t=localStorage.getItem('in-theme');if(t!=='dark'&&t!=='system')t='light';if(t!=='system')d.setAttribute('data-theme',t);var l=localStorage.getItem('in-level');if(l!=='eli5'&&l!=='teknisk')l='normal';d.setAttribute('data-level',l);}catch(e){document.documentElement.setAttribute('data-theme','light');document.documentElement.setAttribute('data-level','normal');}})();</script>
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261203b">
-  <link rel="stylesheet" href="assets/css/viz.css?v=20261203b">
-  <link rel="stylesheet" href="assets/css/figurer.css?v=20261203b">
-  <link rel="stylesheet" href="assets/css/ovelse.css?v=20261203b">
-  <link rel="stylesheet" href="assets/css/blokk-system.css?v=20261203b">
-  <link rel="stylesheet" href="assets/css/begrep-tips.css?v=20261203b">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261204a">
+  <link rel="stylesheet" href="assets/css/viz.css?v=20261204a">
+  <link rel="stylesheet" href="assets/css/figurer.css?v=20261204a">
+  <link rel="stylesheet" href="assets/css/ovelse.css?v=20261204a">
+  <link rel="stylesheet" href="assets/css/blokk-system.css?v=20261204a">
+  <link rel="stylesheet" href="assets/css/begrep-tips.css?v=20261204a">
 </head>
 <body data-page="system">
   <a class="skip-link" href="#main">Hopp til innhold</a>
@@ -459,7 +459,7 @@
         <details class="grense"><summary>Er sidekanal og skjult kanal det samme, siden begge kan bruke tid?</summary>
           <p>Nei. Forskjellen er hensikten. I en sidekanal lekker offeret uten å vite det, og angriperen måler. I en skjult kanal sender en innsider, ofte skadevare, med vilje. Se på hensikten, ikke på mediet (H2021 2.2).</p></details>
         <details class="grense"><summary>Hvorfor er DNS-tunnelering en skjult kanal og ikke en sidekanal?</summary>
-          <p>Skadevaren legger data i DNS-oppslag med vilje for å komme forbi brannmuren. Ingen lekkasje er utilsiktet (systemlysarket s. 25).</p></details>
+          <p>Skadevaren legger data i DNS-oppslag med vilje for å komme forbi brannmuren. Ingen lekkasje er utilsiktet (systemlysarket s. 25). Se hvordan det ser ut i en ekte logg i <a href="10-cyberops-ki.html#fane=aktorer">den stegvise DNS-loggen under Cyberops</a>.</p></details>
         <ul>
           <li><b>En sidekanal er ikke en svakhet i algoritmen.</b> Den kommer av den fysiske implementasjonen. AES kan være matematisk sterk og likevel lekke.</li>
           <li><b>Skjulte kanaler har lav båndbredde</b>, men det holder for en nøkkel eller et passord.</li>
@@ -653,39 +653,39 @@
         kort: "En kommune med egen driftsgruppe: skytjener med VM-er for 40 kunder, bibliotekets nettsted som 15 mikrotjenester i containere, VPN-gateway og intranett." }
     };
   </script>
-  <script src="assets/js/core.js?v=20261203b"></script>
-  <script src="assets/js/symboler.js?v=20261203b"></script>
-  <script src="assets/js/begreper-data.js?v=20261203b"></script>
-  <script src="assets/js/begrep-tips.js?v=20261203b"></script>
-  <script src="assets/js/pseudocode.js?v=20261203b"></script>
-  <script src="assets/js/stepplayer.js?v=20261203b"></script>
-  <script src="assets/js/varline.js?v=20261203b"></script>
-  <script src="assets/js/inspera.js?v=20261203b"></script>
-  <script src="assets/js/dra.js?v=20261203b"></script>
-  <script src="assets/js/bank.js?v=20261203b"></script>
-  <script src="assets/js/eksamensbank/h2026.js?v=20261203b"></script>
-  <script src="assets/js/eksamensbank/h2025.js?v=20261203b"></script>
-  <script src="assets/js/eksamensbank/h2024.js?v=20261203b"></script>
-  <script src="assets/js/eksamensbank/h2023.js?v=20261203b"></script>
-  <script src="assets/js/eksamensbank/h2022.js?v=20261203b"></script>
-  <script src="assets/js/eksamensbank/h2021.js?v=20261203b"></script>
-  <script src="assets/js/eksamensbank/h2020.js?v=20261203b"></script>
-  <script src="assets/js/eksamensbank/h2019.js?v=20261203b"></script>
-  <script src="assets/js/eksamensbank/h2018.js?v=20261203b"></script>
-  <script src="assets/js/blokkvekt.js?v=20261203b"></script>
-  <script src="assets/js/figurer/fig-felles.js?v=20261203b"></script>
-  <script src="assets/js/figurer/fig-h2025.js?v=20261203b"></script>
-  <script src="assets/js/figurer/fig-h2026.js?v=20261203b"></script>
-  <script src="assets/js/figurer/fig-husk.js?v=20261203b"></script>
-  <script src="assets/js/figurer/forklar-c.js?v=20261203b"></script>
-  <script src="assets/js/figurer/fig-h2024.js?v=20261203b"></script>
-  <script src="assets/js/figurer/fig-h2023.js?v=20261203b"></script>
-  <script src="assets/js/figurer/fig-h2022.js?v=20261203b"></script>
-  <script src="assets/js/figurer/fig-h2021.js?v=20261203b"></script>
-  <script src="assets/js/figurer/fig-h2020.js?v=20261203b"></script>
-  <script src="assets/js/figurer/fig-h2019.js?v=20261203b"></script>
-  <script src="assets/js/figurer/fig-h2018.js?v=20261203b"></script>
-  <script src="assets/js/viz-system.js?v=20261203b"></script>
+  <script src="assets/js/core.js?v=20261204a"></script>
+  <script src="assets/js/symboler.js?v=20261204a"></script>
+  <script src="assets/js/begreper-data.js?v=20261204a"></script>
+  <script src="assets/js/begrep-tips.js?v=20261204a"></script>
+  <script src="assets/js/pseudocode.js?v=20261204a"></script>
+  <script src="assets/js/stepplayer.js?v=20261204a"></script>
+  <script src="assets/js/varline.js?v=20261204a"></script>
+  <script src="assets/js/inspera.js?v=20261204a"></script>
+  <script src="assets/js/dra.js?v=20261204a"></script>
+  <script src="assets/js/bank.js?v=20261204a"></script>
+  <script src="assets/js/eksamensbank/h2026.js?v=20261204a"></script>
+  <script src="assets/js/eksamensbank/h2025.js?v=20261204a"></script>
+  <script src="assets/js/eksamensbank/h2024.js?v=20261204a"></script>
+  <script src="assets/js/eksamensbank/h2023.js?v=20261204a"></script>
+  <script src="assets/js/eksamensbank/h2022.js?v=20261204a"></script>
+  <script src="assets/js/eksamensbank/h2021.js?v=20261204a"></script>
+  <script src="assets/js/eksamensbank/h2020.js?v=20261204a"></script>
+  <script src="assets/js/eksamensbank/h2019.js?v=20261204a"></script>
+  <script src="assets/js/eksamensbank/h2018.js?v=20261204a"></script>
+  <script src="assets/js/blokkvekt.js?v=20261204a"></script>
+  <script src="assets/js/figurer/fig-felles.js?v=20261204a"></script>
+  <script src="assets/js/figurer/fig-h2025.js?v=20261204a"></script>
+  <script src="assets/js/figurer/fig-h2026.js?v=20261204a"></script>
+  <script src="assets/js/figurer/fig-husk.js?v=20261204a"></script>
+  <script src="assets/js/figurer/forklar-c.js?v=20261204a"></script>
+  <script src="assets/js/figurer/fig-h2024.js?v=20261204a"></script>
+  <script src="assets/js/figurer/fig-h2023.js?v=20261204a"></script>
+  <script src="assets/js/figurer/fig-h2022.js?v=20261204a"></script>
+  <script src="assets/js/figurer/fig-h2021.js?v=20261204a"></script>
+  <script src="assets/js/figurer/fig-h2020.js?v=20261204a"></script>
+  <script src="assets/js/figurer/fig-h2019.js?v=20261204a"></script>
+  <script src="assets/js/figurer/fig-h2018.js?v=20261204a"></script>
+  <script src="assets/js/viz-system.js?v=20261204a"></script>
   <script>
   (function () {
     "use strict";
@@ -787,7 +787,8 @@
         { q: "Hvilket eksempel er en TEE brukt i mobiltelefoner?", options: ["ARM TrustZone", "AMD SEV", "Docker Engine"], answer: 0,
           explain: "<p>TrustZone brukes for eksempel til fingeravtrykk og betaling. SEV er for skyen (systemlysarket s. 23).</p>" },
         { q: "Hvilken nøkkel er et typisk eksempel på forsegling av nøkler i TPM?", options: ["Den offentlige nøkkelen i et nettsteds sertifikat", "Diskkrypteringsnøkkelen til BitLocker", "Kanariverdien på stakken"], answer: 1,
-          explain: "<p>Nøkkelen frigis bare når målingene er som forventet (systemlysarket s. 22).</p>" }
+          explain: "<p>Nøkkelen frigis bare når målingene er som forventet (systemlysarket s. 22).</p>" },
+        { q: "En laptop med BIOS-passord og Secure Boot, men uten diskkryptering, blir stjålet. Hva beskytter dataene på disken?", options: ["Secure Boot hindrer at disken kan leses", "Ingenting: tyven kan ta ut disken og lese den i en annen maskin", "BIOS-passordet krypterer disken"], answer: 1, explain: "Tiltakene beskytter bare oppstarten av denne maskinen. Selve disken er ubeskyttet uten full diskkryptering (H2026 17)." }
       ],
       kanaler: [
         { q: "Hva kjennetegner en sidekanal?", options: ["Bevisst kommunikasjon mellom to parter", "Utilsiktet lekkasje fra den fysiske implementasjonen", "En kryptert tunnel"], answer: 1,
@@ -860,7 +861,8 @@
         { s: "UEFI-koden som starter oppstarten, ligger i flashminne.", answer: true, explain: "<p>UEFI er fastvare i flashminne på hovedkortet, ikke på disken. Derfor kan den kjøre og sjekke signaturer før noe operativsystem er lastet (systemlysarket s. 21).</p>" },
         { s: "TPM er en koprosessor som finnes i de fleste moderne PC-er.", answer: true, explain: "<p>TPM er en egen liten sikkerhetsbrikke ved siden av hovedprosessoren. Den lagrer nøkler og måleverdier som vanlig programvare ikke kan endre direkte (systemlysarket s. 22).</p>" },
         { s: "Med en TEE skal ikke engang en kompromittert hypervisor kunne lese dataene.", answer: true, explain: "<p>Beskyttelsen ligger i prosessoren (systemlysarket s. 23).</p>" },
-        { s: "Både TPM og UEFI kan brukes for å bedre sikkerheten ved oppstart.", answer: true, explain: "<p>UEFI håndhever signaturer, TPM måler. Begge bidrar.</p>" }
+        { s: "Både TPM og UEFI kan brukes for å bedre sikkerheten ved oppstart.", answer: true, explain: "<p>UEFI håndhever signaturer, TPM måler. Begge bidrar.</p>" },
+        { s: "Full diskkryptering, for eksempel BitLocker, LUKS eller FileVault, beskytter dataene på en stjålet, avslått laptop.", answer: true, explain: "Uten nøkkelen er disken bare uleselige data (H2026 17)." }
       ],
       kanaler: [
         { s: "Ulik behandlingstid kan avsløre bit i en kryptonøkkel.", answer: true, explain: "<p>Tid er en klassisk sidekanal (systemlysarket s. 24).</p>" },

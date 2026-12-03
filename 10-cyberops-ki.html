@@ -7,12 +7,12 @@
   <link rel="icon" href="data:,">
   <meta name="description" content="Cyberoperasjoner og KI i IN2120: trusselaktører og sporing, Cyber Kill Chain og MITRE ATT&amp;CK, TTP og CTI, cyberoperasjoner og avskrekking, KI i angrep og forsvar, sårbarheter i KI og EUs KI-forordning – med visualiseringer, øving og eksamensoppgavene.">
   <script>(function(){try{var d=document.documentElement;var t=localStorage.getItem('in-theme');if(t!=='dark'&&t!=='system')t='light';if(t!=='system')d.setAttribute('data-theme',t);var l=localStorage.getItem('in-level');if(l!=='eli5'&&l!=='teknisk')l='normal';d.setAttribute('data-level',l);}catch(e){document.documentElement.setAttribute('data-theme','light');document.documentElement.setAttribute('data-level','normal');}})();</script>
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261203b">
-  <link rel="stylesheet" href="assets/css/viz.css?v=20261203b">
-  <link rel="stylesheet" href="assets/css/figurer.css?v=20261203b">
-  <link rel="stylesheet" href="assets/css/ovelse.css?v=20261203b">
-  <link rel="stylesheet" href="assets/css/blokk-cyber.css?v=20261203b">
-  <link rel="stylesheet" href="assets/css/begrep-tips.css?v=20261203b">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261204a">
+  <link rel="stylesheet" href="assets/css/viz.css?v=20261204a">
+  <link rel="stylesheet" href="assets/css/figurer.css?v=20261204a">
+  <link rel="stylesheet" href="assets/css/ovelse.css?v=20261204a">
+  <link rel="stylesheet" href="assets/css/blokk-cyber.css?v=20261204a">
+  <link rel="stylesheet" href="assets/css/begrep-tips.css?v=20261204a">
 </head>
 <body data-page="cyberops">
   <a class="skip-link" href="#main">Hopp til innhold</a>
@@ -77,6 +77,20 @@
         </ul></div>
       <div id="ex-aktorer"></div>
 
+      <h4 class="ov-h"><span class="ov-tag">Nytt H2026</span> Antall mot kapabilitet <span class="tag">eksamensbasert</span></h4>
+      <div class="akt-pyr" role="img" aria-label="Pyramide: få statsaktører med høy kapabilitet øverst, flere kriminelle grupper i midten, mange amatører og scriptkiddies nederst">
+        <div class="akt-lag akt-3"><b>Statsaktører / APT</b><span>få · svært kapable</span></div>
+        <div class="akt-lag akt-2"><b>Kriminelle grupper</b><span>flere · middels kapable</span></div>
+        <div class="akt-lag akt-1"><b>Amatører og scriptkiddies</b><span>mange · lite kapable</span></div>
+      </div>
+      <div class="callout begrep"><span class="lbl">Begrep</span>
+        <ul>
+          <li>Antall og kapabilitet går <b>hver sin vei</b>: jo mer kapabel aktøren er, jo færre finnes det av den. På H2026 skulle man velge påstanden som passet til en slik figur: statsaktører er få, men svært kapable, og scriptkiddies er mange, men lite kapable.</li>
+          <li>En <b>scriptkiddie</b> er en amatør som bruker ferdige verktøy og skript andre har laget, uten å forstå dem.</li>
+          <li>Hva det betyr for forsvaret: grunnleggende tiltak (oppdatering, MFA, segmentering) stopper de mange. Mot de få og kapable må man i tillegg kunne oppdage og håndtere et innbrudd, fordi man må regne med at de kommer inn.</li>
+        </ul></div>
+      <p><span class="tag">eksamensbasert</span> <b>H2026:</b> <a href="#fane=eksamen&amp;oppg=o-H2026-5">H2026 5</a> (1p): velg påstanden som stemmer med en figur av trusselaktører etter antall og kapabilitet.</p>
+
       <h4 class="cy-del">2 · Eksempel: tre hendelser hos Fjordnett AS</h4>
       <div class="table-wrap"><table class="cy-tab">
         <caption class="small muted">Én kolonne per hendelse. Les én rad om gangen og sammenlign.</caption>
@@ -114,6 +128,8 @@
 
       <h4 class="ov-h"><span class="ov-tag">Nytt H2026</span> DNS-tunnelering og eksfiltrering <span class="tag">eksamensbasert</span></h4>
       <p class="ov-intro">På H2026 fikk du en DNS-logg fra Bob Inc. Blant vanlige oppslag mot Microsoft, vg.no og uio.no sendte én klient (10.0.12.37) en serie spørringer som <code>0000-BEGIN-dbcreds-txt.telemetry.update-cache.io</code>, <code>0003-pass-Sommer2026.telemetry.update-cache.io</code> … <code>0008-END-dbcreds-txt…</code>.</p>
+      <p><b>Les loggen steg for steg.</b> Start med råloggen og prøv selv. Trykk så «Neste» (eller bruk piltastene) og se fargene komme på én ting om gangen.</p>
+      <div id="viz-dnstunnel"></div>
       <div class="callout begrep"><span class="lbl">Begrep</span>
         <ul>
           <li><b>DNS-tunnelering:</b> data pakkes inn i <i>navnet</i> det spørres etter (underdomenene). Spørringen går fra klienten til den interne DNS-tjeneren, som videresender den rekursivt til den <b>autoritative navnetjeneren</b> for domenet, og den eier angriperen. Der leses dataene rett ut av spørringen.</li>
@@ -263,7 +279,7 @@
         </ul>
         <p class="cy-forbehold"><span class="lbl">Forbehold om H2024 36</span>«Mest detaljert = nivå C» følger kursets pyramide, men «detaljert» er tvetydig, siden en strategisk rapport kan være lang. Les det som «mest konkret og finkornet». Spørsmålet om varighet er utvetydig.</p>
       
-        <p><span class="tag">eksamensbasert</span> <b>H2026:</b> <a href="#fane=eksamen&amp;oppg=o-H2026-9">H2026 9</a> (3p, dra-og-slipp): plasser TTPs, Tools, nettverks-/vertsartefakter, domenenavn, IP-adresser og hasher i Biancos Pyramid of Pain. <a href="#fane=eksamen&amp;oppg=o-H2026-24">H2026 24</a> (3p): ansvarsområdet til NSM, PST og E-tjenesten.</p>
+        <p><span class="tag">eksamensbasert</span> <b>H2026:</b> <a href="#fane=eksamen&amp;oppg=o-H2026-24">H2026 24</a> (3p, avkrysning): hvem som gjør hva av NSM, PST og Etterretningstjenesten. <a href="#fane=eksamen&amp;oppg=o-H2026-9">H2026 9</a> (3p, dra-og-slipp): plasser TTPs, Tools, nettverks-/vertsartefakter, domenenavn, IP-adresser og hasher i Biancos Pyramid of Pain. <a href="#fane=eksamen&amp;oppg=o-H2026-24">H2026 24</a> (3p): ansvarsområdet til NSM, PST og E-tjenesten.</p>
         <p class="small">Merkene i fanen: <span class="tag tag-kjerne">kommer ofte</span> er spurt om de fleste år H2021–H2025, <span class="tag">eksamensbasert</span> er spurt om minst én gang, <span class="tag">pensum, ikke spurt før</span> er nytt pensum uten tidligere eksamen, <span class="tag">pensum, ikke spurt før</span> står i kursmaterialet, men har ikke vært spurt om, og <span class="tag tag-fordyp">Fordypning, ikke nødvendig til eksamen</span> hjelper forståelsen. «Ikke pensum» betyr at stoffet står utenfor kursmaterialet.</p></div>
       <h4 class="cy-del">1 · CTI, nivåene og TTP <span class="tag">eksamensbasert</span></h4>
       <div class="callout begrep"><span class="lbl">Begrep</span>
@@ -664,39 +680,40 @@
         kort: "Firmaet i eksemplene på denne siden. Det rammes av tre aktører: amatøren «Pixelulv», en løsepengegruppe og APT-en «Grågås», som stjeler anbudsdokumenter i 14 måneder via en kjede av VPS-er." }
     };
   </script>
-  <script src="assets/js/core.js?v=20261203b"></script>
-  <script src="assets/js/symboler.js?v=20261203b"></script>
-  <script src="assets/js/begreper-data.js?v=20261203b"></script>
-  <script src="assets/js/begrep-tips.js?v=20261203b"></script>
-  <script src="assets/js/pseudocode.js?v=20261203b"></script>
-  <script src="assets/js/stepplayer.js?v=20261203b"></script>
-  <script src="assets/js/varline.js?v=20261203b"></script>
-  <script src="assets/js/inspera.js?v=20261203b"></script>
-  <script src="assets/js/dra.js?v=20261203b"></script>
-  <script src="assets/js/bank.js?v=20261203b"></script>
-  <script src="assets/js/eksamensbank/h2026.js?v=20261203b"></script>
-  <script src="assets/js/eksamensbank/h2025.js?v=20261203b"></script>
-  <script src="assets/js/eksamensbank/h2024.js?v=20261203b"></script>
-  <script src="assets/js/eksamensbank/h2023.js?v=20261203b"></script>
-  <script src="assets/js/eksamensbank/h2022.js?v=20261203b"></script>
-  <script src="assets/js/eksamensbank/h2021.js?v=20261203b"></script>
-  <script src="assets/js/eksamensbank/h2020.js?v=20261203b"></script>
-  <script src="assets/js/eksamensbank/h2019.js?v=20261203b"></script>
-  <script src="assets/js/eksamensbank/h2018.js?v=20261203b"></script>
-  <script src="assets/js/blokkvekt.js?v=20261203b"></script>
-  <script src="assets/js/figurer/fig-felles.js?v=20261203b"></script>
-  <script src="assets/js/figurer/fig-h2025.js?v=20261203b"></script>
-  <script src="assets/js/figurer/fig-h2026.js?v=20261203b"></script>
-  <script src="assets/js/figurer/fig-husk.js?v=20261203b"></script>
-  <script src="assets/js/figurer/forklar-c.js?v=20261203b"></script>
-  <script src="assets/js/figurer/fig-h2024.js?v=20261203b"></script>
-  <script src="assets/js/figurer/fig-h2023.js?v=20261203b"></script>
-  <script src="assets/js/figurer/fig-h2022.js?v=20261203b"></script>
-  <script src="assets/js/figurer/fig-h2021.js?v=20261203b"></script>
-  <script src="assets/js/figurer/fig-h2020.js?v=20261203b"></script>
-  <script src="assets/js/figurer/fig-h2019.js?v=20261203b"></script>
-  <script src="assets/js/figurer/fig-h2018.js?v=20261203b"></script>
-  <script src="assets/js/viz-cyber.js?v=20261203b"></script>
+  <script src="assets/js/core.js?v=20261204a"></script>
+  <script src="assets/js/symboler.js?v=20261204a"></script>
+  <script src="assets/js/begreper-data.js?v=20261204a"></script>
+  <script src="assets/js/begrep-tips.js?v=20261204a"></script>
+  <script src="assets/js/pseudocode.js?v=20261204a"></script>
+  <script src="assets/js/stepplayer.js?v=20261204a"></script>
+  <script src="assets/js/varline.js?v=20261204a"></script>
+  <script src="assets/js/inspera.js?v=20261204a"></script>
+  <script src="assets/js/dra.js?v=20261204a"></script>
+  <script src="assets/js/bank.js?v=20261204a"></script>
+  <script src="assets/js/eksamensbank/h2026.js?v=20261204a"></script>
+  <script src="assets/js/eksamensbank/h2025.js?v=20261204a"></script>
+  <script src="assets/js/eksamensbank/h2024.js?v=20261204a"></script>
+  <script src="assets/js/eksamensbank/h2023.js?v=20261204a"></script>
+  <script src="assets/js/eksamensbank/h2022.js?v=20261204a"></script>
+  <script src="assets/js/eksamensbank/h2021.js?v=20261204a"></script>
+  <script src="assets/js/eksamensbank/h2020.js?v=20261204a"></script>
+  <script src="assets/js/eksamensbank/h2019.js?v=20261204a"></script>
+  <script src="assets/js/eksamensbank/h2018.js?v=20261204a"></script>
+  <script src="assets/js/blokkvekt.js?v=20261204a"></script>
+  <script src="assets/js/figurer/fig-felles.js?v=20261204a"></script>
+  <script src="assets/js/figurer/fig-h2025.js?v=20261204a"></script>
+  <script src="assets/js/figurer/fig-h2026.js?v=20261204a"></script>
+  <script src="assets/js/figurer/fig-husk.js?v=20261204a"></script>
+  <script src="assets/js/figurer/forklar-c.js?v=20261204a"></script>
+  <script src="assets/js/figurer/fig-h2024.js?v=20261204a"></script>
+  <script src="assets/js/figurer/fig-h2023.js?v=20261204a"></script>
+  <script src="assets/js/figurer/fig-h2022.js?v=20261204a"></script>
+  <script src="assets/js/figurer/fig-h2021.js?v=20261204a"></script>
+  <script src="assets/js/figurer/fig-h2020.js?v=20261204a"></script>
+  <script src="assets/js/figurer/fig-h2019.js?v=20261204a"></script>
+  <script src="assets/js/figurer/fig-h2018.js?v=20261204a"></script>
+  <script src="assets/js/viz-cyber.js?v=20261204a"></script>
+  <script src="assets/js/viz-dnstunnel.js?v=20261204a"></script>
   <script>
   (function () {
     "use strict";
@@ -742,6 +759,7 @@
     });
 
     /* ---------- Visualiseringer ---------- */
+    safe("viz-dnstunnel", function () { IN.dnsTunnel("#viz-dnstunnel"); });
     safe("viz-aktorer", function () { V.aktorer("#viz-aktorer"); });
     safe("viz-sporing", function () { V.sporing("#viz-sporing"); });
     safe("viz-killchain", function () { V.killchain("#viz-killchain"); });
@@ -771,7 +789,10 @@
         { q: "Hva bygger JA3/JA4 på?", options: ["den krypterte nyttelasten i TLS", "den ukrypterte Client Hello-meldingen", "passordet til brukeren"], answer: 1,
           explain: "<p>Den første meldingen i TLS sendes før krypteringen er satt opp.</p>" },
         { q: "Hvorfor kalles en APT «persistent»?", options: ["trusselaktøren har tålmodighet", "trusselflaten er vanskelig å minske", "den bruker alltid nulldagssårbarheter"], answer: 0,
-          explain: "<p>Aktøren holder på lenge og prøver igjen til den lykkes. Persistent handler om aktøren, ikke om trusselflaten (H2021 10.2).</p>" }
+          explain: "<p>Aktøren holder på lenge og prøver igjen til den lykkes. Persistent handler om aktøren, ikke om trusselflaten (H2021 10.2).</p>" },
+        { q: "Hvordan henger antall og kapabilitet sammen for trusselaktører?", options: ["Statsaktører er få, men svært kapable, og scriptkiddies er mange, men lite kapable", "Statsaktører er mange og lite kapable", "Alle har like stor andel og kapabilitet"], answer: 0, explain: "Jo mer kapabel aktøren er, jo færre finnes det av den (H2026 5)." },
+        { q: "Angrepet kom fra servere i Sverige. Hva vet du om angriperen?", options: ["Angriperen er i Sverige", "Ingenting sikkert: serverne kan være siste hopp via VPN, proxy, Tor eller kaprede maskiner", "Angriperen er en svensk statsaktør"], answer: 1, explain: "Angriperen kan styre serverne fra hvor som helst (H2026 19)." },
+        { q: "I en DNS-logg sender én klient mange oppslag som <code>0003.a8f2c1….eksempel.net</code>. Hva tyder det på?", options: ["DNS-tunnelering: data lekkes ut bit for bit i underdomenene", "Vanlig nettlesing", "En feilkonfigurert DNS-tjener"], answer: 0, explain: "Nummererte, lange underdomener under samme domene fra én klient er typisk for eksfiltrering over DNS (H2026 16)." }
       ],
       killchain: [
         { q: "Angriperen sender en e-post med et vedlegg som inneholder skadevare. Ingen har åpnet vedlegget ennå. Hvilket trinn i kill chain er det?", options: ["rekognosering", "overlevering", "installering"], answer: 1,
@@ -795,7 +816,9 @@
         { q: "Hvilken etat eier VDI?", options: ["PST", "NSM", "Etterretningstjenesten"], answer: 1,
           explain: "<p>VDI er NSMs varslingssystem for digital infrastruktur.</p>" },
         { q: "Hva heter samarbeidet mellom NSM, PST og E-tjenesten?", options: ["FCKS", "NorSIS", "VDI"], answer: 0,
-          explain: "<p>FCKS (Felles cyberkoordineringssenter) er der etatene samarbeider om trusselbildet. VDI er NSMs varslingssystem, ikke et samarbeid.</p>" }
+          explain: "<p>FCKS (Felles cyberkoordineringssenter) er der etatene samarbeider om trusselbildet. VDI er NSMs varslingssystem, ikke et samarbeid.</p>" },
+        { q: "Hvilke indikatorer står øverst i Pyramid of Pain, altså de vondeste for angriperen å bytte ut?", options: ["TTPs", "Hashverdier", "IP-adresser"], answer: 0, explain: "Rekkefølgen nedenfra: hashverdier, IP-adresser, domenenavn, nettverks- og vertsartefakter, verktøy og TTPs (H2026 9)." },
+        { q: "Hvem har ansvar for intern, nasjonal sikkerhet i Norge?", options: ["PST", "Etterretningstjenesten", "NSM"], answer: 0, explain: "PST har ansvaret innenlands, Etterretningstjenesten følger med på utenlandske aktører, og NSM håndterer større dataangrep (H2026 24)." }
       ],
       operasjoner: [
         { q: "Hvilken form for militær cyberoperasjon er den mest brukte?", options: ["sabotasje", "spionasje", "avskrekking"], answer: 1,
@@ -846,7 +869,8 @@
         { s: "En APT er definert som en avansert trusselflate.", answer: false, explain: "<p>En APT er en aktør, en gruppering med en aktivitetsprofil (H2021 10.2).</p>" },
         { s: "Vanlige DNS-oppslag går ukryptert og kan brukes i analysen av en aktør.", answer: true, explain: "<p>Vanlig DNS sendes i klartekst. Kryptert DNS finnes, men er ikke tema i kildene.</p>" },
         { s: "En kjede av VPS-er over VPN gjør det lettere å spore aktøren.", answer: false, explain: "<p>Den gjør det vanskeligere, fordi hvert ledd bare ser naboene sine.</p>" },
-        { s: "Trafikk rett fra hjemmeruteren er en vanlig måte aktører blir tatt på.", answer: true, explain: "<p>Én glemt VPN-tilkobling kan være nok.</p>" }
+        { s: "Trafikk rett fra hjemmeruteren er en vanlig måte aktører blir tatt på.", answer: true, explain: "<p>Én glemt VPN-tilkobling kan være nok.</p>" },
+        { s: "Ved DNS-tunnelering ligger dataene i selve oppslaget, så angriperen trenger ikke å sende noe svar for å få dem.", answer: true, explain: "Navnetjeneren for angriperens domene ser spørsmålet (H2026 16)." }
       ],
       killchain: [
         { s: "Det er best å stoppe et angrep så tidlig som mulig i kjeden.", answer: true, explain: "<p>Da når angrepet aldri de senere trinnene.</p>" },
@@ -862,7 +886,9 @@
         { s: "Deling av CTI bygger på at et angrep på én kan bli forsvar for andre.", answer: true, explain: "<p>Nye angrep analyseres tidlig og deles med andre responsmiljøer.</p>" },
         { s: "CTI bør (del)automatiseres fordi angrepene i økende grad automatiseres.", answer: true, explain: "<p>Automatiserte angrep endrer seg raskt, og manuell deling av indikatorer kommer da for sent. Felles formater som STIX gjør automatisk deling mulig.</p>" },
         { s: "Etterretningstjenestens TI fanger opp trafikk som går inn og ut av Norge.", answer: true, explain: "<p>TI står for tilrettelagt innhenting.</p>" },
-        { s: "CrowdStrike og Mandiant er norske statlige CTI-aktører.", answer: false, explain: "<p>CrowdStrike og Mandiant er kommersielle, amerikanske selskaper som selger CTI. De norske statlige aktørene er NSM, PST og E-tjenesten.</p>" }
+        { s: "CrowdStrike og Mandiant er norske statlige CTI-aktører.", answer: false, explain: "<p>CrowdStrike og Mandiant er kommersielle, amerikanske selskaper som selger CTI. De norske statlige aktørene er NSM, PST og E-tjenesten.</p>" },
+        { s: "Hashverdier er lettest for angriperen å bytte ut og står nederst i Pyramid of Pain.", answer: true, explain: "Én endret bit gir en ny hash (H2026 9)." },
+        { s: "Etterretningstjenesten følger med på utenlandske trusselaktører.", answer: true, explain: "PST tar seg av det innenlandske (H2026 24)." }
       ],
       operasjoner: [
         { s: "De tre typene militære cyberoperasjoner er spionasje, angrep/sabotasje og forsvar.", answer: true, explain: "<p>Det er de tre typene. Spionasje er den mest brukte, fordi den er billig og vanskelig å oppdage.</p>" },

@@ -7,13 +7,13 @@
   <link rel="icon" href="data:,">
   <meta name="description" content="Nettverks- og kommunikasjonssikkerhet i IN2120: lag og porter, TLS 1.3 og fremoverhemmelighold, TLS-stripping og HSTS, brannmurer og iptables, IDS og Snort, IPsec, VPN og Tor, hvem som ser hva, og lagdelt forsvar – med stegspillere, øving i Inspera-format og eksamensoppgavene.">
   <script>(function(){try{var d=document.documentElement;var t=localStorage.getItem('in-theme');if(t!=='dark'&&t!=='system')t='light';if(t!=='system')d.setAttribute('data-theme',t);var l=localStorage.getItem('in-level');if(l!=='eli5'&&l!=='teknisk')l='normal';d.setAttribute('data-level',l);}catch(e){document.documentElement.setAttribute('data-theme','light');document.documentElement.setAttribute('data-level','normal');}})();</script>
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261203b">
-  <link rel="stylesheet" href="assets/css/fw.css?v=20261203b">
-  <link rel="stylesheet" href="assets/css/viz.css?v=20261203b">
-  <link rel="stylesheet" href="assets/css/figurer.css?v=20261203b">
-  <link rel="stylesheet" href="assets/css/ovelse.css?v=20261203b">
-  <link rel="stylesheet" href="assets/css/blokk-nettverk.css?v=20261203b">
-  <link rel="stylesheet" href="assets/css/begrep-tips.css?v=20261203b">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261204a">
+  <link rel="stylesheet" href="assets/css/fw.css?v=20261204a">
+  <link rel="stylesheet" href="assets/css/viz.css?v=20261204a">
+  <link rel="stylesheet" href="assets/css/figurer.css?v=20261204a">
+  <link rel="stylesheet" href="assets/css/ovelse.css?v=20261204a">
+  <link rel="stylesheet" href="assets/css/blokk-nettverk.css?v=20261204a">
+  <link rel="stylesheet" href="assets/css/begrep-tips.css?v=20261204a">
 </head>
 <body data-page="nettverk">
   <a class="skip-link" href="#main">Hopp til innhold</a>
@@ -336,6 +336,11 @@
           <li><b>Sjekk protokollen:</b> en regel med <code>-p udp --dport smtp</code> slipper ikke vanlig SMTP, som går over TCP.</li>
           <li><b>INPUT eller FORWARD?</b> Trafikk <i>til</i> brannmurens egen adresse går i INPUT, trafikk <i>gjennom</i> den i FORWARD. SSH fra klientnettet til 10.0.14.1 ble sluppet av INPUT-regelen, HTTP til brannmuren ble stoppet av INPUT-policyen DROP.</li>
         </ul></div>
+
+      <h4 class="ov-h"><span class="ov-tag">Øving</span> iptables-treneren: -I, !, portnavn og kjeder <span class="tag">eksamensbasert</span></h4>
+      <p>Velg et regelsett, velg en pakke, og gjett om den slipper gjennom. Treneren velger kjede (INPUT, OUTPUT eller FORWARD), stiller reglene i den rekkefølgen de faktisk får etter <code>-I</code>, og viser for hver regel hvorfor den treffer eller ikke. Du kan endre reglene fritt, for eksempel bytte <code>-I</code> til <code>-A</code> eller fjerne et <code>!</code>, og se hva som endrer seg.</p>
+      <div id="viz-iptables"></div>
+      <p class="small muted">Treneren dekker det eksamen har brukt: <code>-P</code>, <code>-A</code>, <code>-I KJEDE n</code>, <code>-p</code>, <code>-s</code>, <code>-d</code>, <code>--dport</code> (tall, område eller navn), <code>!</code>, <code>-i lo</code>, conntrack/state og ACCEPT, DROP, REJECT og LOG. Andre grensesnitt enn lo sjekkes ikke.</p>
 
       <h4 class="ov-h"><span class="ov-tag">Nytt H2026</span> Datadiode <span class="tag">eksamensbasert</span></h4>
       <div class="callout begrep"><span class="lbl">Begrep</span>
@@ -696,42 +701,43 @@ alert tcp $HOME_NET any -&gt; any 21 (msg:"FTP ut fra eget nett"; sid:1000103; r
 
   <footer class="footer">IN2120-guide · Blokk 9 · Nettverk · <a href="10-cyberops-ki.html">Neste: blokk 10, cyberoperasjoner og KI</a></footer>
 
-  <script src="assets/js/core.js?v=20261203b"></script>
-  <script src="assets/js/symboler.js?v=20261203b"></script>
-  <script src="assets/js/begreper-data.js?v=20261203b"></script>
-  <script src="assets/js/begrep-tips.js?v=20261203b"></script>
-  <script src="assets/js/fw.js?v=20261203b"></script>
-  <script src="assets/js/pseudocode.js?v=20261203b"></script>
-  <script src="assets/js/stepplayer.js?v=20261203b"></script>
-  <script src="assets/js/varline.js?v=20261203b"></script>
-  <script src="assets/js/inspera.js?v=20261203b"></script>
-  <script src="assets/js/dra.js?v=20261203b"></script>
-  <script src="assets/js/ovelse.js?v=20261203b"></script>
-  <script src="assets/js/bank.js?v=20261203b"></script>
-  <script src="assets/js/eksamensbank/h2026.js?v=20261203b"></script>
-  <script src="assets/js/eksamensbank/h2025.js?v=20261203b"></script>
-  <script src="assets/js/eksamensbank/h2024.js?v=20261203b"></script>
-  <script src="assets/js/eksamensbank/h2023.js?v=20261203b"></script>
-  <script src="assets/js/eksamensbank/h2022.js?v=20261203b"></script>
-  <script src="assets/js/eksamensbank/h2021.js?v=20261203b"></script>
-  <script src="assets/js/eksamensbank/h2020.js?v=20261203b"></script>
-  <script src="assets/js/eksamensbank/h2019.js?v=20261203b"></script>
-  <script src="assets/js/eksamensbank/h2018.js?v=20261203b"></script>
-  <script src="assets/js/blokkvekt.js?v=20261203b"></script>
-  <script src="assets/js/figurer/fig-felles.js?v=20261203b"></script>
-  <script src="assets/js/figurer/fig-h2025.js?v=20261203b"></script>
-  <script src="assets/js/figurer/fig-h2026.js?v=20261203b"></script>
-  <script src="assets/js/figurer/fig-husk.js?v=20261203b"></script>
-  <script src="assets/js/figurer/forklar-b.js?v=20261203b"></script>
-  <script src="assets/js/figurer/forklar-c.js?v=20261203b"></script>
-  <script src="assets/js/figurer/fig-h2024.js?v=20261203b"></script>
-  <script src="assets/js/figurer/fig-h2023.js?v=20261203b"></script>
-  <script src="assets/js/figurer/fig-h2022.js?v=20261203b"></script>
-  <script src="assets/js/figurer/fig-h2021.js?v=20261203b"></script>
-  <script src="assets/js/figurer/fig-h2020.js?v=20261203b"></script>
-  <script src="assets/js/figurer/fig-h2019.js?v=20261203b"></script>
-  <script src="assets/js/figurer/fig-h2018.js?v=20261203b"></script>
-  <script src="assets/js/viz-nett.js?v=20261203b"></script>
+  <script src="assets/js/core.js?v=20261204a"></script>
+  <script src="assets/js/symboler.js?v=20261204a"></script>
+  <script src="assets/js/begreper-data.js?v=20261204a"></script>
+  <script src="assets/js/begrep-tips.js?v=20261204a"></script>
+  <script src="assets/js/fw.js?v=20261204a"></script>
+  <script src="assets/js/pseudocode.js?v=20261204a"></script>
+  <script src="assets/js/stepplayer.js?v=20261204a"></script>
+  <script src="assets/js/varline.js?v=20261204a"></script>
+  <script src="assets/js/inspera.js?v=20261204a"></script>
+  <script src="assets/js/dra.js?v=20261204a"></script>
+  <script src="assets/js/ovelse.js?v=20261204a"></script>
+  <script src="assets/js/bank.js?v=20261204a"></script>
+  <script src="assets/js/eksamensbank/h2026.js?v=20261204a"></script>
+  <script src="assets/js/eksamensbank/h2025.js?v=20261204a"></script>
+  <script src="assets/js/eksamensbank/h2024.js?v=20261204a"></script>
+  <script src="assets/js/eksamensbank/h2023.js?v=20261204a"></script>
+  <script src="assets/js/eksamensbank/h2022.js?v=20261204a"></script>
+  <script src="assets/js/eksamensbank/h2021.js?v=20261204a"></script>
+  <script src="assets/js/eksamensbank/h2020.js?v=20261204a"></script>
+  <script src="assets/js/eksamensbank/h2019.js?v=20261204a"></script>
+  <script src="assets/js/eksamensbank/h2018.js?v=20261204a"></script>
+  <script src="assets/js/blokkvekt.js?v=20261204a"></script>
+  <script src="assets/js/figurer/fig-felles.js?v=20261204a"></script>
+  <script src="assets/js/figurer/fig-h2025.js?v=20261204a"></script>
+  <script src="assets/js/figurer/fig-h2026.js?v=20261204a"></script>
+  <script src="assets/js/figurer/fig-husk.js?v=20261204a"></script>
+  <script src="assets/js/figurer/forklar-b.js?v=20261204a"></script>
+  <script src="assets/js/figurer/forklar-c.js?v=20261204a"></script>
+  <script src="assets/js/figurer/fig-h2024.js?v=20261204a"></script>
+  <script src="assets/js/figurer/fig-h2023.js?v=20261204a"></script>
+  <script src="assets/js/figurer/fig-h2022.js?v=20261204a"></script>
+  <script src="assets/js/figurer/fig-h2021.js?v=20261204a"></script>
+  <script src="assets/js/figurer/fig-h2020.js?v=20261204a"></script>
+  <script src="assets/js/figurer/fig-h2019.js?v=20261204a"></script>
+  <script src="assets/js/figurer/fig-h2018.js?v=20261204a"></script>
+  <script src="assets/js/viz-nett.js?v=20261204a"></script>
+  <script src="assets/js/viz-iptables.js?v=20261204a"></script>
   <script>
   (function () {
     "use strict";
@@ -902,6 +908,43 @@ alert tcp $HOME_NET any -&gt; any 21 (msg:"FTP ut fra eget nett"; sid:1000103; r
       var besk = IN.qs("#fw-besk-brannmur");
       if (besk) besk.appendChild(IN.fw.beskrivListe(fwCfg.regler, { kart: IN.fw.kart(besk), policy: "ACCEPT", policyMerk: "Ingen policy er satt, så iptables' standard ACCEPT gjelder. Regel 5 sørger likevel for at alt annet stoppes." }));
     });
+    safe("viz-iptables", function () {
+      IN.iptTrener("#viz-iptables", { forvalg: [
+        { navn: "Kontor og DMZ (egen øving)", fw: ["192.168.10.1", "192.168.20.1", "203.0.113.1"],
+          info: "Kontornettet 192.168.10.0/24 (brannmuren er .10.1), DMZ 192.168.20.0/24 (brannmuren er .20.1, webtjener .20.10), databasetjener 192.168.10.50 i kontornettet. Brannmurens ytre adresse er 203.0.113.1. Kjent angriper: 198.51.100.66.",
+          tekst: "iptables -P INPUT DROP\niptables -P FORWARD DROP\niptables -P OUTPUT ACCEPT\niptables -A INPUT -i lo -j ACCEPT\niptables -A INPUT -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT\niptables -A INPUT -p tcp -s 192.168.10.0/24 --dport ssh -j ACCEPT\niptables -A FORWARD -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT\niptables -A FORWARD -p tcp -d 192.168.20.10 --dport https -j ACCEPT\niptables -A FORWARD -p tcp ! -s 192.168.10.0/24 -d 192.168.20.0/24 --dport ssh -j DROP\niptables -A FORWARD -p tcp -d 192.168.20.0/24 --dport ssh -j ACCEPT\niptables -A FORWARD -p tcp -s 192.168.20.10 -d 192.168.10.50 --dport mysql -j ACCEPT\niptables -A FORWARD -p udp -s 192.168.10.0/24 --dport domain -j ACCEPT\niptables -A FORWARD -p tcp --dport mysql -j REJECT\niptables -I FORWARD 2 -s 198.51.100.66 -j DROP",
+          pakker: [
+            { navn: "kjent angriper → web, HTTPS", s: "198.51.100.66", d: "192.168.20.10", p: "tcp", port: 443 },
+            { navn: "ukjent → web, HTTPS", s: "203.0.113.7", d: "192.168.20.10", p: "tcp", port: 443 },
+            { navn: "ukjent → web, SSH", s: "203.0.113.7", d: "192.168.20.10", p: "tcp", port: 22 },
+            { navn: "kontor-PC → web, SSH", s: "192.168.10.5", d: "192.168.20.10", p: "tcp", port: 22 },
+            { navn: "web → database, MySQL", s: "192.168.20.10", d: "192.168.10.50", p: "tcp", port: 3306 },
+            { navn: "ukjent → database, MySQL", s: "203.0.113.7", d: "192.168.10.50", p: "tcp", port: 3306 },
+            { navn: "kontor-PC → 8.8.8.8, DNS over UDP", s: "192.168.10.5", d: "8.8.8.8", p: "udp", port: 53 },
+            { navn: "kontor-PC → 8.8.8.8, DNS over TCP", s: "192.168.10.5", d: "8.8.8.8", p: "tcp", port: 53 },
+            { navn: "kontor-PC → brannmuren, SSH", s: "192.168.10.5", d: "192.168.10.1", p: "tcp", port: 22 },
+            { navn: "web → brannmuren, SSH", s: "192.168.20.10", d: "192.168.20.1", p: "tcp", port: 22 },
+            { navn: "kontor-PC → brannmuren, HTTPS", s: "192.168.10.5", d: "192.168.10.1", p: "tcp", port: 443 }
+          ] },
+        { navn: "H2026 oppgave 14 (eksamensreglene)", fw: ["10.0.14.1", "10.0.50.1"],
+          info: "Klientnettet 10.0.14.0/24 (brannmuren er 10.0.14.1) og servernettet 10.0.50.0/24 (brannmuren er 10.0.50.1). Reglene er de fra eksamen. <a href=\"#fane=eksamen&amp;oppg=o-H2026-14\">Se oppgaven</a>.",
+          tekst: "iptables -P INPUT DROP\niptables -P FORWARD DROP\niptables -P OUTPUT ACCEPT\niptables -A INPUT -i lo -j ACCEPT\niptables -A INPUT -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT\niptables -A INPUT -p tcp -s 10.0.14.0/24 --dport ssh -j ACCEPT\niptables -A OUTPUT -p tcp --dport smtp -j DROP\n# Trafikk mellom nettene\niptables -A FORWARD -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT\niptables -A FORWARD -p tcp -s 10.0.14.0/24 -d 10.0.50.0/24 --dport http -j ACCEPT\niptables -A FORWARD -p tcp -s 10.0.14.0/24 -d 10.0.50.0/24 --dport https -j ACCEPT\niptables -A FORWARD -p tcp -d 10.0.50.0/24 --dport ssh -j DROP\niptables -A FORWARD -p tcp -s 10.0.14.0/24 -d 10.0.50.0/24 --dport ssh -j ACCEPT\niptables -A FORWARD -p tcp -s 10.0.14.0/24 -d 10.0.50.0/24 --dport ms-wbt-server -j ACCEPT\niptables -A FORWARD -p tcp -d 10.0.50.0/24 --dport microsoft-ds -j REJECT\niptables -A FORWARD -p tcp --dport telnet -j DROP\niptables -A FORWARD -p udp -s 10.0.14.0/24 -d 10.0.50.0/24 --dport smtp -j ACCEPT\niptables -A FORWARD -p tcp ! -s 10.0.14.0/24 -d 10.0.50.0/24 --dport ftp -j ACCEPT\niptables -A FORWARD -j DROP\niptables -I FORWARD 2 -p tcp --dport telnet -j ACCEPT",
+          pakker: [
+            { navn: "FTP 10.0.14.5 → 10.0.50.10", s: "10.0.14.5", d: "10.0.50.10", p: "tcp", port: 21 },
+            { navn: "HTTPS 10.0.14.5 → 10.0.50.10", s: "10.0.14.5", d: "10.0.50.10", p: "tcp", port: 443 },
+            { navn: "HTTP 10.0.14.5 → brannmuren 10.0.14.1", s: "10.0.14.5", d: "10.0.14.1", p: "tcp", port: 80 },
+            { navn: "SMTP 10.0.14.5 → 10.0.50.10", s: "10.0.14.5", d: "10.0.50.10", p: "tcp", port: 25 },
+            { navn: "SMB 10.0.14.5 → 10.0.50.10", s: "10.0.14.5", d: "10.0.50.10", p: "tcp", port: 445 },
+            { navn: "SSH 10.0.14.5 → brannmuren 10.0.14.1", s: "10.0.14.5", d: "10.0.14.1", p: "tcp", port: 22 },
+            { navn: "RDP 10.0.14.5 → 10.0.50.10", s: "10.0.14.5", d: "10.0.50.10", p: "tcp", port: 3389 },
+            { navn: "HTTP 10.25.34.55 → 10.0.50.10", s: "10.25.34.55", d: "10.0.50.10", p: "tcp", port: 80 },
+            { navn: "SSH 10.0.14.5 → 10.0.50.10", s: "10.0.14.5", d: "10.0.50.10", p: "tcp", port: 22 },
+            { navn: "SSH 10.0.50.10 → brannmuren 10.0.50.1", s: "10.0.50.10", d: "10.0.50.1", p: "tcp", port: 22 },
+            { navn: "HTTP 10.0.14.5 → 10.0.50.10", s: "10.0.14.5", d: "10.0.50.10", p: "tcp", port: 80 },
+            { navn: "Telnet 10.0.14.5 → 10.0.50.10", s: "10.0.14.5", d: "10.0.50.10", p: "tcp", port: 23 }
+          ] }
+      ] });
+    });
     safe("viz-dmz", function () { IN.nettDmz("#viz-dmz"); });
     safe("viz-dmz-fig", function () { IN.nettDmzFigur("#viz-dmz-fig"); });
     safe("viz-snort", function () { IN.nettSnort("#viz-snort"); });
@@ -1039,13 +1082,17 @@ alert tcp $HOME_NET any -&gt; any 21 (msg:"FTP ut fra eget nett"; sid:1000103; r
         { q: "Hvilken kjede treffer en pakke som rutes gjennom brannmuren?", options: ["INPUT", "FORWARD", "OUTPUT", "Alle tre"], answer: 1, explain: "INPUT er til brannmuren selv, OUTPUT fra den. Videresendt trafikk går i FORWARD." },
         { q: "Hvilken brannmurtype kan blokkere én bestemt videotjeneste, men ikke resten av HTTPS-trafikken?", options: ["Pakkefilter", "NAT", "Applikasjonsbrannmur", "VLAN"], answer: 2, explain: "Bare en applikasjonsbrannmur leser mer enn hodene." },
         { q: "Hva bør stå sist i et iptables-regelsett?", options: ["<code>-j ACCEPT</code>", "<code>iptables -A FORWARD -j DROP</code> (eller INPUT)", "Ingenting", "En NAT-regel"], answer: 1, explain: "Eksplisitt DROP, fordi iptables ellers slipper gjennom det som ikke traff." },
-        { q: "Hvor bør en offentlig webtjener stå?", options: ["I det indre segmentet", "I DMZ", "På selve brannmuren", "I et VLAN uten filtrering"], answer: 1, explain: "DMZ er segmentet for tjenester som må nås utenfra." }
+        { q: "Hvor bør en offentlig webtjener stå?", options: ["I det indre segmentet", "I DMZ", "På selve brannmuren", "I et VLAN uten filtrering"], answer: 1, explain: "DMZ er segmentet for tjenester som må nås utenfra." },
+        { q: "Kjeden har <code>-A FORWARD -p tcp --dport telnet -j DROP</code>. Så kjøres <code>iptables -I FORWARD 1 -p tcp --dport telnet -j ACCEPT</code>. Hva skjer med ny Telnet-trafikk gjennom brannmuren?", options: ["Den slipper gjennom, fordi -I setter ACCEPT-regelen øverst", "Den stoppes, fordi DROP-regelen kom først", "Den stoppes, fordi DROP alltid vinner over ACCEPT"], answer: 0, explain: "-I setter inn på plass 1, og første treff vinner (H2026 14)." },
+        { q: "Hva betyr <code>! -s 10.0.14.0/24</code> i en iptables-regel?", options: ["Fra alle kilder unntatt 10.0.14.0/24", "Bare fra 10.0.14.0/24", "At kilden er ugyldig"], answer: 0, explain: "Utropstegnet snur valget (H2026 14)." },
+        { q: "Hvilken protokoll kan brukes gjennom en datadiode?", options: ["TCP", "UDP", "Begge"], answer: 1, explain: "En datadiode slipper data bare én vei. TCP trenger svar (håndtrykk og kvitteringer), UDP gjør ikke det (H2026 15)." }
       ],
       ids: [
         { q: "Hvilken IDS-type bygger ofte på maskinlæring?", options: ["Signaturbasert", "Anomalibasert", "HIDS", "Snort"], answer: 1, explain: "Anomalibasert IDS lærer hva som er normal trafikk og varsler om avvik, og det er der maskinlæring passer. Signaturbasert sammenligner bare med kjente mønstre." },
         { q: "Hva betyr <code>alert tcp 1.1.1.1 any -&gt; 2.2.2.2 25</code>?", options: ["SMTP fra 2.2.2.2", "TCP fra 1.1.1.1 til port 25 på 2.2.2.2", "All trafikk til 1.1.1.1", "SSH til 2.2.2.2"], answer: 1, explain: "Kilden står til venstre for pilen, målet og målporten til høyre." },
         { q: "Hvorfor er mørke IP-adresser nyttige?", options: ["De sparer IPv4-adresser", "All trafikk dit er illegitim og lett å oppdage", "De krypterer trafikken", "De skjuler tjenere"], answer: 1, explain: "Ingen legitim maskin bruker dem, så hver pakke dit er et varsel." },
-        { q: "Hvorfor plassere en NIDS utenfor gatewayen?", options: ["For å blokkere angrep", "For å se og logge forsøk som brannmuren stopper, til korrelasjon", "Fordi det er billigst", "For å slippe TLS"], answer: 1, explain: "Den ser alle forsøk, og kan sammenlignes med sensorene innenfor." }
+        { q: "Hvorfor plassere en NIDS utenfor gatewayen?", options: ["For å blokkere angrep", "For å se og logge forsøk som brannmuren stopper, til korrelasjon", "Fordi det er billigst", "For å slippe TLS"], answer: 1, explain: "Den ser alle forsøk, og kan sammenlignes med sensorene innenfor." },
+        { q: "Hva står IPS for?", options: ["Intrusion Prevention System", "Internet Protocol Security", "Intrusion Protocol Scanner"], answer: 0, explain: "Et IPS oppdager angrep som en IDS, men kan også stoppe trafikken (H2026 6)." }
       ],
       ipsec: [
         { q: "Hva ser ISP ved sky-VPN?", options: ["Alt", "Mål-IP, men ikke innhold", "Bare at brukeren bruker sky-VPN", "Bare innholdet"], answer: 2, explain: "All trafikk går kryptert til VPN-tjenesten. ISP-en ser bare forbindelsen dit, ikke hvilke nettsteder brukeren besøker eller hva som sendes." },
@@ -1055,7 +1102,8 @@ alert tcp $HOME_NET any -&gt; any 21 (msg:"FTP ut fra eget nett"; sid:1000103; r
       hvemser: [
         { q: "Hvem ser klartekst i en TLS-økt?", options: ["ISP", "En mann i midten på veien", "Tjenereieren", "En wifi-avlytter"], answer: 2, explain: "TLS termineres på tjeneren. De andre står på strekningen." },
         { q: "Hva tyder to IP-adresser med samme MAC-adresse i ARP-tabellen på?", options: ["NAT", "ARP-forfalskning", "VLAN", "En ufarlig DHCP-feil"], answer: 1, explain: "En maskin har svart på ARP for en annens IP." },
-        { q: "Hvorfor ser en tastelogger passordet tross TLS?", options: ["TLS er svak", "Tastene fanges før krypteringen", "HSTS er av", "Den bruker IPsec"], answer: 1, explain: "Den står før krypteringen på brukerens maskin." }
+        { q: "Hvorfor ser en tastelogger passordet tross TLS?", options: ["TLS er svak", "Tastene fanges før krypteringen", "HSTS er av", "Den bruker IPsec"], answer: 1, explain: "Den står før krypteringen på brukerens maskin." },
+        { q: "Du har en stor pcap-fil og skal finne et FTP-passord. Hva gjør du?", options: ["Filtrerer på FTP i Wireshark eller tshark og ser etter PASS-kommandoen, fordi FTP sender passordet i klartekst", "Knekker TLS-krypteringen først", "Det går ikke, passord sendes alltid kryptert"], answer: 0, explain: "FTP er ukryptert, så brukernavn og passord står rett i pakkene (H2026 18)." }
       ],
       forsvar: [
         { q: "Én sterk ytre grense, men flatt og åpent innenfor. Hvilken modell er det?", options: ["Zero trust", "Skall-/eggmodellen", "Løkmodellen", "DMZ"], answer: 1, explain: "Skall-/eggmodellen har én sterk ytre grense, men innsiden er flat. Kommer angriperen gjennom skallet, når han alt; løkmodellen har derimot flere lag." },
@@ -1103,7 +1151,10 @@ alert tcp $HOME_NET any -&gt; any 21 (msg:"FTP ut fra eget nett"; sid:1000103; r
         T("NAT brukes nesten bare med IPv4.", true, "Det er IPv4-adressene det er mangel på."),
         T("Trafikk mellom VLAN er automatisk filtrert.", false, "Den må filtreres for å gi tilgangskontroll."),
         T("Eksplisitt DROP til slutt er i tråd med minste privilegium.", true, "Bare det uttrykkelig tillatte slipper gjennom."),
-        T("<code>--dport 22</code> kan brukes uten <code>-p</code>.", false, "Porten er et TCP- eller UDP-felt.")
+        T("<code>--dport 22</code> kan brukes uten <code>-p</code>.", false, "Porten er et TCP- eller UDP-felt."),
+        { s: "En regel med <code>-p udp --dport smtp -j ACCEPT</code> slipper vanlig e-post (SMTP) gjennom.", answer: false, explain: "SMTP går over TCP port 25 (H2026 14)." },
+        { s: "Trafikk til brannmurens egen IP-adresse går i INPUT-kjeden, ikke i FORWARD.", answer: true, explain: "FORWARD er for trafikk som skal <i>gjennom</i> brannmuren (H2026 14)." },
+        { s: "Regelen <code>-m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT</code> slipper gjennom en helt ny tilkobling.", answer: false, explain: "Den gjelder bare svar i tilkoblinger som allerede finnes." }
       ],
       ids: [
         T("En signaturbasert IDS kan oppdage nulldagsangrep uten signatur.", false, "Den kjenner bare igjen det den har signatur for."),

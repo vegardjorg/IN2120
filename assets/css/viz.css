@@ -232,3 +232,101 @@
 
 /* Hint for nesten-riktige tekstsvar (inspera.js naer): står rett under fasiten */
 .insp-naer { margin: .15rem 0 .2rem; padding: .2rem .5rem; border-left: 3px solid var(--color-on-tone-warn); background: var(--color-tone-warn); color: var(--color-on-tone-warn); border-radius: 0 var(--radius-md) var(--radius-md) 0; }
+
+/* ---------- iptables-treneren (viz-iptables.js) ---------- */
+.ipt { display: flex; flex-direction: column; gap: .5rem; margin: .5rem 0 1rem; }
+.ipt-rad { display: flex; flex-wrap: wrap; gap: .5rem .75rem; align-items: center; }
+.ipt select, .ipt input { max-width: 100%; font: inherit; padding: .25rem .4rem; border: 1px solid var(--color-outline); border-radius: 6px; background: var(--color-surface-container-lowest); color: var(--color-on-surface); }
+.ipt-pakke select { max-width: min(100%, 26rem); }
+.ipt-ta { width: 100%; box-sizing: border-box; font-size: .8rem; line-height: 1.45; padding: .5rem; border: 1px solid var(--color-outline); border-radius: 8px; background: var(--color-surface-container-lowest); color: var(--color-on-surface); resize: vertical; white-space: pre; overflow-x: auto; }
+.ipt-feil ul { margin: 0; padding-left: 1.2rem; color: var(--color-on-tone-warn); }
+.ipt-spor { list-style: none; margin: .25rem 0; padding: 0; display: flex; flex-direction: column; gap: .25rem; }
+.ipt-spor li { padding: .35rem .5rem; border-radius: 6px; border-left: 4px solid var(--color-outline-variant); background: var(--color-surface-container-low); overflow-wrap: anywhere; }
+.ipt-spor code { font-size: .78rem; background: none; }
+.ipt-nr { display: inline-block; min-width: 1.4rem; font-weight: 700; }
+.ipt-forbi { opacity: .85; }
+.ipt-naas { opacity: .5; }
+.ipt-videre { border-left-color: var(--color-tone-info) !important; }
+.ipt-treff { border-left-color: var(--color-primary) !important; background: var(--color-surface-container-high) !important; }
+.ipt-merke { display: inline-block; font-size: .72rem; padding: 0 .4rem; border-radius: 999px; background: var(--color-tertiary-container); color: var(--color-on-surface); }
+.ipt-dom, .ipt-gjett { margin: .25rem 0; padding: .45rem .65rem; border-radius: 8px; }
+.ipt-dom.ok, .ipt-gjett.ok { background: var(--color-tone-ok); color: var(--color-on-tone-ok); }
+.ipt-dom.feil, .ipt-gjett.feil { background: var(--color-tone-danger); color: var(--color-on-tone-danger); }
+
+/* ---------- Aktørpyramide (10-cyberops, H2026 5) ---------- */
+.akt-pyr { display: flex; flex-direction: column; align-items: center; gap: 4px; margin: .5rem 0 .75rem; }
+.akt-lag { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: .4rem .5rem; border-radius: 6px; text-align: center; font-size: .9rem; box-sizing: border-box; max-width: 100%; }
+.akt-lag span { font-size: .8rem; }
+.akt-3 { width: 40%; min-width: 11rem; background: var(--color-tone-danger); color: var(--color-on-tone-danger); }
+.akt-2 { width: 70%; min-width: 13rem; background: var(--color-tone-warn); color: var(--color-on-tone-warn); }
+.akt-1 { width: 100%; background: var(--color-tone-info); color: var(--color-on-tone-info); }
+
+/* ---------- DNS-tunnel steg for steg (viz-dnstunnel.js) ---------- */
+.dt { display: flex; flex-direction: column; gap: .6rem; margin: .75rem 0 1.25rem; padding: .85rem; border: 1px solid var(--color-outline-variant); border-radius: 14px; background: var(--color-surface-container-low); }
+.dt-velg { display: flex; flex-wrap: wrap; gap: .4rem; }
+.dt-velg .btn[aria-pressed="true"] { background: var(--color-primary); color: var(--color-on-primary); border-color: var(--color-primary); }
+.dt-kilde { margin: 0; }
+.dt-prikker { list-style: none; display: flex; flex-wrap: wrap; gap: .3rem; margin: 0; padding: 0; }
+.dt-prikk { width: 1.9rem; height: 1.9rem; border-radius: 50%; border: 2px solid var(--color-outline); background: var(--color-surface-container-lowest); color: var(--color-on-surface); font: inherit; font-size: .8rem; font-weight: 700; cursor: pointer; }
+.dt-prikk.sett { border-color: var(--color-primary); color: var(--color-primary); }
+.dt-prikk.aktiv { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-on-primary); }
+.dt-tittel { margin: 0 0 .2rem; font-size: 1.05rem; }
+.dt-tekst { margin: 0; }
+.dt-legende { display: flex; flex-wrap: wrap; gap: .35rem; }
+.dt-chip { display: inline-block; padding: .05rem .45rem; border-radius: 6px; font-size: .78rem; line-height: 1.5; border: 1px solid transparent; overflow-wrap: anywhere; }
+.dt-logg { font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace); font-size: .74rem; line-height: 1.75; background: var(--color-surface-container-lowest); border: 1px solid var(--color-outline-variant); border-radius: 10px; padding: .5rem 0; overflow-x: auto; }
+.dt-l { white-space: pre; padding: 0 .6rem; transition: opacity .35s, background-color .35s; }
+.dt-l > span { transition: background-color .35s, color .35s; border-radius: 3px; }
+.dt-merke { display: none; margin-left: .8rem; padding: 0 .45rem; border-radius: 999px; font-family: var(--font-sans, inherit); font-size: .7rem; }
+
+/* Fargene: chip og loggfelt bruker samme klasse-par */
+.c-tid, .dt.f-anatomi .dt-forste .dt-tid { background: var(--color-surface-container-high); color: var(--color-on-surface); }
+.c-kl, .dt.f-anatomi .dt-forste .dt-kl, .dt.f-anatomi .dt-forste .dt-port { background: var(--color-tone-warn); color: var(--color-on-tone-warn); }
+.c-q, .dt.f-anatomi .dt-forste .dt-q { background: var(--color-tone-info); color: var(--color-on-tone-info); }
+.c-type, .dt.f-anatomi .dt-forste .dt-type { background: var(--color-tertiary-container); color: var(--color-on-surface); }
+.c-srv, .dt.f-anatomi .dt-forste .dt-srv { background: var(--color-tone-ok); color: var(--color-on-tone-ok); }
+.dt.f-anatomi .dt-l:not(.dt-forste) { opacity: .35; }
+.c-vanlig { background: var(--color-tone-ok); color: var(--color-on-tone-ok); }
+.c-mist { background: var(--color-tone-warn); color: var(--color-on-tone-warn); }
+.c-dom { background: var(--color-tone-danger); color: var(--color-on-tone-danger); }
+.c-nr { background: var(--color-tone-info); color: var(--color-on-tone-info); font-family: var(--font-mono, monospace); }
+.c-last { background: var(--color-tertiary-container); color: var(--color-on-surface); font-family: var(--font-mono, monospace); }
+.c-mark { font-weight: 700; text-decoration: underline; text-underline-offset: 2px; border-color: var(--color-outline); }
+
+.dt.f-vanlig .dt-vanlig { opacity: .45; }
+.dt.f-vanlig .dt-vanlig .dt-merke { display: inline-block; background: var(--color-tone-ok); color: var(--color-on-tone-ok); }
+.dt.f-klient .dt-mist { background: color-mix(in srgb, var(--color-tone-warn) 30%, transparent); }
+.dt.f-klient .dt-mist .dt-kl, .dt.f-klient .dt-mist .dt-port { background: var(--color-tone-warn); color: var(--color-on-tone-warn); font-weight: 700; }
+.dt.f-domene .dt-dom { background: var(--color-tone-danger); color: var(--color-on-tone-danger); }
+.dt.f-deler .dt-nr { background: var(--color-tone-info); color: var(--color-on-tone-info); font-weight: 700; }
+.dt.f-deler .dt-last { background: var(--color-tertiary-container); color: var(--color-on-surface); }
+.dt.f-deler .dt-mark { font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+.dt.f-deler .dt-mist .dt-merke { display: inline-block; background: var(--color-tone-info); color: var(--color-on-tone-info); }
+.dt.f-deler .dt-ferdig .dt-merke { background: var(--color-tone-danger); color: var(--color-on-tone-danger); }
+
+.dt-panel:empty { display: none; }
+.dt-panel { display: flex; flex-direction: column; gap: .5rem; }
+.dt-panel p { margin: 0; }
+.dt-gjett { display: flex; flex-wrap: wrap; gap: .4rem; }
+.dt-svar { padding: .4rem .6rem; border-radius: 8px; }
+.dt-svar.ok { background: var(--color-tone-ok); color: var(--color-on-tone-ok); }
+.dt-svar.feil { background: var(--color-tone-warn); color: var(--color-on-tone-warn); }
+.dt-anatomi { display: grid; grid-template-columns: minmax(0, max-content) minmax(0, 1fr); gap: .35rem .75rem; margin: 0; align-items: baseline; }
+.dt-anatomi dd { margin: 0; font-size: .9rem; }
+.dt-tabwrap { overflow-x: auto; }
+.dt-tab { border-collapse: collapse; font-size: .82rem; width: 100%; }
+.dt-tab th, .dt-tab td { text-align: left; padding: .3rem .5rem; border-bottom: 1px solid var(--color-outline-variant); vertical-align: top; }
+.dt-tab td { overflow-wrap: anywhere; }
+.dt-tab-mist td { background: color-mix(in srgb, var(--color-tone-warn) 35%, transparent); font-weight: 600; }
+.dt-fil { margin: 0; padding: .6rem .75rem; border-radius: 8px; background: var(--color-surface-container-lowest); border: 1px dashed var(--color-tone-danger); white-space: pre-wrap; overflow-wrap: anywhere; font-size: .82rem; }
+.dt-flyt { display: flex; flex-direction: column; align-items: center; gap: .15rem; }
+.dt-boks { width: min(100%, 24rem); box-sizing: border-box; text-align: center; padding: .45rem .6rem; border-radius: 10px; border: 1px solid var(--color-outline-variant); background: var(--color-surface-container-lowest); }
+.dt-boks.dt-ute { border-style: dashed; }
+.dt-boks.dt-grense { border-width: 2px; border-color: var(--color-outline); }
+.dt-pil { font-size: 1.1rem; line-height: 1; color: var(--color-on-surface-variant); }
+.dt-to { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: .6rem; }
+.dt-kort { padding: .55rem .75rem; border-radius: 10px; background: var(--color-surface-container-lowest); border: 1px solid var(--color-outline-variant); }
+.dt-kort h6 { margin: 0 0 .25rem; font-size: .9rem; }
+.dt-kort ul { margin: 0; padding-left: 1.1rem; font-size: .88rem; }
+.dt-nav { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+@media (prefers-reduced-motion: reduce) { .dt-l, .dt-l > span { transition: none; } }
