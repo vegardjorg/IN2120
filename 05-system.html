@@ -7,12 +7,12 @@
   <link rel="icon" href="data:,">
   <meta name="description" content="Systemsikkerhet i IN2120: privilegienivåer (ringer), prosess og virtuelt minne, bufferoverflyt med kanarifugl, NX og ASLR, virtualisering og containere, sikker oppstart med UEFI, TPM og TEE, sidekanaler og skjulte kanaler, og sårbarheter med zero-day og CVSS – med visualiseringer, øving og eksamensoppgavene.">
   <script>(function(){try{var d=document.documentElement;var t=localStorage.getItem('in-theme');if(t!=='dark'&&t!=='system')t='light';if(t!=='system')d.setAttribute('data-theme',t);var l=localStorage.getItem('in-level');if(l!=='eli5'&&l!=='teknisk')l='normal';d.setAttribute('data-level',l);}catch(e){document.documentElement.setAttribute('data-theme','light');document.documentElement.setAttribute('data-level','normal');}})();</script>
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261203a">
-  <link rel="stylesheet" href="assets/css/viz.css?v=20261203a">
-  <link rel="stylesheet" href="assets/css/figurer.css?v=20261203a">
-  <link rel="stylesheet" href="assets/css/ovelse.css?v=20261203a">
-  <link rel="stylesheet" href="assets/css/blokk-system.css?v=20261203a">
-  <link rel="stylesheet" href="assets/css/begrep-tips.css?v=20261203a">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261203b">
+  <link rel="stylesheet" href="assets/css/viz.css?v=20261203b">
+  <link rel="stylesheet" href="assets/css/figurer.css?v=20261203b">
+  <link rel="stylesheet" href="assets/css/ovelse.css?v=20261203b">
+  <link rel="stylesheet" href="assets/css/blokk-system.css?v=20261203b">
+  <link rel="stylesheet" href="assets/css/begrep-tips.css?v=20261203b">
 </head>
 <body data-page="system">
   <a class="skip-link" href="#main">Hopp til innhold</a>
@@ -35,7 +35,7 @@
     </div>
 
     <div class="pagehead-info">
-      <p class="blokk-vekt"><span class="bv-tekst"><b>Eksamensvekt H2021–H2025:</b> i snitt 3 % av poengene per eksamen. Stolpene viser poeng per år.</span></p>
+      <p class="blokk-vekt"><span class="bv-tekst"><b>Eksamensvekt H2021–H2026:</b> i snitt 4 % av poengene per eksamen. Stolpene viser poeng per år.</span></p>
       <div class="badges">
         <a class="badge" href="#fane=eksamen&amp;oppg=o-H2023-5"><b>H2023</b> · Kjernemodus og nivåer · <span class="pts">3p</span></a>
         <a class="badge" href="#fane=eksamen&amp;oppg=o-H2024-5"><b>H2024</b> · Brukermodus og nivåer · <span class="pts">3p</span></a>
@@ -335,6 +335,7 @@
             </ul></li>
           <li>Eldre sett spurte om TPM-ens tre tjenester (målt oppstart, forseglet lagring, fjernattestering) og om forskjellen på målt og sikker oppstart. En kort fritekst er mulig.</li>
         </ul>
+        <p><span class="tag">eksamensbasert</span> <b>H2026:</b> <a href="#fane=eksamen&amp;oppg=o-H2026-17">H2026 17</a> (4p): en tapt laptop med innloggingspassord, Secure Boot og BIOS-passord, men ukryptert disk. Hvordan får tyven tak i dataene, og hva burde vært gjort?</p>
         <p class="small">Merkene ved hver del: <span class="tag tag-kjerne">kommer ofte</span> = spurt de fleste år, <span class="tag">eksamensbasert</span> = spurt om minst én gang, <span class="tag tag-fordyp">Fordypning, ikke nødvendig til eksamen</span> = hjelper forståelsen, men blir ikke spurt om.</p></div>
 
       <h4 class="sys-del">1 · Tiltrodd beregning, UEFI, TPM og TEE <span class="tag">eksamensbasert</span></h4>
@@ -390,6 +391,13 @@
               <li>TPM-en lagrer målingene i egne registre, PCR (Platform Configuration Register). Et PCR kan bare utvides med en ny måling, aldri settes til en valgfri verdi, så skadevare kan ikke viske ut sporet etterpå.</li>
               <li>TCB (Trusted Computing Base) er alle delene av systemet som sikkerheten avhenger av: maskinvare, firmware og programvare. Er én av dem kompromittert, holder ikke sikkerheten.</li>
             </ul></li>
+        </ul></div>
+
+      <h4 class="ov-h"><span class="ov-tag">Nytt H2026</span> Tapt laptop uten diskkryptering <span class="tag">eksamensbasert</span></h4>
+      <div class="callout begrep"><span class="lbl">Begrep</span>
+        <ul>
+          <li>Innloggingspassord, Secure Boot og BIOS-passord bestemmer bare hvordan <i>denne</i> maskinen starter. Tyven skrur ut disken, kobler den til en annen maskin og leser filene direkte.</li>
+          <li>Tiltaket er <b>full diskkryptering</b>, helst bundet til TPM og med PIN ved oppstart: BitLocker (Windows), FileVault (macOS), LUKS (Linux) eller VeraCrypt. Da er disken uleselig uten nøkkelen.</li>
         </ul></div>
 
       <h4 class="ov-h"><span class="ov-tag">Inspera</span> Sikker oppstart, TPM og TEE i eksamensformat</h4>
@@ -645,37 +653,39 @@
         kort: "En kommune med egen driftsgruppe: skytjener med VM-er for 40 kunder, bibliotekets nettsted som 15 mikrotjenester i containere, VPN-gateway og intranett." }
     };
   </script>
-  <script src="assets/js/core.js?v=20261203a"></script>
-  <script src="assets/js/symboler.js?v=20261203a"></script>
-  <script src="assets/js/begreper-data.js?v=20261203a"></script>
-  <script src="assets/js/begrep-tips.js?v=20261203a"></script>
-  <script src="assets/js/pseudocode.js?v=20261203a"></script>
-  <script src="assets/js/stepplayer.js?v=20261203a"></script>
-  <script src="assets/js/varline.js?v=20261203a"></script>
-  <script src="assets/js/inspera.js?v=20261203a"></script>
-  <script src="assets/js/dra.js?v=20261203a"></script>
-  <script src="assets/js/bank.js?v=20261203a"></script>
-  <script src="assets/js/eksamensbank/h2025.js?v=20261203a"></script>
-  <script src="assets/js/eksamensbank/h2024.js?v=20261203a"></script>
-  <script src="assets/js/eksamensbank/h2023.js?v=20261203a"></script>
-  <script src="assets/js/eksamensbank/h2022.js?v=20261203a"></script>
-  <script src="assets/js/eksamensbank/h2021.js?v=20261203a"></script>
-  <script src="assets/js/eksamensbank/h2020.js?v=20261203a"></script>
-  <script src="assets/js/eksamensbank/h2019.js?v=20261203a"></script>
-  <script src="assets/js/eksamensbank/h2018.js?v=20261203a"></script>
-  <script src="assets/js/blokkvekt.js?v=20261203a"></script>
-  <script src="assets/js/figurer/fig-felles.js?v=20261203a"></script>
-  <script src="assets/js/figurer/fig-h2025.js?v=20261203a"></script>
-  <script src="assets/js/figurer/fig-husk.js?v=20261203a"></script>
-  <script src="assets/js/figurer/forklar-c.js?v=20261203a"></script>
-  <script src="assets/js/figurer/fig-h2024.js?v=20261203a"></script>
-  <script src="assets/js/figurer/fig-h2023.js?v=20261203a"></script>
-  <script src="assets/js/figurer/fig-h2022.js?v=20261203a"></script>
-  <script src="assets/js/figurer/fig-h2021.js?v=20261203a"></script>
-  <script src="assets/js/figurer/fig-h2020.js?v=20261203a"></script>
-  <script src="assets/js/figurer/fig-h2019.js?v=20261203a"></script>
-  <script src="assets/js/figurer/fig-h2018.js?v=20261203a"></script>
-  <script src="assets/js/viz-system.js?v=20261203a"></script>
+  <script src="assets/js/core.js?v=20261203b"></script>
+  <script src="assets/js/symboler.js?v=20261203b"></script>
+  <script src="assets/js/begreper-data.js?v=20261203b"></script>
+  <script src="assets/js/begrep-tips.js?v=20261203b"></script>
+  <script src="assets/js/pseudocode.js?v=20261203b"></script>
+  <script src="assets/js/stepplayer.js?v=20261203b"></script>
+  <script src="assets/js/varline.js?v=20261203b"></script>
+  <script src="assets/js/inspera.js?v=20261203b"></script>
+  <script src="assets/js/dra.js?v=20261203b"></script>
+  <script src="assets/js/bank.js?v=20261203b"></script>
+  <script src="assets/js/eksamensbank/h2026.js?v=20261203b"></script>
+  <script src="assets/js/eksamensbank/h2025.js?v=20261203b"></script>
+  <script src="assets/js/eksamensbank/h2024.js?v=20261203b"></script>
+  <script src="assets/js/eksamensbank/h2023.js?v=20261203b"></script>
+  <script src="assets/js/eksamensbank/h2022.js?v=20261203b"></script>
+  <script src="assets/js/eksamensbank/h2021.js?v=20261203b"></script>
+  <script src="assets/js/eksamensbank/h2020.js?v=20261203b"></script>
+  <script src="assets/js/eksamensbank/h2019.js?v=20261203b"></script>
+  <script src="assets/js/eksamensbank/h2018.js?v=20261203b"></script>
+  <script src="assets/js/blokkvekt.js?v=20261203b"></script>
+  <script src="assets/js/figurer/fig-felles.js?v=20261203b"></script>
+  <script src="assets/js/figurer/fig-h2025.js?v=20261203b"></script>
+  <script src="assets/js/figurer/fig-h2026.js?v=20261203b"></script>
+  <script src="assets/js/figurer/fig-husk.js?v=20261203b"></script>
+  <script src="assets/js/figurer/forklar-c.js?v=20261203b"></script>
+  <script src="assets/js/figurer/fig-h2024.js?v=20261203b"></script>
+  <script src="assets/js/figurer/fig-h2023.js?v=20261203b"></script>
+  <script src="assets/js/figurer/fig-h2022.js?v=20261203b"></script>
+  <script src="assets/js/figurer/fig-h2021.js?v=20261203b"></script>
+  <script src="assets/js/figurer/fig-h2020.js?v=20261203b"></script>
+  <script src="assets/js/figurer/fig-h2019.js?v=20261203b"></script>
+  <script src="assets/js/figurer/fig-h2018.js?v=20261203b"></script>
+  <script src="assets/js/viz-system.js?v=20261203b"></script>
   <script>
   (function () {
     "use strict";

@@ -246,6 +246,20 @@ code { font-family: var(--font-mono); font-size: .92em; }
   background: var(--color-surface-container-high); color: var(--color-on-surface-variant);
   padding: 1px 5px; border-radius: var(--radius); font-weight: 600;
 }
+/* Undermeny for Eksamen-fanen (core.js buildEksamenFaner). Ikke sticky. */
+.eks-faner { background: var(--color-surface-container-low); border-bottom: 1px solid var(--color-outline-variant); }
+.eks-faner-inner {
+  max-width: var(--maxw); margin: 0 auto; padding: 6px var(--d-md);
+  display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none;
+}
+.eks-faner-inner::-webkit-scrollbar { display: none; }
+.eks-fane {
+  flex: none; white-space: nowrap; padding: 6px 12px; border-radius: 999px;
+  font-size: var(--text-sm); color: var(--color-on-surface-variant);
+  border: 1px solid var(--color-outline-variant); background: var(--color-surface-container-lowest);
+}
+.eks-fane:hover { color: var(--color-on-surface); text-decoration: none; background-image: linear-gradient(var(--state-hover), var(--state-hover)); }
+.eks-fane.active { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-on-primary, #fff); font-weight: 600; }
 .theme-toggle {
   position: absolute; top: 50%; right: var(--d-md); transform: translateY(-50%); z-index: 2;
   flex: none; background: var(--color-surface-container-lowest); border: 1px solid var(--color-outline);

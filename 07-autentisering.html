@@ -7,12 +7,12 @@
   <link rel="icon" href="data:,">
   <meta name="description" content="Brukerautentisering i IN2120: faktorer, passordlagring med hash og salt, nøkkelrom og gjettetid, OTP-brikker og kort, FIDO og passnøkler, biometri med FMR/FNMR og EER, MFA og garantinivå (eIDAS, eID) – med kalkulatorer, stegspiller, øving og eksamensoppgavene.">
   <script>(function(){try{var d=document.documentElement;var t=localStorage.getItem('in-theme');if(t!=='dark'&&t!=='system')t='light';if(t!=='system')d.setAttribute('data-theme',t);var l=localStorage.getItem('in-level');if(l!=='eli5'&&l!=='teknisk')l='normal';d.setAttribute('data-level',l);}catch(e){document.documentElement.setAttribute('data-theme','light');document.documentElement.setAttribute('data-level','normal');}})();</script>
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261203a">
-  <link rel="stylesheet" href="assets/css/viz.css?v=20261203a">
-  <link rel="stylesheet" href="assets/css/figurer.css?v=20261203a">
-  <link rel="stylesheet" href="assets/css/ovelse.css?v=20261203a">
-  <link rel="stylesheet" href="assets/css/blokk-aut.css?v=20261203a">
-  <link rel="stylesheet" href="assets/css/begrep-tips.css?v=20261203a">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261203b">
+  <link rel="stylesheet" href="assets/css/viz.css?v=20261203b">
+  <link rel="stylesheet" href="assets/css/figurer.css?v=20261203b">
+  <link rel="stylesheet" href="assets/css/ovelse.css?v=20261203b">
+  <link rel="stylesheet" href="assets/css/blokk-aut.css?v=20261203b">
+  <link rel="stylesheet" href="assets/css/begrep-tips.css?v=20261203b">
 </head>
 <body data-page="autentisering">
   <a class="skip-link" href="#main">Hopp til innhold</a>
@@ -34,7 +34,7 @@
     </div>
 
     <div class="pagehead-info">
-      <p class="blokk-vekt"><span class="bv-tekst"><b>Eksamensvekt H2021–H2025:</b> i snitt 7 % av poengene per eksamen. Stolpene viser poeng per år.</span></p>
+      <p class="blokk-vekt"><span class="bv-tekst"><b>Eksamensvekt H2021–H2026:</b> i snitt 8 % av poengene per eksamen. Stolpene viser poeng per år.</span></p>
       <div class="badges">
         <a class="badge" href="#fane=eksamen&amp;oppg=o-H2022-8_3"><b>H2022</b> · FIDO-figuren · <span class="pts">5p</span></a>
         <a class="badge" href="#fane=eksamen&amp;oppg=o-H2025-25"><b>H2025</b> · Passnøkkel-arkitektur · <span class="pts">3p</span></a>
@@ -312,6 +312,7 @@
           <li><a href="#fane=eksamen&amp;oppg=o-H2025-26">H2025 26</a> (2p): hva phishing er og hva som gjør passnøkler phishingresistente.</li>
           <li><a href="#fane=eksamen&amp;oppg=o-H2025-27">H2025 27</a> (3p): phishing mot en passordbank som synkroniserer passnøkler, og NIST AL3 (= AAL3, det høyeste nivået i NIST, se siste fane).</li>
         </ul>
+        <p><span class="tag">eksamensbasert</span> <b>H2026:</b> <a href="#fane=eksamen&amp;oppg=o-H2026-20">H2026 20</a> (3p, dra-og-slipp): passnøkkel-arkitekturen fra H2025 25 kom igjen. Autentikator på pilen bruker → klient, passnøkler i klienten, challenge fra tjeneren, respons fra klienten og offentlige nøkler hos tjeneren.</p>
         <p class="small">Merkene: <span class="tag tag-kjerne">kommer ofte</span> = spurt om de fleste år, <span class="tag">eksamensbasert</span> = spurt om minst én gang, <span class="tag tag-fordyp">Fordypning, ikke nødvendig til eksamen</span> = hjelper forståelsen, men blir ikke spurt om.</p></div>
 
       <h4 class="aut-del">1 · Phishing og passnøkler <span class="tag tag-kjerne">kommer ofte</span></h4>
@@ -411,6 +412,7 @@
           <li>H2022 8.2 (2p): 100 genuine og 100 ikke-genuine testbrukere, regn ut TMR, TNMR, FMR og FNMR.</li>
           <li>Eldre sett (H2018 7.3, H2019 7.3): fordeler og ulemper med biometri, og fingeravtrykk mot ansikt.</li>
         </ul>
+        <p><span class="tag">eksamensbasert</span> <b>H2026:</b> <a href="#fane=eksamen&amp;oppg=o-H2026-21">H2026 21</a> (7p, fritekst): iris-skanner til et reaktorrom. FMR og FNMR, hvilken som er sikkerhets- og hvilken brukervennlighetsproblem, hva en strengere terskel gjør (FMR ned, FNMR opp), hvor terskelen bør stå, og hva EER er.</p>
         <p class="small">Merkene: <span class="tag tag-kjerne">kommer ofte</span> = spurt om de fleste år, <span class="tag">eksamensbasert</span> = spurt om minst én gang, <span class="tag tag-fordyp">Fordypning, ikke nødvendig til eksamen</span> = hjelper forståelsen, men blir ikke spurt om.</p></div>
 
       <h4 class="aut-del">1 · Hva er biometri? <span class="tag">eksamensbasert</span></h4>
@@ -600,39 +602,41 @@
 
   <footer class="footer">IN2120-guide · Blokk 7 · Autentisering · <a href="08-iam.html">Neste: blokk 8, IAM</a></footer>
 
-  <script src="assets/js/core.js?v=20261203a"></script>
-  <script src="assets/js/symboler.js?v=20261203a"></script>
-  <script src="assets/js/begreper-data.js?v=20261203a"></script>
-  <script src="assets/js/begrep-tips.js?v=20261203a"></script>
-  <script src="assets/js/pseudocode.js?v=20261203a"></script>
-  <script src="assets/js/stepplayer.js?v=20261203a"></script>
-  <script src="assets/js/varline.js?v=20261203a"></script>
-  <script src="assets/js/inspera.js?v=20261203a"></script>
-  <script src="assets/js/dra.js?v=20261203a"></script>
-  <script src="assets/js/ovelse.js?v=20261203a"></script>
-  <script src="assets/js/bank.js?v=20261203a"></script>
-  <script src="assets/js/eksamensbank/h2025.js?v=20261203a"></script>
-  <script src="assets/js/eksamensbank/h2024.js?v=20261203a"></script>
-  <script src="assets/js/eksamensbank/h2023.js?v=20261203a"></script>
-  <script src="assets/js/eksamensbank/h2022.js?v=20261203a"></script>
-  <script src="assets/js/eksamensbank/h2021.js?v=20261203a"></script>
-  <script src="assets/js/eksamensbank/h2020.js?v=20261203a"></script>
-  <script src="assets/js/eksamensbank/h2019.js?v=20261203a"></script>
-  <script src="assets/js/eksamensbank/h2018.js?v=20261203a"></script>
-  <script src="assets/js/blokkvekt.js?v=20261203a"></script>
-  <script src="assets/js/figurer/fig-felles.js?v=20261203a"></script>
-  <script src="assets/js/figurer/fig-h2025.js?v=20261203a"></script>
-  <script src="assets/js/figurer/fig-husk.js?v=20261203a"></script>
-  <script src="assets/js/figurer/forklar-b.js?v=20261203a"></script>
-  <script src="assets/js/figurer/forklar-c.js?v=20261203a"></script>
-  <script src="assets/js/figurer/fig-h2024.js?v=20261203a"></script>
-  <script src="assets/js/figurer/fig-h2023.js?v=20261203a"></script>
-  <script src="assets/js/figurer/fig-h2022.js?v=20261203a"></script>
-  <script src="assets/js/figurer/fig-h2021.js?v=20261203a"></script>
-  <script src="assets/js/figurer/fig-h2020.js?v=20261203a"></script>
-  <script src="assets/js/figurer/fig-h2019.js?v=20261203a"></script>
-  <script src="assets/js/figurer/fig-h2018.js?v=20261203a"></script>
-  <script src="assets/js/viz-aut.js?v=20261203a"></script>
+  <script src="assets/js/core.js?v=20261203b"></script>
+  <script src="assets/js/symboler.js?v=20261203b"></script>
+  <script src="assets/js/begreper-data.js?v=20261203b"></script>
+  <script src="assets/js/begrep-tips.js?v=20261203b"></script>
+  <script src="assets/js/pseudocode.js?v=20261203b"></script>
+  <script src="assets/js/stepplayer.js?v=20261203b"></script>
+  <script src="assets/js/varline.js?v=20261203b"></script>
+  <script src="assets/js/inspera.js?v=20261203b"></script>
+  <script src="assets/js/dra.js?v=20261203b"></script>
+  <script src="assets/js/ovelse.js?v=20261203b"></script>
+  <script src="assets/js/bank.js?v=20261203b"></script>
+  <script src="assets/js/eksamensbank/h2026.js?v=20261203b"></script>
+  <script src="assets/js/eksamensbank/h2025.js?v=20261203b"></script>
+  <script src="assets/js/eksamensbank/h2024.js?v=20261203b"></script>
+  <script src="assets/js/eksamensbank/h2023.js?v=20261203b"></script>
+  <script src="assets/js/eksamensbank/h2022.js?v=20261203b"></script>
+  <script src="assets/js/eksamensbank/h2021.js?v=20261203b"></script>
+  <script src="assets/js/eksamensbank/h2020.js?v=20261203b"></script>
+  <script src="assets/js/eksamensbank/h2019.js?v=20261203b"></script>
+  <script src="assets/js/eksamensbank/h2018.js?v=20261203b"></script>
+  <script src="assets/js/blokkvekt.js?v=20261203b"></script>
+  <script src="assets/js/figurer/fig-felles.js?v=20261203b"></script>
+  <script src="assets/js/figurer/fig-h2025.js?v=20261203b"></script>
+  <script src="assets/js/figurer/fig-h2026.js?v=20261203b"></script>
+  <script src="assets/js/figurer/fig-husk.js?v=20261203b"></script>
+  <script src="assets/js/figurer/forklar-b.js?v=20261203b"></script>
+  <script src="assets/js/figurer/forklar-c.js?v=20261203b"></script>
+  <script src="assets/js/figurer/fig-h2024.js?v=20261203b"></script>
+  <script src="assets/js/figurer/fig-h2023.js?v=20261203b"></script>
+  <script src="assets/js/figurer/fig-h2022.js?v=20261203b"></script>
+  <script src="assets/js/figurer/fig-h2021.js?v=20261203b"></script>
+  <script src="assets/js/figurer/fig-h2020.js?v=20261203b"></script>
+  <script src="assets/js/figurer/fig-h2019.js?v=20261203b"></script>
+  <script src="assets/js/figurer/fig-h2018.js?v=20261203b"></script>
+  <script src="assets/js/viz-aut.js?v=20261203b"></script>
   <script>
   (function () {
     "use strict";

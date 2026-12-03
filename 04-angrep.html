@@ -7,12 +7,12 @@
   <link rel="icon" href="data:,">
   <meta name="description" content="Angrepsvektorer, skadevare og pentesting i IN2120, sett fra forsvareren: trusselaktører, phishingtypene, skadevaretypene, leveransekjede og andre vektorer, pentestens stadier og boksfarger, straffeloven § 204, SQL-injeksjon som kode mot data, OSINT, sudo og logganalyse – med øving og eksamensoppgavene.">
   <script>(function(){try{var d=document.documentElement;var t=localStorage.getItem('in-theme');if(t!=='dark'&&t!=='system')t='light';if(t!=='system')d.setAttribute('data-theme',t);var l=localStorage.getItem('in-level');if(l!=='eli5'&&l!=='teknisk')l='normal';d.setAttribute('data-level',l);}catch(e){document.documentElement.setAttribute('data-theme','light');document.documentElement.setAttribute('data-level','normal');}})();</script>
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261203a">
-  <link rel="stylesheet" href="assets/css/viz.css?v=20261203a">
-  <link rel="stylesheet" href="assets/css/figurer.css?v=20261203a">
-  <link rel="stylesheet" href="assets/css/ovelse.css?v=20261203a">
-  <link rel="stylesheet" href="assets/css/blokk-angrep.css?v=20261203a">
-  <link rel="stylesheet" href="assets/css/begrep-tips.css?v=20261203a">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261203b">
+  <link rel="stylesheet" href="assets/css/viz.css?v=20261203b">
+  <link rel="stylesheet" href="assets/css/figurer.css?v=20261203b">
+  <link rel="stylesheet" href="assets/css/ovelse.css?v=20261203b">
+  <link rel="stylesheet" href="assets/css/blokk-angrep.css?v=20261203b">
+  <link rel="stylesheet" href="assets/css/begrep-tips.css?v=20261203b">
 </head>
 <body data-page="angrep">
   <a class="skip-link" href="#main">Hopp til innhold</a>
@@ -36,7 +36,7 @@
     </div>
 
     <div class="pagehead-info">
-      <p class="blokk-vekt"><span class="bv-tekst"><b>Eksamensvekt H2021–H2025:</b> i snitt 16 % av poengene per eksamen. Stolpene viser poeng per år.</span></p>
+      <p class="blokk-vekt"><span class="bv-tekst"><b>Eksamensvekt H2021–H2026:</b> i snitt 15 % av poengene per eksamen. Stolpene viser poeng per år.</span></p>
       <div class="badges">
         <a class="badge" href="#fane=eksamen&amp;oppg=o-H2025-19"><b>H2025</b> · Skadevare-scenario · <span class="pts">7p</span></a>
         <a class="badge" href="#fane=eksamen&amp;oppg=o-H2024-23"><b>H2024</b> · SQL-injeksjon og klientfilter · <span class="pts">6p</span></a>
@@ -242,6 +242,7 @@
           <li><a href="#fane=eksamen&amp;oppg=o-H2021-2_4">H2021 2.4</a>: tiltak mot løsepengevirus.</li>
           <li><a href="#fane=eksamen&amp;oppg=o-H2023-25">H2023 25</a> og <a href="#fane=eksamen&amp;oppg=o-H2024-22">H2024 22</a>: dra-og-slipp. H2023 25 har SQL-injeksjon, kommandoinjeksjon og rootkit. H2024 22 har trojaner, kryptoutvinningsbott, kommandoinjeksjon og rootkit.</li>
         </ul>
+        <p><span class="tag">eksamensbasert</span> <b>H2026:</b> <a href="#fane=eksamen&amp;oppg=o-H2026-7">H2026 7</a> og <a href="#fane=eksamen&amp;oppg=o-H2026-8">H2026 8</a> (1p hver): kode som fletter seg inn i et program og kjører når det startes, er et <b>virus</b>. Det som skiller en <b>orm</b>, er at den sprer seg selv uten at brukeren gjør noe.</p>
         <p class="small">Merkene: <span class="tag tag-kjerne">kommer ofte</span> = spurt om de fleste år, <span class="tag">eksamensbasert</span> = spurt om minst én gang, <span class="tag tag-fordyp">Fordypning, ikke nødvendig til eksamen</span> = ikke spurt om.</p></div>
 
       <h4 class="an-del">1 · Skadevaretypene <span class="tag tag-kjerne">kommer ofte</span></h4>
@@ -442,6 +443,7 @@
           <li>Rekkefølgen på angrepsfasene: <a href="#fane=eksamen&amp;oppg=o-H2019-9_2">H2019 9.2</a> (eldre sett). Cyber Kill Chain, som lett blandes med stadiene, er spurt om i H2021 10.1 og H2023 12 (cyberoperasjoner).</li>
           <li>Verktøyene i angrepskjeden: <a href="#fane=eksamen&amp;oppg=o-H2023-8">H2023 8</a>, <a href="#fane=eksamen&amp;oppg=o-H2024-8">H2024 8</a>, <a href="#fane=eksamen&amp;oppg=o-H2024-24">H2024 24</a>, <a href="#fane=eksamen&amp;oppg=o-H2025-14">H2025 14</a>. Selve verktøyene tas ikke opp her.</li>
         </ul>
+        <p><span class="tag">eksamensbasert</span> <b>H2026:</b> <a href="#fane=eksamen&amp;oppg=o-H2026-3">H2026 3</a> (1p): «noe, men langt fra all informasjon» er gråboks. <a href="#fane=eksamen&amp;oppg=o-H2026-28">H2026 28</a> (10p, case): pentesteren havner i et nett som trolig tilhører et annet selskap i konsernet. Kan hun lete videre, hva skal hun gjøre, kan kontaktpersonen utvide oppdraget muntlig, og bør hun slette sporene?</p>
         <p class="small">Merkene: <span class="tag tag-kjerne">kommer ofte</span> = spurt om de fleste år, <span class="tag">eksamensbasert</span> = spurt om minst én gang, <span class="tag tag-fordyp">Fordypning, ikke nødvendig til eksamen</span> = ikke spurt om.</p></div>
 
       <h4 class="an-del">1 · Hva er en pentest, og når er den lovlig? <span class="tag">eksamensbasert</span></h4>
@@ -532,6 +534,15 @@
       <h4 class="ov-h"><span class="ov-tag">Øving</span> Boksfargene: hva følger av informasjonen?</h4>
       <p class="small muted">Fyll ut tabellen og trykk «Sjekk svar». Kolonnene etter den første er grove sammenligninger fra forelesningen og løsningsforslaget til ukesoppgaven (LF), ikke målte tall. «Gulboks» finnes ikke; den er et feil svaralternativ på eksamen.</p>
       <div id="viz-bokser"></div>
+
+      <h4 class="ov-h"><span class="ov-tag">Nytt H2026</span> Når testen havner utenfor avtalen <span class="tag">eksamensbasert</span></h4>
+      <div class="callout begrep"><span class="lbl">Begrep</span>
+        <ul>
+          <li>Tillatelsen gjelder bare det den som signerte, har <b>myndighet</b> over. Daglig leder i ett datterselskap kan ikke tillate testing av et annet selskap, selv om begge eies av samme konsern.</li>
+          <li><b>Stopp</b> all aktivitet i segmentet, <b>dokumenter</b> hva du har gjort, når og hvordan du kom dit, og <b>varsle</b> oppdragsgiveren skriftlig. Videre leting «bare for å se hvor jeg er» er uberettiget tilgang (straffeloven § 204).</li>
+          <li>En kontaktperson kan ikke utvide oppdraget muntlig. Utvidet scope krever ny, <b>skriftlig</b> tillatelse på forhånd fra noen som faktisk eier systemet.</li>
+          <li><b>Ikke slett spor.</b> Det endrer et system du ikke har lov til å være i, ødelegger bevis og får deg til å se ut som en angriper. Åpenhet og dokumentasjon er det som skiller en pentester fra en kriminell.</li>
+        </ul></div>
 
       <h4 class="ov-h"><span class="ov-tag">Inspera</span> Boksfarge</h4>
       <div class="ov-intro">Velg boksfargen som passer til det testeren får vite, én per rad.</div>
@@ -840,39 +851,41 @@
         kort: "Et bakeri med nettbutikk, kassasystemer, kontornett og en utviklingsavdeling for oppskrifter. Jonas jobber i regnskap." }
     };
   </script>
-  <script src="assets/js/core.js?v=20261203a"></script>
-  <script src="assets/js/symboler.js?v=20261203a"></script>
-  <script src="assets/js/begreper-data.js?v=20261203a"></script>
-  <script src="assets/js/begrep-tips.js?v=20261203a"></script>
-  <script src="assets/js/pseudocode.js?v=20261203a"></script>
-  <script src="assets/js/stepplayer.js?v=20261203a"></script>
-  <script src="assets/js/varline.js?v=20261203a"></script>
-  <script src="assets/js/inspera.js?v=20261203a"></script>
-  <script src="assets/js/dra.js?v=20261203a"></script>
-  <script src="assets/js/ovelse.js?v=20261203a"></script>
-  <script src="assets/js/bank.js?v=20261203a"></script>
-  <script src="assets/js/eksamensbank/h2025.js?v=20261203a"></script>
-  <script src="assets/js/eksamensbank/h2024.js?v=20261203a"></script>
-  <script src="assets/js/eksamensbank/h2023.js?v=20261203a"></script>
-  <script src="assets/js/eksamensbank/h2022.js?v=20261203a"></script>
-  <script src="assets/js/eksamensbank/h2021.js?v=20261203a"></script>
-  <script src="assets/js/eksamensbank/h2020.js?v=20261203a"></script>
-  <script src="assets/js/eksamensbank/h2019.js?v=20261203a"></script>
-  <script src="assets/js/eksamensbank/h2018.js?v=20261203a"></script>
-  <script src="assets/js/blokkvekt.js?v=20261203a"></script>
-  <script src="assets/js/figurer/fig-felles.js?v=20261203a"></script>
-  <script src="assets/js/figurer/fig-h2025.js?v=20261203a"></script>
-  <script src="assets/js/figurer/fig-husk.js?v=20261203a"></script>
-  <script src="assets/js/figurer/forklar-a.js?v=20261203a"></script>
-  <script src="assets/js/figurer/forklar-c.js?v=20261203a"></script>
-  <script src="assets/js/figurer/fig-h2024.js?v=20261203a"></script>
-  <script src="assets/js/figurer/fig-h2023.js?v=20261203a"></script>
-  <script src="assets/js/figurer/fig-h2022.js?v=20261203a"></script>
-  <script src="assets/js/figurer/fig-h2021.js?v=20261203a"></script>
-  <script src="assets/js/figurer/fig-h2020.js?v=20261203a"></script>
-  <script src="assets/js/figurer/fig-h2019.js?v=20261203a"></script>
-  <script src="assets/js/figurer/fig-h2018.js?v=20261203a"></script>
-  <script src="assets/js/viz-angrep.js?v=20261203a"></script>
+  <script src="assets/js/core.js?v=20261203b"></script>
+  <script src="assets/js/symboler.js?v=20261203b"></script>
+  <script src="assets/js/begreper-data.js?v=20261203b"></script>
+  <script src="assets/js/begrep-tips.js?v=20261203b"></script>
+  <script src="assets/js/pseudocode.js?v=20261203b"></script>
+  <script src="assets/js/stepplayer.js?v=20261203b"></script>
+  <script src="assets/js/varline.js?v=20261203b"></script>
+  <script src="assets/js/inspera.js?v=20261203b"></script>
+  <script src="assets/js/dra.js?v=20261203b"></script>
+  <script src="assets/js/ovelse.js?v=20261203b"></script>
+  <script src="assets/js/bank.js?v=20261203b"></script>
+  <script src="assets/js/eksamensbank/h2026.js?v=20261203b"></script>
+  <script src="assets/js/eksamensbank/h2025.js?v=20261203b"></script>
+  <script src="assets/js/eksamensbank/h2024.js?v=20261203b"></script>
+  <script src="assets/js/eksamensbank/h2023.js?v=20261203b"></script>
+  <script src="assets/js/eksamensbank/h2022.js?v=20261203b"></script>
+  <script src="assets/js/eksamensbank/h2021.js?v=20261203b"></script>
+  <script src="assets/js/eksamensbank/h2020.js?v=20261203b"></script>
+  <script src="assets/js/eksamensbank/h2019.js?v=20261203b"></script>
+  <script src="assets/js/eksamensbank/h2018.js?v=20261203b"></script>
+  <script src="assets/js/blokkvekt.js?v=20261203b"></script>
+  <script src="assets/js/figurer/fig-felles.js?v=20261203b"></script>
+  <script src="assets/js/figurer/fig-h2025.js?v=20261203b"></script>
+  <script src="assets/js/figurer/fig-h2026.js?v=20261203b"></script>
+  <script src="assets/js/figurer/fig-husk.js?v=20261203b"></script>
+  <script src="assets/js/figurer/forklar-a.js?v=20261203b"></script>
+  <script src="assets/js/figurer/forklar-c.js?v=20261203b"></script>
+  <script src="assets/js/figurer/fig-h2024.js?v=20261203b"></script>
+  <script src="assets/js/figurer/fig-h2023.js?v=20261203b"></script>
+  <script src="assets/js/figurer/fig-h2022.js?v=20261203b"></script>
+  <script src="assets/js/figurer/fig-h2021.js?v=20261203b"></script>
+  <script src="assets/js/figurer/fig-h2020.js?v=20261203b"></script>
+  <script src="assets/js/figurer/fig-h2019.js?v=20261203b"></script>
+  <script src="assets/js/figurer/fig-h2018.js?v=20261203b"></script>
+  <script src="assets/js/viz-angrep.js?v=20261203b"></script>
   <script>
   (function () {
     "use strict";

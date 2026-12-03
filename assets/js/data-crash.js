@@ -19,7 +19,7 @@
      kort: { E: [...], S: [...], G: [...] } (kumulativt: Standard viser E+S, Grundig E+S+G).
    Hver banknøkkel står i nøyaktig ett steg (crash.js sjekker det i konsollen), så Grundig dekker hele banken.
    Vekt: snitt H2021–H2025 per blokk, med ekstra vekt på H2024–H2025 (plan/eksamensmonster.md),
-   og rekkefølgen fra eksamensinfoen for 2026 (ni deler, én stor oppgave til slutt).
+   og rekkefølgen fra eksamensinfoen for 2026 (H2026 hadde sju deler, én stor case til slutt).
    Klassisk script. Lastes før crash.js.
    ============================================================ */
 (function () {
@@ -40,8 +40,8 @@
         les: [["index", "", "Forsiden: slik ser eksamen ut"]],
         hvorfor: "Gir ingen poeng i seg selv, men bestemmer hvordan du henter poengene i resten.",
         kjerne: t(
-          "<p>Eksamen er fire timer uten bøker eller notater. Den har ni deler. Del 1 har lette spørsmål fra hele pensum. Så kommer én del per tema. Helt til slutt kommer én stor oppgave. Svar på alt, og skriv kort.</p>",
-          "<p>Eksamen 3. desember 2026 er i Inspera, 09:00–13:00, uten hjelpemidler. Den har ni deler og 100 poeng.</p><ul><li>Del 1 er generell og den letteste.</li><li>Del 2–9 tar for seg utvalgte temaer, og den siste oppgaven er stor.</li></ul><p>Det blir færre flervalg enn før og flere korte tekstsvar: H2025 hadde 55 poeng fritekst.</p>",
+          "<p>Eksamen er fire timer uten bøker eller notater. H2026 hadde sju deler. Del 1 har lette spørsmål fra hele pensum. Så kommer én del per tema. Helt til slutt kommer én stor oppgave. Svar på alt, og skriv kort.</p>",
+          "<p>Eksamen er i Inspera, fire timer, uten hjelpemidler, og gir 100 poeng. H2026 (3. desember 2026) hadde sju deler.</p><ul><li>Del 1 er generell og den letteste.</li><li>Del 2–6 tar for seg utvalgte temaer (krypto og PKI, nettverk og system, autentisering og IAM, ledelse og risiko, fysisk), og del 7 er en stor case.</li></ul><p>Det blir færre flervalg og flere korte tekstsvar: H2025 hadde 55 poeng fritekst, H2026 68.</p>",
           "<p>Hver oppgave har sin egen poenglinje, typisk +0,5 per riktig, −0,5 per feil og 0 for blankt, med minst 0 per oppgave. Fritekst rettes manuelt etter sensors poengfordeling, for eksempel «2 p for prinsippet, 1 p for …». Fremgang i settet vises som blå søyler, og du kan gå fram og tilbake.</p>"),
         kunne: [
           "Ni deler, 100 poeng, 4 timer, ingen hjelpemidler. Ta de lette først og sett av tid til den store oppgaven til slutt (9–10 p).",

@@ -7,12 +7,12 @@
   <link rel="icon" href="data:,">
   <meta name="description" content="Cyberoperasjoner og KI i IN2120: trusselaktører og sporing, Cyber Kill Chain og MITRE ATT&amp;CK, TTP og CTI, cyberoperasjoner og avskrekking, KI i angrep og forsvar, sårbarheter i KI og EUs KI-forordning – med visualiseringer, øving og eksamensoppgavene.">
   <script>(function(){try{var d=document.documentElement;var t=localStorage.getItem('in-theme');if(t!=='dark'&&t!=='system')t='light';if(t!=='system')d.setAttribute('data-theme',t);var l=localStorage.getItem('in-level');if(l!=='eli5'&&l!=='teknisk')l='normal';d.setAttribute('data-level',l);}catch(e){document.documentElement.setAttribute('data-theme','light');document.documentElement.setAttribute('data-level','normal');}})();</script>
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261203a">
-  <link rel="stylesheet" href="assets/css/viz.css?v=20261203a">
-  <link rel="stylesheet" href="assets/css/figurer.css?v=20261203a">
-  <link rel="stylesheet" href="assets/css/ovelse.css?v=20261203a">
-  <link rel="stylesheet" href="assets/css/blokk-cyber.css?v=20261203a">
-  <link rel="stylesheet" href="assets/css/begrep-tips.css?v=20261203a">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261203b">
+  <link rel="stylesheet" href="assets/css/viz.css?v=20261203b">
+  <link rel="stylesheet" href="assets/css/figurer.css?v=20261203b">
+  <link rel="stylesheet" href="assets/css/ovelse.css?v=20261203b">
+  <link rel="stylesheet" href="assets/css/blokk-cyber.css?v=20261203b">
+  <link rel="stylesheet" href="assets/css/begrep-tips.css?v=20261203b">
 </head>
 <body data-page="cyberops">
   <a class="skip-link" href="#main">Hopp til innhold</a>
@@ -34,7 +34,7 @@
     </div>
 
     <div class="pagehead-info">
-      <p class="blokk-vekt"><span class="bv-tekst"><b>Eksamensvekt H2021–H2025:</b> i snitt 4 % av poengene per eksamen. KI har ingen tidligere eksamen. Stolpene viser poeng per år.</span></p>
+      <p class="blokk-vekt"><span class="bv-tekst"><b>Eksamensvekt H2021–H2026:</b> i snitt 6 % av poengene per eksamen. H2026 ga 17 % (Pyramid of Pain, DNS-tunnelering, attribusjon). KI har ingen eksamensoppgave ennå. Stolpene viser poeng per år.</span></p>
       <div class="badges">
         <a class="badge" href="#fane=eksamen&amp;oppg=o-H2021-10_1"><b>H2021</b> · Kill chain-figuren · <span class="pts">4p</span></a>
         <a class="badge" href="#fane=eksamen&amp;oppg=o-H2021-10_2"><b>H2021</b> · «Kill» og APT · <span class="pts">4p</span></a>
@@ -55,6 +55,7 @@
           <li><a href="#fane=eksamen&amp;oppg=o-H2021-10_2">H2021 10.2</a> (4p, nedtrekk): felt 2–4 spør hva en APT er, hvorfor den er «avansert» og hvorfor den er «persistent». Svarene handler alltid om aktøren, aldri om trusselflaten. Felt 1 om «kill» hører til fanen «Kill chain og ATT&amp;CK».</li>
           <li>Ingen oppgave i H2021–H2025 spør om de tre nivåene, JA3/JA4, DNS eller VPN og VPS. Foreleseren brukte mye tid på dem i 2026, så en matrise som Inspera-øvingen «Aktørnivåene» lenger ned er mulig.</li>
         </ul>
+        <p><span class="tag">eksamensbasert</span> <b>H2026:</b> <a href="#fane=eksamen&amp;oppg=o-H2026-16">H2026 16</a> (7p, fritekst): DNS-logg der én klient lekker en fil i nummererte underdomener (DNS-tunnelering). <a href="#fane=eksamen&amp;oppg=o-H2026-19">H2026 19</a> (3p, fritekst): hvorfor trafikk fra svenske servere ikke beviser at angriperen er i Sverige, og to måter å skjule lokasjon på.</p>
         <p class="small">Merkene i fanen: <span class="tag tag-kjerne">kommer ofte</span> er spurt om de fleste år H2021–H2025, <span class="tag">eksamensbasert</span> er spurt om minst én gang, <span class="tag">pensum, ikke spurt før</span> er nytt pensum uten tidligere eksamen, <span class="tag">pensum, ikke spurt før</span> står i kursmaterialet, men har ikke vært spurt om, og <span class="tag tag-fordyp">Fordypning, ikke nødvendig til eksamen</span> hjelper forståelsen. «Ikke pensum» betyr at stoffet står utenfor kursmaterialet.</p></div>
       <h4 class="cy-del">1 · Aktørene og sporene de etterlater <span class="tag">eksamensbasert</span></h4>
       <div class="callout begrep"><span class="lbl">Begrep</span>
@@ -110,6 +111,31 @@
         </ul>
         <p class="cy-forbehold"><span class="lbl">Forbehold</span><span class="tag">Ikke pensum</span> Kryptert DNS (DoH og DoT) finnes, men står ikke i kursmaterialet. Kurset sier bare at DNS-oppslag går ukryptert.</p>
       </div>
+
+      <h4 class="ov-h"><span class="ov-tag">Nytt H2026</span> DNS-tunnelering og eksfiltrering <span class="tag">eksamensbasert</span></h4>
+      <p class="ov-intro">På H2026 fikk du en DNS-logg fra Bob Inc. Blant vanlige oppslag mot Microsoft, vg.no og uio.no sendte én klient (10.0.12.37) en serie spørringer som <code>0000-BEGIN-dbcreds-txt.telemetry.update-cache.io</code>, <code>0003-pass-Sommer2026.telemetry.update-cache.io</code> … <code>0008-END-dbcreds-txt…</code>.</p>
+      <div class="callout begrep"><span class="lbl">Begrep</span>
+        <ul>
+          <li><b>DNS-tunnelering:</b> data pakkes inn i <i>navnet</i> det spørres etter (underdomenene). Spørringen går fra klienten til den interne DNS-tjeneren, som videresender den rekursivt til den <b>autoritative navnetjeneren</b> for domenet, og den eier angriperen. Der leses dataene rett ut av spørringen.</li>
+          <li><b>Eksfiltrering</b> = å lekke data ut av nettet. DNS (port 53) brukes fordi oppslag nesten alltid slippes ut og sjelden inspiseres, også der vanlig HTTP blir stoppet.</li>
+          <li><b>Svaret er uvesentlig:</b> informasjonen er levert i selve spørsmålet. Angriperen kan svare hva som helst, også NXDOMAIN («finnes ikke»).</li>
+          <li><b>Slik kjenner du det igjen i loggen:</b> én klient, samme kildeport, mange spørringer på få sekunder mot ett ukjent domene, nummererte og uvanlig lange underdomener, og BEGIN/END-markører. Sett delene sammen i nummerrekkefølge for å finne filen.</li>
+        </ul></div>
+      <div class="callout felle"><span class="lbl">Feller</span>
+        <details class="grense"><summary>Hvorfor er brukerne i den lekkede filen ekstra alvorlige?</summary>
+          <p><code>sa</code> er standard administratorkonto i SQL Server, og <code>svcacct-backup</code> er en tjenestekonto som typisk kan lese alt. Passordet «Sommer2026» er i tillegg svakt (årstid + år).</p></details>
+        <ul>
+          <li><b>«Protokollen som misbrukes er HTTP»</b> er feil for H2026 16. Linjene er DNS-oppslag (<code>query: … IN A</code>), ikke nettsidebesøk.</li>
+          <li><b>«Angriperen styrer klienten, så svaret kommer tilbake dit»</b> bommer på poenget. Spørsmålet er hvilken <i>tjener</i> angriperen må eie: den autoritative DNS-tjeneren for domenet.</li>
+        </ul></div>
+
+      <h4 class="ov-h"><span class="ov-tag">Nytt H2026</span> Attribusjon: hvor er angriperen egentlig? <span class="tag">eksamensbasert</span></h4>
+      <div class="callout begrep"><span class="lbl">Begrep</span>
+        <ul>
+          <li>Trafikk fra servere i et land viser bare hvor <b>siste hopp</b> står, ikke hvor personen bak tastaturet sitter.</li>
+          <li>Måter å skjule lokasjonen på: <b>VPN eller proxy</b> (offeret ser bare tjenerens IP), <b>Tor</b> (flere krypterte hopp, ingen node kjenner både avsender og mottaker), <b>kaprede maskiner og botnett</b> og <b>leide servere (VPS)</b> i andre land. De kan kombineres.</li>
+          <li>Attribusjon bygger derfor på mer enn IP: TTP-er, verktøy, infrastruktur over tid og etterretning (<a href="#fane=eksamen&amp;oppg=o-H2026-19">H2026 19</a>).</li>
+        </ul></div>
 
       <h4 class="ov-h"><span class="ov-tag">Inspera</span> Aktørnivåene</h4>
       <p class="cy-q">Hver rad beskriver en trusselaktør. Kryss av hvilket aktørnivå som passer best: amatør, cyberkriminell eller APT.</p>
@@ -237,6 +263,7 @@
         </ul>
         <p class="cy-forbehold"><span class="lbl">Forbehold om H2024 36</span>«Mest detaljert = nivå C» følger kursets pyramide, men «detaljert» er tvetydig, siden en strategisk rapport kan være lang. Les det som «mest konkret og finkornet». Spørsmålet om varighet er utvetydig.</p>
       
+        <p><span class="tag">eksamensbasert</span> <b>H2026:</b> <a href="#fane=eksamen&amp;oppg=o-H2026-9">H2026 9</a> (3p, dra-og-slipp): plasser TTPs, Tools, nettverks-/vertsartefakter, domenenavn, IP-adresser og hasher i Biancos Pyramid of Pain. <a href="#fane=eksamen&amp;oppg=o-H2026-24">H2026 24</a> (3p): ansvarsområdet til NSM, PST og E-tjenesten.</p>
         <p class="small">Merkene i fanen: <span class="tag tag-kjerne">kommer ofte</span> er spurt om de fleste år H2021–H2025, <span class="tag">eksamensbasert</span> er spurt om minst én gang, <span class="tag">pensum, ikke spurt før</span> er nytt pensum uten tidligere eksamen, <span class="tag">pensum, ikke spurt før</span> står i kursmaterialet, men har ikke vært spurt om, og <span class="tag tag-fordyp">Fordypning, ikke nødvendig til eksamen</span> hjelper forståelsen. «Ikke pensum» betyr at stoffet står utenfor kursmaterialet.</p></div>
       <h4 class="cy-del">1 · CTI, nivåene og TTP <span class="tag">eksamensbasert</span></h4>
       <div class="callout begrep"><span class="lbl">Begrep</span>
@@ -299,6 +326,20 @@
           </ul>
           <p>KI-lysarket viser et varsel merket «TLP:CLEAR» med IP-adresser, domener og hasher, altså teknisk CTI, men forklarer ikke merket.</p></div>
       </div>
+
+      <h4 class="ov-h"><span class="ov-tag">Nytt H2026</span> Pyramid of Pain <span class="tag">eksamensbasert</span></h4>
+      <p class="fig-vis-led">Pyramiden rangerer indikatorer etter hvor vondt det gjør for angriperen å bytte dem ut når forsvareren har oppdaget dem. Figuren er tegnet slik den sto på eksamen, uten svar.</p>
+      <div id="fv-pyramide"></div>
+      <div class="callout begrep"><span class="lbl">Begrep</span>
+        <ul>
+          <li>Fra bunnen: <b>hashverdier</b> (trivielt: endre én bit i filen), <b>IP-adresser</b> (lett: leie ny server), <b>domenenavn</b> (enkelt: registrere nytt), <b>nettverks- og vertsartefakter</b> (irriterende: User-Agent, filnavn, registernøkler), <b>verktøy</b> (utfordrende: finne eller lage nye) og <b>TTP-er</b> på toppen (tøft: lære en ny måte å jobbe på).</li>
+          <li>Sammenhengen med CTI-nivåene over: bunnen er teknisk CTI med kort levetid, toppen er taktisk (TTP). Jo høyere du oppdager angriperen, desto mer koster det ham å komme rundt deg.</li>
+          <li><span class="tag">Ikke pensum</span> Pyramid of Pain (David J. Bianco, 2013) står ikke i lysarkene for 2026, men ble spurt om på H2026. Ideen er den samme som kursets poeng om at TTP-er er vanskelige å endre.</li>
+        </ul></div>
+      <div class="callout felle"><span class="lbl">Feller</span>
+        <ul>
+          <li><b>Hash nederst, ikke IP:</b> en hash endres ved å endre én byte i filen, enda billigere enn å bytte IP-adresse.</li>
+        </ul></div>
 
       <h4 class="ov-h"><span class="ov-tag">Inspera</span> CTI-nivå</h4>
       <p class="cy-q">Hver rad er en type trusseletterretning (CTI). Kryss av hvilket CTI-nivå informasjonen hører til: strategisk, taktisk/operasjonell eller teknisk.</p>
@@ -609,7 +650,7 @@
     <!-- ===================== EKSAMEN ===================== -->
     <section data-panel="eksamen">
       <h3>Eksamensoppgaver</h3>
-      <p class="muted small">Alle oppgaver om cyberoperasjoner i banken, til sammen 18 poeng i H2021–H2025. KI har ingen tidligere eksamen. H2025 7 om NSM og NCSC ligger under generelle spørsmål.</p>
+      <p class="muted small">Alle oppgaver om cyberoperasjoner i banken, til sammen 18 poeng i H2021–H2025. H2026 ga 17 % (Pyramid of Pain, DNS-tunnelering, attribusjon). KI har ingen eksamensoppgave ennå. H2025 7 om NSM og NCSC ligger under generelle spørsmål.</p>
       <div id="bank-cyber"></div>
     </section>
   </main>
@@ -623,42 +664,45 @@
         kort: "Firmaet i eksemplene på denne siden. Det rammes av tre aktører: amatøren «Pixelulv», en løsepengegruppe og APT-en «Grågås», som stjeler anbudsdokumenter i 14 måneder via en kjede av VPS-er." }
     };
   </script>
-  <script src="assets/js/core.js?v=20261203a"></script>
-  <script src="assets/js/symboler.js?v=20261203a"></script>
-  <script src="assets/js/begreper-data.js?v=20261203a"></script>
-  <script src="assets/js/begrep-tips.js?v=20261203a"></script>
-  <script src="assets/js/pseudocode.js?v=20261203a"></script>
-  <script src="assets/js/stepplayer.js?v=20261203a"></script>
-  <script src="assets/js/varline.js?v=20261203a"></script>
-  <script src="assets/js/inspera.js?v=20261203a"></script>
-  <script src="assets/js/dra.js?v=20261203a"></script>
-  <script src="assets/js/bank.js?v=20261203a"></script>
-  <script src="assets/js/eksamensbank/h2025.js?v=20261203a"></script>
-  <script src="assets/js/eksamensbank/h2024.js?v=20261203a"></script>
-  <script src="assets/js/eksamensbank/h2023.js?v=20261203a"></script>
-  <script src="assets/js/eksamensbank/h2022.js?v=20261203a"></script>
-  <script src="assets/js/eksamensbank/h2021.js?v=20261203a"></script>
-  <script src="assets/js/eksamensbank/h2020.js?v=20261203a"></script>
-  <script src="assets/js/eksamensbank/h2019.js?v=20261203a"></script>
-  <script src="assets/js/eksamensbank/h2018.js?v=20261203a"></script>
-  <script src="assets/js/blokkvekt.js?v=20261203a"></script>
-  <script src="assets/js/figurer/fig-felles.js?v=20261203a"></script>
-  <script src="assets/js/figurer/fig-h2025.js?v=20261203a"></script>
-  <script src="assets/js/figurer/fig-husk.js?v=20261203a"></script>
-  <script src="assets/js/figurer/forklar-c.js?v=20261203a"></script>
-  <script src="assets/js/figurer/fig-h2024.js?v=20261203a"></script>
-  <script src="assets/js/figurer/fig-h2023.js?v=20261203a"></script>
-  <script src="assets/js/figurer/fig-h2022.js?v=20261203a"></script>
-  <script src="assets/js/figurer/fig-h2021.js?v=20261203a"></script>
-  <script src="assets/js/figurer/fig-h2020.js?v=20261203a"></script>
-  <script src="assets/js/figurer/fig-h2019.js?v=20261203a"></script>
-  <script src="assets/js/figurer/fig-h2018.js?v=20261203a"></script>
-  <script src="assets/js/viz-cyber.js?v=20261203a"></script>
+  <script src="assets/js/core.js?v=20261203b"></script>
+  <script src="assets/js/symboler.js?v=20261203b"></script>
+  <script src="assets/js/begreper-data.js?v=20261203b"></script>
+  <script src="assets/js/begrep-tips.js?v=20261203b"></script>
+  <script src="assets/js/pseudocode.js?v=20261203b"></script>
+  <script src="assets/js/stepplayer.js?v=20261203b"></script>
+  <script src="assets/js/varline.js?v=20261203b"></script>
+  <script src="assets/js/inspera.js?v=20261203b"></script>
+  <script src="assets/js/dra.js?v=20261203b"></script>
+  <script src="assets/js/bank.js?v=20261203b"></script>
+  <script src="assets/js/eksamensbank/h2026.js?v=20261203b"></script>
+  <script src="assets/js/eksamensbank/h2025.js?v=20261203b"></script>
+  <script src="assets/js/eksamensbank/h2024.js?v=20261203b"></script>
+  <script src="assets/js/eksamensbank/h2023.js?v=20261203b"></script>
+  <script src="assets/js/eksamensbank/h2022.js?v=20261203b"></script>
+  <script src="assets/js/eksamensbank/h2021.js?v=20261203b"></script>
+  <script src="assets/js/eksamensbank/h2020.js?v=20261203b"></script>
+  <script src="assets/js/eksamensbank/h2019.js?v=20261203b"></script>
+  <script src="assets/js/eksamensbank/h2018.js?v=20261203b"></script>
+  <script src="assets/js/blokkvekt.js?v=20261203b"></script>
+  <script src="assets/js/figurer/fig-felles.js?v=20261203b"></script>
+  <script src="assets/js/figurer/fig-h2025.js?v=20261203b"></script>
+  <script src="assets/js/figurer/fig-h2026.js?v=20261203b"></script>
+  <script src="assets/js/figurer/fig-husk.js?v=20261203b"></script>
+  <script src="assets/js/figurer/forklar-c.js?v=20261203b"></script>
+  <script src="assets/js/figurer/fig-h2024.js?v=20261203b"></script>
+  <script src="assets/js/figurer/fig-h2023.js?v=20261203b"></script>
+  <script src="assets/js/figurer/fig-h2022.js?v=20261203b"></script>
+  <script src="assets/js/figurer/fig-h2021.js?v=20261203b"></script>
+  <script src="assets/js/figurer/fig-h2020.js?v=20261203b"></script>
+  <script src="assets/js/figurer/fig-h2019.js?v=20261203b"></script>
+  <script src="assets/js/figurer/fig-h2018.js?v=20261203b"></script>
+  <script src="assets/js/viz-cyber.js?v=20261203b"></script>
   <script>
   (function () {
     "use strict";
     var IN = window.IN, V = IN.vizCyber;
     function safe(navn, fn) { try { fn(); } catch (e) { if (window.console) console.error("[10-cyberops-ki] " + navn, e); } }
+    safe("fv-pyramide", function () { if (IN.fig && IN.fig.vis && document.getElementById("fv-pyramide")) IN.fig.vis("#fv-pyramide", "H2026-9"); });
 
     /* ---------- Forklaringer på tre nivåer ---------- */
     var EX = {

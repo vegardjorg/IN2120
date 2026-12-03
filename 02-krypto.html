@@ -7,12 +7,12 @@
   <link rel="icon" href="data:,">
   <meta name="description" content="Kryptografi i IN2120: styrke og nøkkelrom, XOR og engangsnøkkel, ECB, CBC og CTR steg for steg, hashfunksjoner, MAC, asymmetrisk og hybrid kryptering, Diffie–Hellman og fremoverhemmelighold, digital signatur og postkvantekrypto – med stegspillere, Inspera-øvinger og eksamensoppgavene.">
   <script>(function(){try{var d=document.documentElement;var t=localStorage.getItem('in-theme');if(t!=='dark'&&t!=='system')t='light';if(t!=='system')d.setAttribute('data-theme',t);var l=localStorage.getItem('in-level');if(l!=='eli5'&&l!=='teknisk')l='normal';d.setAttribute('data-level',l);}catch(e){document.documentElement.setAttribute('data-theme','light');document.documentElement.setAttribute('data-level','normal');}})();</script>
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261203a">
-  <link rel="stylesheet" href="assets/css/viz.css?v=20261203a">
-  <link rel="stylesheet" href="assets/css/figurer.css?v=20261203a">
-  <link rel="stylesheet" href="assets/css/ovelse.css?v=20261203a">
-  <link rel="stylesheet" href="assets/css/blokk-krypto.css?v=20261203a">
-  <link rel="stylesheet" href="assets/css/begrep-tips.css?v=20261203a">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261203b">
+  <link rel="stylesheet" href="assets/css/viz.css?v=20261203b">
+  <link rel="stylesheet" href="assets/css/figurer.css?v=20261203b">
+  <link rel="stylesheet" href="assets/css/ovelse.css?v=20261203b">
+  <link rel="stylesheet" href="assets/css/blokk-krypto.css?v=20261203b">
+  <link rel="stylesheet" href="assets/css/begrep-tips.css?v=20261203b">
 </head>
 <body data-page="krypto">
   <a class="skip-link" href="#main">Hopp til innhold</a>
@@ -37,7 +37,7 @@
     </div>
 
     <div class="pagehead-info">
-      <p class="blokk-vekt"><span class="bv-tekst"><b>Eksamensvekt H2021–H2025:</b> i snitt 15 % av poengene per eksamen. Stolpene viser poeng per år.</span></p>
+      <p class="blokk-vekt"><span class="bv-tekst"><b>Eksamensvekt H2021–H2026:</b> i snitt 15 % av poengene per eksamen. Stolpene viser poeng per år.</span></p>
       <div class="badges">
         <a class="badge" href="#fane=eksamen&amp;oppg=o-H2025-12"><b>H2025</b> · Fremoverhemmelighold: DH mot hybrid · <span class="pts">3p</span></a>
         <a class="badge" href="#fane=eksamen&amp;oppg=o-H2025-8"><b>H2025</b> · Tre operasjonsmoduser i diagram · <span class="pts">3p</span></a>
@@ -143,7 +143,9 @@
           <li><b>Begrepsmatrisene</b> <a href="#fane=eksamen&amp;oppg=o-H2025-6">H2025 6</a>, <a href="#fane=eksamen&amp;oppg=o-H2024-6">H2024 6</a> og <a href="#fane=eksamen&amp;oppg=o-H2023-6">H2023 6</a>, med radene «felles hemmelig nøkkel», «samme nøkkel», «AES-512 er et eksempel på» og «raskeste måte å kryptere store mengder data».</li>
           <li><b>XOR-regning</b> kommer i moduser-oppgavene (<a href="#fane=eksamen&amp;oppg=o-H2022-5_5">H2022 5.5</a>, se fanen <a href="#fane=moduser">Moduser</a>).</li>
         </ol>
-        <p>Bit-flipping er ikke gitt i H2021–H2025, men er en god fritekstkandidat. Hver del under er merket: <span class="tag tag-kjerne">kommer ofte</span>, <span class="tag">eksamensbasert</span> (spurt om minst én gang) eller <span class="tag tag-fordyp">Fordypning, ikke nødvendig til eksamen</span>.</p></div>
+        <p>Bit-flipping er ikke gitt i H2021–H2025, men er en god fritekstkandidat. Hver del under er merket: <span class="tag tag-kjerne">kommer ofte</span>, <span class="tag">eksamensbasert</span> (spurt om minst én gang) eller <span class="tag tag-fordyp">Fordypning, ikke nødvendig til eksamen</span>.</p>
+        <p><span class="tag">eksamensbasert</span> <b>H2026:</b> <a href="#fane=eksamen&amp;oppg=o-H2026-11">H2026 11</a> (3p): hva SP står for, og hva S og P gjør. <a href="#fane=eksamen&amp;oppg=o-H2026-12">H2026 12</a> (6p): regn ut et engangsnøkkel-eksempel, forklar hvorfor det er «perfekt», og hvordan man sender en ny melding.</p>
+      </div>
 
       <h4 class="kr-del">1 · Hva er symmetrisk kryptering? <span class="tag tag-kjerne">kommer ofte</span></h4>
       <div class="callout begrep"><span class="lbl">Begrep</span>
@@ -208,6 +210,15 @@
           <li><b>Substitusjon gir forvirring, permutasjon gir spredning.</b> Mange runder = SP-nettverk, som AES.</li>
           <li><b>AES:</b> 128-bits blokk, nøkkel på 128, 192 eller 256 bit. AES-512 finnes ikke.</li>
         </ol></div>
+
+      <h4 class="ov-h"><span class="ov-tag">Nytt H2026</span> Engangsnøkkel på eksamen <span class="tag">eksamensbasert</span></h4>
+      <div class="callout begrep"><span class="lbl">Begrep</span>
+        <ul>
+          <li><b>Regning:</b> C = M ⊕ K. Med K = 111 og M = 010 blir C = 101. Dekryptering er det samme: M = C ⊕ K = 101 ⊕ 111 = 010, fordi K ⊕ K = 0.</li>
+          <li><b>Hvorfor perfekt:</b> når nøkkelen er helt tilfeldig, minst like lang som meldingen og brukes bare én gang, er alle klartekster like sannsynlige gitt chifferteksten. Den lekker ingenting, uansett hvor mye regnekraft angriperen har.</li>
+          <li><b>Ny melding M′ = 1000:</b> lag en ny tilfeldig nøkkel på minst 4 bit og utveksle den sikkert på forhånd. Den gamle er både for kort og brukt. Gjenbruk gir C ⊕ C′ = M ⊕ M′, og nøkkelen faller bort.</li>
+          <li><b>SP-nettverk:</b> S = substitusjon (S-bokser, gir <b>konfusjon</b>: skjuler sammenhengen mellom nøkkel og chiffertekst), P = permutasjon (flytter bitene, gir <b>diffusjon</b>: én endret bit i klarteksten endrer mange bit i chifferteksten).</li>
+        </ul></div>
 
       <h4 class="ov-h"><span class="ov-tag">Inspera</span> Symmetrisk, asymmetrisk eller hash</h4>
       <div id="ov-symmetrisk"></div>
@@ -883,39 +894,41 @@
         kort: "Blokk og nøkkel er 4 bit. E(X, K): ta X ⊕ K og roter én plass mot venstre. D(Y, K): roter én plass mot høyre, så ⊕ K. Fast nøkkel K = 0111." }
     };
   </script>
-  <script src="assets/js/core.js?v=20261203a"></script>
-  <script src="assets/js/symboler.js?v=20261203a"></script>
-  <script src="assets/js/begreper-data.js?v=20261203a"></script>
-  <script src="assets/js/begrep-tips.js?v=20261203a"></script>
-  <script src="assets/js/pseudocode.js?v=20261203a"></script>
-  <script src="assets/js/stepplayer.js?v=20261203a"></script>
-  <script src="assets/js/varline.js?v=20261203a"></script>
-  <script src="assets/js/inspera.js?v=20261203a"></script>
-  <script src="assets/js/dra.js?v=20261203a"></script>
-  <script src="assets/js/ovelse.js?v=20261203a"></script>
-  <script src="assets/js/bank.js?v=20261203a"></script>
-  <script src="assets/js/eksamensbank/h2025.js?v=20261203a"></script>
-  <script src="assets/js/eksamensbank/h2024.js?v=20261203a"></script>
-  <script src="assets/js/eksamensbank/h2023.js?v=20261203a"></script>
-  <script src="assets/js/eksamensbank/h2022.js?v=20261203a"></script>
-  <script src="assets/js/eksamensbank/h2021.js?v=20261203a"></script>
-  <script src="assets/js/eksamensbank/h2020.js?v=20261203a"></script>
-  <script src="assets/js/eksamensbank/h2019.js?v=20261203a"></script>
-  <script src="assets/js/eksamensbank/h2018.js?v=20261203a"></script>
-  <script src="assets/js/blokkvekt.js?v=20261203a"></script>
-  <script src="assets/js/figurer/fig-felles.js?v=20261203a"></script>
-  <script src="assets/js/figurer/fig-h2025.js?v=20261203a"></script>
-  <script src="assets/js/figurer/fig-husk.js?v=20261203a"></script>
-  <script src="assets/js/figurer/forklar-a.js?v=20261203a"></script>
-  <script src="assets/js/figurer/fig-h2024.js?v=20261203a"></script>
-  <script src="assets/js/figurer/fig-h2023.js?v=20261203a"></script>
-  <script src="assets/js/figurer/fig-h2022.js?v=20261203a"></script>
-  <script src="assets/js/figurer/fig-h2021.js?v=20261203a"></script>
-  <script src="assets/js/figurer/fig-h2020.js?v=20261203a"></script>
-  <script src="assets/js/figurer/fig-h2019.js?v=20261203a"></script>
-  <script src="assets/js/figurer/fig-h2018.js?v=20261203a"></script>
-  <script src="assets/js/viz-krypto.js?v=20261203a"></script>
-  <script src="assets/js/viz-dhfarge.js?v=20261203a"></script>
+  <script src="assets/js/core.js?v=20261203b"></script>
+  <script src="assets/js/symboler.js?v=20261203b"></script>
+  <script src="assets/js/begreper-data.js?v=20261203b"></script>
+  <script src="assets/js/begrep-tips.js?v=20261203b"></script>
+  <script src="assets/js/pseudocode.js?v=20261203b"></script>
+  <script src="assets/js/stepplayer.js?v=20261203b"></script>
+  <script src="assets/js/varline.js?v=20261203b"></script>
+  <script src="assets/js/inspera.js?v=20261203b"></script>
+  <script src="assets/js/dra.js?v=20261203b"></script>
+  <script src="assets/js/ovelse.js?v=20261203b"></script>
+  <script src="assets/js/bank.js?v=20261203b"></script>
+  <script src="assets/js/eksamensbank/h2026.js?v=20261203b"></script>
+  <script src="assets/js/eksamensbank/h2025.js?v=20261203b"></script>
+  <script src="assets/js/eksamensbank/h2024.js?v=20261203b"></script>
+  <script src="assets/js/eksamensbank/h2023.js?v=20261203b"></script>
+  <script src="assets/js/eksamensbank/h2022.js?v=20261203b"></script>
+  <script src="assets/js/eksamensbank/h2021.js?v=20261203b"></script>
+  <script src="assets/js/eksamensbank/h2020.js?v=20261203b"></script>
+  <script src="assets/js/eksamensbank/h2019.js?v=20261203b"></script>
+  <script src="assets/js/eksamensbank/h2018.js?v=20261203b"></script>
+  <script src="assets/js/blokkvekt.js?v=20261203b"></script>
+  <script src="assets/js/figurer/fig-felles.js?v=20261203b"></script>
+  <script src="assets/js/figurer/fig-h2025.js?v=20261203b"></script>
+  <script src="assets/js/figurer/fig-h2026.js?v=20261203b"></script>
+  <script src="assets/js/figurer/fig-husk.js?v=20261203b"></script>
+  <script src="assets/js/figurer/forklar-a.js?v=20261203b"></script>
+  <script src="assets/js/figurer/fig-h2024.js?v=20261203b"></script>
+  <script src="assets/js/figurer/fig-h2023.js?v=20261203b"></script>
+  <script src="assets/js/figurer/fig-h2022.js?v=20261203b"></script>
+  <script src="assets/js/figurer/fig-h2021.js?v=20261203b"></script>
+  <script src="assets/js/figurer/fig-h2020.js?v=20261203b"></script>
+  <script src="assets/js/figurer/fig-h2019.js?v=20261203b"></script>
+  <script src="assets/js/figurer/fig-h2018.js?v=20261203b"></script>
+  <script src="assets/js/viz-krypto.js?v=20261203b"></script>
+  <script src="assets/js/viz-dhfarge.js?v=20261203b"></script>
   <script>
   (function () {
     "use strict";

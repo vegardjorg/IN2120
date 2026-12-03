@@ -7,12 +7,12 @@
   <link rel="icon" href="data:,">
   <meta name="description" content="Grunnbegreper, fysisk sikkerhet og lov i IN2120: sikkerhet, trygghet, visshet og garanti, KIT og sikkerhetstjenestene, typer og domener for sikkerhetstiltak, personellsikkerhet og HMS med SJA, fysisk skjerming og kontinuitet, straffeloven § 204 og myndighetene – med visualiseringer, øving i Inspera-format og eksamensoppgavene.">
   <script>(function(){try{var d=document.documentElement;var t=localStorage.getItem('in-theme');if(t!=='dark'&&t!=='system')t='light';if(t!=='system')d.setAttribute('data-theme',t);var l=localStorage.getItem('in-level');if(l!=='eli5'&&l!=='teknisk')l='normal';d.setAttribute('data-level',l);}catch(e){document.documentElement.setAttribute('data-theme','light');document.documentElement.setAttribute('data-level','normal');}})();</script>
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261203a">
-  <link rel="stylesheet" href="assets/css/viz.css?v=20261203a">
-  <link rel="stylesheet" href="assets/css/figurer.css?v=20261203a">
-  <link rel="stylesheet" href="assets/css/ovelse.css?v=20261203a">
-  <link rel="stylesheet" href="assets/css/blokk-grunn.css?v=20261203a">
-  <link rel="stylesheet" href="assets/css/begrep-tips.css?v=20261203a">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261203b">
+  <link rel="stylesheet" href="assets/css/viz.css?v=20261203b">
+  <link rel="stylesheet" href="assets/css/figurer.css?v=20261203b">
+  <link rel="stylesheet" href="assets/css/ovelse.css?v=20261203b">
+  <link rel="stylesheet" href="assets/css/blokk-grunn.css?v=20261203b">
+  <link rel="stylesheet" href="assets/css/begrep-tips.css?v=20261203b">
 </head>
 <body data-page="grunnbegreper">
   <a class="skip-link" href="#main">Hopp til innhold</a>
@@ -34,7 +34,7 @@
     </div>
 
     <div class="pagehead-info">
-      <p class="blokk-vekt"><span class="bv-tekst"><b>Eksamensvekt H2021–H2025:</b> i snitt 7 % av poengene per eksamen. Stolpene viser poeng per år.</span></p>
+      <p class="blokk-vekt"><span class="bv-tekst"><b>Eksamensvekt H2021–H2026:</b> i snitt 8 % av poengene per eksamen. Stolpene viser poeng per år.</span></p>
       <div class="badges">
         <a class="badge" href="#fane=eksamen&amp;oppg=o-H2025-36"><b>H2025</b> · Arbeid i høyden: hvor mange trengs? · <span class="pts">4p</span></a>
         <a class="badge" href="#fane=eksamen&amp;oppg=o-H2021-1_1"><b>H2021</b> · Hvilket sikkerhetsmål brytes? · <span class="pts">3p</span></a>
@@ -422,7 +422,9 @@
           <li>HVAC-tallene (HVAC = oppvarming, ventilasjon og luftkondisjonering: temperatur og luftfuktighet i serverrommet)</li>
           <li>lasermikrofon</li>
           <li>de fire målene</li>
-        </ul></div>
+        </ul>
+        <p><span class="tag">eksamensbasert</span> <b>H2026:</b> <a href="#fane=eksamen&amp;oppg=o-H2026-26">H2026 26</a> (3p): hva TEMPEST er, og om en som står i nærheten kan lese et passord som tastes inn selv om forbindelsen bruker TLS. <a href="#fane=eksamen&amp;oppg=o-H2026-27">H2026 27</a> (5p): hvorfor låse en glassdør som kan knuses, og hva man gjør etter at noen har knust glassveggen til serverrommet.</p>
+      </div>
       <div class="callout begrep"><span class="lbl">Begrep</span>
         <ul>
           <li>Fysisk sikkerhet har fire mål:
@@ -500,6 +502,14 @@
         <p><b>Fasit med forbehold</b></p>
         <ul>
           <li><b>H2025 35</b> kaller TEMPEST en spesifikasjon «for å avlytte» stråling. Lysarket bruker TEMPEST om selve fenomenet og vernet mot det, og spesifikasjonene handler i praksis om <i>vern</i> mot slik avlytting. Svaret TEMPEST er riktig uansett, men TEMPEST er ikke en avlyttingsmetode.</li>
+        </ul></div>
+
+      <h4 class="ov-h"><span class="ov-tag">Nytt H2026</span> TEMPEST og TLS, og glassdøra <span class="tag">eksamensbasert</span></h4>
+      <div class="callout begrep"><span class="lbl">Begrep</span>
+        <ul>
+          <li><b>TEMPEST slår TLS:</b> tastaturet og kabelen stråler ut et signal for hvert tastetrykk. TLS krypterer først inne i datamaskinen, rett før dataene går ut på nettet. Mellom tastatur og maskin er passordet i klartekst, så i prinsippet kan det fanges opp på avstand uten tilgang til maskinen eller nettet. TLS beskytter overføringen, ikke tastaturet eller skjermen.</li>
+          <li><b>«De kan jo knuse glasset»</b> blander sammen umulig og vanskelig. Låsen stopper alle som ikke vil gjøre et synlig innbrudd, og den som knuser glass, lager støy, bruker tid og etterlater spor. Låsen <b>avskrekker, forsinker og gjør angrepet synlig</b>. Det er forsvar i dybden.</li>
+          <li><b>Etter innbruddet</b> må du tenke både fysisk og logisk. Fysisk: sikre åstedet, gå gjennom kamera og adgangslogg, sjekk om noe er tatt eller lagt til, og forsterk veggen og alarmen. Logisk: anta at serverne kan være kompromittert, sjekk logger og USB-enheter, bytt passord og nøkler, og reinstaller fra kjent god kilde ved tvil.</li>
         </ul></div>
 
       <h4 class="ov-h"><span class="ov-tag">Inspera</span> Hvilket mål støtter tiltaket?</h4>
@@ -608,37 +618,39 @@
         kort: "40 barn og 11 ansatte, en foreldreapp (meldinger, fravær, bilder), lønnssystem i sky, serverskap i kjelleren. Styrer Ingrid, IT-ansvarlig Tarjei." }
     };
   </script>
-  <script src="assets/js/core.js?v=20261203a"></script>
-  <script src="assets/js/symboler.js?v=20261203a"></script>
-  <script src="assets/js/begreper-data.js?v=20261203a"></script>
-  <script src="assets/js/begrep-tips.js?v=20261203a"></script>
-  <script src="assets/js/pseudocode.js?v=20261203a"></script>
-  <script src="assets/js/stepplayer.js?v=20261203a"></script>
-  <script src="assets/js/varline.js?v=20261203a"></script>
-  <script src="assets/js/inspera.js?v=20261203a"></script>
-  <script src="assets/js/dra.js?v=20261203a"></script>
-  <script src="assets/js/ovelse.js?v=20261203a"></script>
-  <script src="assets/js/bank.js?v=20261203a"></script>
-  <script src="assets/js/eksamensbank/h2025.js?v=20261203a"></script>
-  <script src="assets/js/eksamensbank/h2024.js?v=20261203a"></script>
-  <script src="assets/js/eksamensbank/h2023.js?v=20261203a"></script>
-  <script src="assets/js/eksamensbank/h2022.js?v=20261203a"></script>
-  <script src="assets/js/eksamensbank/h2021.js?v=20261203a"></script>
-  <script src="assets/js/eksamensbank/h2020.js?v=20261203a"></script>
-  <script src="assets/js/eksamensbank/h2019.js?v=20261203a"></script>
-  <script src="assets/js/eksamensbank/h2018.js?v=20261203a"></script>
-  <script src="assets/js/blokkvekt.js?v=20261203a"></script>
-  <script src="assets/js/figurer/fig-felles.js?v=20261203a"></script>
-  <script src="assets/js/figurer/fig-h2025.js?v=20261203a"></script>
-  <script src="assets/js/figurer/fig-husk.js?v=20261203a"></script>
-  <script src="assets/js/figurer/fig-h2024.js?v=20261203a"></script>
-  <script src="assets/js/figurer/fig-h2023.js?v=20261203a"></script>
-  <script src="assets/js/figurer/fig-h2022.js?v=20261203a"></script>
-  <script src="assets/js/figurer/fig-h2021.js?v=20261203a"></script>
-  <script src="assets/js/figurer/fig-h2020.js?v=20261203a"></script>
-  <script src="assets/js/figurer/fig-h2019.js?v=20261203a"></script>
-  <script src="assets/js/figurer/fig-h2018.js?v=20261203a"></script>
-  <script src="assets/js/viz-grunn.js?v=20261203a"></script>
+  <script src="assets/js/core.js?v=20261203b"></script>
+  <script src="assets/js/symboler.js?v=20261203b"></script>
+  <script src="assets/js/begreper-data.js?v=20261203b"></script>
+  <script src="assets/js/begrep-tips.js?v=20261203b"></script>
+  <script src="assets/js/pseudocode.js?v=20261203b"></script>
+  <script src="assets/js/stepplayer.js?v=20261203b"></script>
+  <script src="assets/js/varline.js?v=20261203b"></script>
+  <script src="assets/js/inspera.js?v=20261203b"></script>
+  <script src="assets/js/dra.js?v=20261203b"></script>
+  <script src="assets/js/ovelse.js?v=20261203b"></script>
+  <script src="assets/js/bank.js?v=20261203b"></script>
+  <script src="assets/js/eksamensbank/h2026.js?v=20261203b"></script>
+  <script src="assets/js/eksamensbank/h2025.js?v=20261203b"></script>
+  <script src="assets/js/eksamensbank/h2024.js?v=20261203b"></script>
+  <script src="assets/js/eksamensbank/h2023.js?v=20261203b"></script>
+  <script src="assets/js/eksamensbank/h2022.js?v=20261203b"></script>
+  <script src="assets/js/eksamensbank/h2021.js?v=20261203b"></script>
+  <script src="assets/js/eksamensbank/h2020.js?v=20261203b"></script>
+  <script src="assets/js/eksamensbank/h2019.js?v=20261203b"></script>
+  <script src="assets/js/eksamensbank/h2018.js?v=20261203b"></script>
+  <script src="assets/js/blokkvekt.js?v=20261203b"></script>
+  <script src="assets/js/figurer/fig-felles.js?v=20261203b"></script>
+  <script src="assets/js/figurer/fig-h2025.js?v=20261203b"></script>
+  <script src="assets/js/figurer/fig-h2026.js?v=20261203b"></script>
+  <script src="assets/js/figurer/fig-husk.js?v=20261203b"></script>
+  <script src="assets/js/figurer/fig-h2024.js?v=20261203b"></script>
+  <script src="assets/js/figurer/fig-h2023.js?v=20261203b"></script>
+  <script src="assets/js/figurer/fig-h2022.js?v=20261203b"></script>
+  <script src="assets/js/figurer/fig-h2021.js?v=20261203b"></script>
+  <script src="assets/js/figurer/fig-h2020.js?v=20261203b"></script>
+  <script src="assets/js/figurer/fig-h2019.js?v=20261203b"></script>
+  <script src="assets/js/figurer/fig-h2018.js?v=20261203b"></script>
+  <script src="assets/js/viz-grunn.js?v=20261203b"></script>
   <script>
   (function () {
     "use strict";

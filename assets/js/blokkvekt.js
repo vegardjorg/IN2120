@@ -1,6 +1,6 @@
 /* blokkvekt.js — stolper for eksamensvekt øverst på blokksidene (IN2120).
    Finner <p class="blokk-vekt"> og legger til de samme stolpene som forsiden viser per blokk:
-   poeng per år H2021–H2025 fra eksamensbanken, i samme skala som forsiden (høyeste år i alle blokker = full høyde).
+   poeng per år H2021 og fremover fra eksamensbanken, i samme skala som forsiden (høyeste år i alle blokker = full høyde).
    Lastes etter eksamensbank/*.js. Samme block → side-kobling som forside.js (BLOCK2PAGE). */
 (function () {
   "use strict";

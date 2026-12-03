@@ -89,11 +89,11 @@
     var last = YEARS.length ? BANK[YEARS[YEARS.length - 1]] : {};
     var counts = YEARS.map(function (y) { return (BANK[y].oppgaver || []).length; });
     var facts = [
-      ["Eksamen", EXAM_DATE.getDate() + "." + (EXAM_DATE.getMonth() + 1) + "." + EXAM_DATE.getFullYear() + " kl. 09:00"],
+      ["Siste eksamen", EXAM_DATE.getDate() + "." + (EXAM_DATE.getMonth() + 1) + "." + EXAM_DATE.getFullYear() + " kl. 09:00"],
       ["Tid", "4 timer"],
       ["Sted", "Silurveien"],
       ["Hjelpemidler", String(last.hjelpemidler || "ingen").toLowerCase()],
-      ["Format", "Inspera, 9 deler, 100 poeng (eksamenslysarket s. 9)" + (counts.length ? "; eldre sett hadde " + range(counts) + " oppgaver" : "")]
+      ["Format", "Inspera, 100 poeng; H2026 hadde 7 deler og 28 oppgaver" + (counts.length ? "; settene i banken hadde " + range(counts) + " oppgaver" : "")]
     ];
     facts.forEach(function (f) { host.appendChild(el("dt", { text: f[0] })); host.appendChild(el("dd", { text: f[1] })); });
   })();

@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <link rel="icon" href="data:,">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Øv på et helt sett · IN2120</title>
+  <title>Eksamen · IN2120</title>
   <meta name="description" content="Øv på et helt eksamenssett i IN2120 (H2018–H2026, H2026 med uoffisielt løsningsforslag) med Inspera-oppgavetypene og eksamens egen poengregel.">
   <script>(function(){try{var d=document.documentElement;var t=localStorage.getItem('in-theme')||'light';if(t!=='system')d.setAttribute('data-theme',t);var l=localStorage.getItem('in-level')||'normal';d.setAttribute('data-level',l);}catch(e){document.documentElement.setAttribute('data-theme','light');document.documentElement.setAttribute('data-level','normal');}})();</script>
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261203a">
-  <link rel="stylesheet" href="assets/css/fw.css?v=20261203a">
-  <link rel="stylesheet" href="assets/css/viz.css?v=20261203a">
-  <link rel="stylesheet" href="assets/css/figurer.css?v=20261203a">
-  <link rel="stylesheet" href="assets/css/begrep-tips.css?v=20261203a">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261203b">
+  <link rel="stylesheet" href="assets/css/fw.css?v=20261203b">
+  <link rel="stylesheet" href="assets/css/viz.css?v=20261203b">
+  <link rel="stylesheet" href="assets/css/figurer.css?v=20261203b">
+  <link rel="stylesheet" href="assets/css/begrep-tips.css?v=20261203b">
   <style>
     .sett-bar { display: flex; flex-wrap: wrap; gap: var(--d-sm); align-items: center; margin: var(--d-sm) 0; }
     /* Bare én linje er klebrig (A7, UI/UX 2026-11-26). Tidtaker og nullstilling står under og ruller med. */
@@ -30,7 +30,7 @@
     .sett-modus { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 0 0 var(--d-sm); }
     .sett-modus .level-seg { max-width: 100%; }
     .sett-modus-txt { font-size: var(--text-sm); color: var(--color-on-surface-variant); flex: 1 1 14rem; min-width: 0; }
-    /* Anbefaling: fokuser på H2025 + gruppetime-prøveeksamen, demp de eldre settene */
+    /* Anbefaling: fokuser på H2025 og H2026, demp de eldre settene */
     .anbefalt { border-left: 4px solid var(--color-primary); }
     .anbefalt-h { margin: 0 0 var(--d-sm); font-size: var(--text-lg); }
     .anbefalt-liste { margin: var(--d-xs) 0; padding-left: 1.2em; }
@@ -41,6 +41,15 @@
       background: var(--color-primary); border-radius: 999px; padding: 1px 8px; vertical-align: 1px; }
     .sett-bar .btn.anbefalt { border-color: var(--color-primary); color: var(--color-primary); font-weight: 700; }
     .sett-bar .btn.anbefalt[aria-pressed="true"] { background: var(--color-primary); color: var(--color-on-primary); }
+    .anbefalt-h2 { margin: var(--d-md) 0 var(--d-xs); font-size: var(--text-md); }
+    .trend { margin: var(--d-sm) 0; max-width: 34rem; }
+    .trend figcaption { margin-bottom: 4px; }
+    .trend-rad { display: grid; grid-template-columns: 3rem 1fr 2rem; align-items: center; gap: 8px; margin: 3px 0; font-size: var(--text-sm); }
+    .trend-spor { height: 14px; background: var(--color-surface-container-high); border-radius: 999px; overflow: hidden; }
+    .trend-bar { display: block; height: 100%; background: var(--color-outline); border-radius: 999px; }
+    .trend-rad.fokus .trend-bar { background: var(--color-primary); }
+    .trend-rad.fokus { font-weight: 700; }
+    .trend-tall { text-align: right; font-variant-numeric: tabular-nums; }
     .sett-bar .btn.eldre { opacity: .6; }
     .sett-bar .btn.eldre:hover, .sett-bar .btn.eldre:focus-visible, .sett-bar .btn.eldre[aria-pressed="true"] { opacity: 1; }
   </style>
@@ -51,13 +60,13 @@
 
   <main id="main" class="wrap">
     <div class="pagehead">
-      <h1>Øv på et helt sett</h1>
+      <h1>Eksamen: tendenser og ekte sett</h1>
       <div class="sett-modus" id="sett-modus"></div>
       <p class="lead">Velg et år og løs settet slik det sto i Inspera. Oppgavene som rettes automatisk, rettes med arkets egen poenglinje
         (minuspoeng for feil, men aldri under 0 per oppgave). Fritekst vurderer du selv mot «Perfekt svar» og sensors retteinstrukser.</p>
       <details class="callout" id="tegnforklaring"><summary><b>Tegnforklaring: koder du ser i guiden</b></summary>
         <ul>
-          <li><b>Eksamen:</b> H2025 6 = eksamen høsten 2025, oppgave 6. H2022 5.2 = oppgave 5, deloppgave 2. H2021–H2025 = eksamenene høsten 2021 til høsten 2025.</li>
+          <li><b>Eksamen:</b> H2025 6 = eksamen høsten 2025, oppgave 6. H2022 5.2 = oppgave 5, deloppgave 2. H2021–H2026 = eksamenene høsten 2021 til høsten 2026.</li>
           <li><b>Oppgavetyper</b> (slik de heter i Inspera, eksamenssystemet): M = matrise med ett valg per rad, for eksempel sant/usant per påstand. F1 = flervalg med ett riktig svar. FF = flervalg med flere riktige svar. N = nedtrekkslister i en tekst. D = dra-og-slipp. T = tekstfelt der du skriver et kort svar. H = klikk på riktig sted i en figur. K og E = skriftlig svar som sensor vurderer (K kort, E lengre).</li>
           <li><b>Poeng:</b> «3p» = oppgaven gir 3 poeng. <b>Poenglinja</b> er regelen i oppgaveteksten for hvor mye riktig, galt og blankt svar gir, for eksempel «+1 for riktig, −0,5 for galt, 0 for blankt».</li>
           <li><b>Distraktor:</b> et galt svaralternativ som er laget for å se riktig ut.</li>
@@ -68,59 +77,70 @@
       </details>
     </div>
 
-    <aside class="callout anbefalt" id="h2026">
-      <h2 class="anbefalt-h">Ny: årets eksamen H2026 med løsningsforslag</h2>
-      <p>Eksamen 3.12.2026 ligger nå inne som eget sett, med alle 28 oppgavene og et <b>uoffisielt løsningsforslag</b> skrevet av guiden og kontrollert mot lysarkene for 2026. Sensorveiledningen er ikke publisert ennå, så rettenøklene kan avvike fra det sensor godtar.</p>
-      <div class="anbefalt-knapper"><button class="btn primary" type="button" id="vis-h2026">Åpne H2026 →</button></div>
-    </aside>
-    <aside class="callout anbefalt" id="anbefalt">
-      <h2 class="anbefalt-h">Hva bør du øve på mot 2026-eksamen?</h2>
-      <p>Eksamensforelesningen for 2026 og utviklingen de siste årene peker samme vei: <b>vesentlig færre flervalgsoppgaver, mer kort fritekst som tester forståelse, og én stor sammensatt oppgave til slutt.</b> Mengden sensorrettet fritekst har vokst kraftig &ndash; fra rundt 7 poeng i 2023 til 20 i 2024 og 55 i 2025. Del 1 er fortsatt mest generelt og har litt flervalg, men resten av settet handler om å forklare kort og presist at du <i>har forstått</i>, ikke å pugge begreper.</p>
-      <p><b>Øv derfor mest på disse to:</b></p>
+    <section class="callout anbefalt" id="anbefalt" aria-labelledby="tendenser-h">
+      <h2 class="anbefalt-h" id="tendenser-h">Tendensene, enkelt forklart</h2>
+      <p>Eksamen har endret seg mye på få år. Kort sagt: <b>mindre kryss, mer skriving.</b></p>
+      <figure class="trend" aria-label="Poeng med fritekst per eksamen, av 100">
+        <figcaption class="small muted">Poeng du må skrive selv (fritekst som sensor retter), av 100</figcaption>
+        <div class="trend-rad"><span class="trend-aar">2021</span><span class="trend-spor"><span class="trend-bar" style="width:4%"></span></span><span class="trend-tall">4</span></div><div class="trend-rad"><span class="trend-aar">2022</span><span class="trend-spor"><span class="trend-bar" style="width:5%"></span></span><span class="trend-tall">5</span></div><div class="trend-rad"><span class="trend-aar">2023</span><span class="trend-spor"><span class="trend-bar" style="width:7%"></span></span><span class="trend-tall">7</span></div><div class="trend-rad"><span class="trend-aar">2024</span><span class="trend-spor"><span class="trend-bar" style="width:20%"></span></span><span class="trend-tall">20</span></div><div class="trend-rad fokus"><span class="trend-aar">2025</span><span class="trend-spor"><span class="trend-bar" style="width:55%"></span></span><span class="trend-tall">55</span></div><div class="trend-rad fokus"><span class="trend-aar">2026</span><span class="trend-spor"><span class="trend-bar" style="width:68%"></span></span><span class="trend-tall">68</span></div>
+      </figure>
       <ul class="anbefalt-liste">
-        <li><b>H2025</b> &ndash; det nyeste ekte settet, og det som ligner mest på 2026 i form og i vekt på fritekst. Velg <b>H2025</b> i årslinja under.</li>
-        <li><b>Den gruppetime-baserte prøveeksamenen</b> (todelt 2026-format) &ndash; løst ut fra gjennomgangen i gruppetime, med Del 1 (korte, blandede oppgaver) og Del 2 (én samlet case). Den speiler den nye strukturen best.</li>
+        <li><b>Mer forklaring, mindre kryss.</b> I 2021–2023 ble nesten alt rettet automatisk. I 2026 var to av tre poeng tekst du skrev selv. Sensor vil se at du forstår <i>hvorfor</i>, ikke bare <i>hva</i>.</li>
+        <li><b>Færre, men større oppgaver.</b> Settene hadde 38–42 oppgaver i 2021–2024, 37 i 2025 og bare 28 i 2026.</li>
+        <li><b>Nesten ingen vanlige flervalg.</b> Flervalg ga 18–21 poeng i 2022–2024, men bare 4 i 2025 og 6 i 2026. Den automatiske rettingen som er igjen, er mest tabeller med ett kryss per rad og dra-og-slipp.</li>
+        <li><b>En stor case til slutt.</b> Den siste delen er en historie (Bobs pizzeria i 2026) der du bruker flere temaer samtidig og begrunner valgene.</li>
+        <li><b>Nye temaer dukker opp.</b> H2026 hadde flere ting som aldri var spurt om før, blant annet Pyramid of Pain, datadiode, engangsnøkkel og NIS2. Gjengangerne alene er ikke nok.</li>
       </ul>
+      <h3 class="anbefalt-h2">Derfor: øv mest på H2025 og H2026</h3>
+      <p>Det er bare disse to settene som har det nye formatet med mye fritekst. De eldre settene trener mest avkrysning, som nesten er borte nå. Bruk dem til å øve på enkelttemaer.</p>
+      <ol class="anbefalt-liste">
+        <li><b>H2026</b> &ndash; det nyeste settet, med et uoffisielt løsningsforslag. Sensorveiledningen er ikke publisert ennå.</li>
+        <li><b>H2025</b> &ndash; første sett med over halvparten fritekst, med sensorveiledning.</li>
+        <li><b>Prøveeksamen 2027</b> &ndash; laget i H2026-formatet, mest med 2026-temaer og noe fra 2025.</li>
+        <li><b>Eldre sett og prøveeksamenene for 2026</b> &ndash; til enkelttemaer og ekstra mengdetrening.</li>
+      </ol>
       <div class="anbefalt-knapper">
-        <a class="btn primary" href="mock2026-alt.html">Gruppetime-prøveeksamen (todelt 2026) →</a>
-        <a class="btn" href="mock2026.html">Statistisk basert prøveeksamen (9 deler)</a>
+        <button class="btn primary" type="button" data-vis-aar="H2026" id="vis-h2026">Åpne H2026 →</button>
+        <button class="btn primary" type="button" data-vis-aar="H2025">Åpne H2025 →</button>
+        <a class="btn" href="mock2027.html">Prøveeksamen 2027</a>
       </div>
-      <p class="small muted">De eldre settene (H2018&ndash;H2024) er fortsatt nyttige for å øve på enkelttemaer og se hvordan oppgaver formuleres, men de har mer flervalg og mindre fritekst enn 2026 legger opp til &ndash; bruk dem som temaøving, ikke som mal for hvordan selve eksamen blir. H2018&ndash;H2020 følger i tillegg eldre pensum og format. Ingen av prøveeksamenene er offisielle UiO-sett.</p>
-    </aside>
-    <p class="sett-aar-lead"><span class="anbefalt-pill">Anbefalt</span> <b>H2025</b> ligner mest på 2026. De eldre settene er dempet &ndash; de er mest til temaøving.</p>
+      <p class="small muted">Tallene er regnet ut fra settene i eksamensbanken (H2021–H2026). Ingen av prøveeksamenene er offisielle UiO-sett.</p>
+    </section>
+    <p class="sett-aar-lead"><span class="anbefalt-pill">Fokus</span> <b>H2025</b> og <b>H2026</b> har det nye formatet. De eldre settene er dempet &ndash; de er mest til temaøving.</p>
     <div class="sett-bar" id="sett-aar" role="group" aria-label="Velg eksamen"></div>
     <div id="sett"></div>
   </main>
 
   <footer class="footer">IN2120-guide · laget for eksamensøving · fungerer frakoblet (file://) og på GitHub Pages.</footer>
 
-  <script src="assets/js/core.js?v=20261203a"></script>
-  <script src="assets/js/symboler.js?v=20261203a"></script>
-  <script src="assets/js/begreper-data.js?v=20261203a"></script>
-  <script src="assets/js/begrep-tips.js?v=20261203a"></script>
-  <script src="assets/js/stepplayer.js?v=20261203a"></script>
-  <script src="assets/js/fw.js?v=20261203a"></script>
-  <script src="assets/js/inspera.js?v=20261203a"></script>
-  <script src="assets/js/bank.js?v=20261203a"></script>
-  <script src="assets/js/eksamensbank/h2026.js?v=20261203a"></script>
-  <script src="assets/js/eksamensbank/h2025.js?v=20261203a"></script>
-  <script src="assets/js/eksamensbank/h2024.js?v=20261203a"></script>
-  <script src="assets/js/eksamensbank/h2023.js?v=20261203a"></script>
-  <script src="assets/js/eksamensbank/h2022.js?v=20261203a"></script>
-  <script src="assets/js/eksamensbank/h2021.js?v=20261203a"></script>
-  <script src="assets/js/eksamensbank/h2020.js?v=20261203a"></script>
-  <script src="assets/js/eksamensbank/h2019.js?v=20261203a"></script>
-  <script src="assets/js/eksamensbank/h2018.js?v=20261203a"></script>
-  <script src="assets/js/figurer/fig-felles.js?v=20261203a"></script>
-  <script src="assets/js/figurer/fig-h2025.js?v=20261203a"></script>
-  <script src="assets/js/figurer/fig-husk.js?v=20261203a"></script>
-  <script src="assets/js/figurer/fig-h2024.js?v=20261203a"></script>
-  <script src="assets/js/figurer/fig-h2023.js?v=20261203a"></script>
-  <script src="assets/js/figurer/fig-h2022.js?v=20261203a"></script>
-  <script src="assets/js/figurer/fig-h2021.js?v=20261203a"></script>
-  <script src="assets/js/figurer/fig-h2020.js?v=20261203a"></script>
-  <script src="assets/js/figurer/fig-h2019.js?v=20261203a"></script>
-  <script src="assets/js/figurer/fig-h2018.js?v=20261203a"></script>
+  <script src="assets/js/core.js?v=20261203b"></script>
+  <script src="assets/js/symboler.js?v=20261203b"></script>
+  <script src="assets/js/begreper-data.js?v=20261203b"></script>
+  <script src="assets/js/begrep-tips.js?v=20261203b"></script>
+  <script src="assets/js/stepplayer.js?v=20261203b"></script>
+  <script src="assets/js/fw.js?v=20261203b"></script>
+  <script src="assets/js/inspera.js?v=20261203b"></script>
+  <script src="assets/js/bank.js?v=20261203b"></script>
+  <script src="assets/js/eksamensbank/h2026.js?v=20261203b"></script>
+  <script src="assets/js/eksamensbank/h2025.js?v=20261203b"></script>
+  <script src="assets/js/eksamensbank/h2024.js?v=20261203b"></script>
+  <script src="assets/js/eksamensbank/h2023.js?v=20261203b"></script>
+  <script src="assets/js/eksamensbank/h2022.js?v=20261203b"></script>
+  <script src="assets/js/eksamensbank/h2021.js?v=20261203b"></script>
+  <script src="assets/js/eksamensbank/h2020.js?v=20261203b"></script>
+  <script src="assets/js/eksamensbank/h2019.js?v=20261203b"></script>
+  <script src="assets/js/eksamensbank/h2018.js?v=20261203b"></script>
+  <script src="assets/js/figurer/fig-felles.js?v=20261203b"></script>
+  <script src="assets/js/figurer/fig-h2025.js?v=20261203b"></script>
+  <script src="assets/js/figurer/fig-h2026.js?v=20261203b"></script>
+  <script src="assets/js/figurer/fig-husk.js?v=20261203b"></script>
+  <script src="assets/js/figurer/fig-h2024.js?v=20261203b"></script>
+  <script src="assets/js/figurer/fig-h2023.js?v=20261203b"></script>
+  <script src="assets/js/figurer/fig-h2022.js?v=20261203b"></script>
+  <script src="assets/js/figurer/fig-h2021.js?v=20261203b"></script>
+  <script src="assets/js/figurer/fig-h2020.js?v=20261203b"></script>
+  <script src="assets/js/figurer/fig-h2019.js?v=20261203b"></script>
+  <script src="assets/js/figurer/fig-h2018.js?v=20261203b"></script>
   <script>
   (function () {
     var IN = window.IN, el = IN.el, B = window.IN_EXAM_BANK || {};
@@ -188,7 +208,7 @@
     if (!years.length) { host.appendChild(el("p", { class: "muted", text: "Eksamensbanken er ikke lastet ennå." })); return; }
 
     years.forEach(function (y) {
-      var anbefalt = y === "H2025", ny = !!(B[y] && B[y].uoffisiell);
+      var anbefalt = y === "H2026" || y === "H2025", ny = !!(B[y] && B[y].uoffisiell);
       bar.appendChild(el("button", { class: "btn sm" + (anbefalt || ny ? " anbefalt" : " eldre"), type: "button",
         text: (anbefalt ? "★ " : "") + y + (ny ? " · uoffisielt LF" : ""), "data-y": y,
         title: ny ? "Årets eksamen med uoffisielt løsningsforslag" : anbefalt ? "Anbefalt: ligner mest på 2026-formatet" : "Eldre sett – mest til temaøving",
@@ -289,9 +309,11 @@
       }
     }
 
-    var h26 = IN.qs("#vis-h2026");
-    if (h26 && B.H2026) h26.onclick = function () { show("H2026"); bar.scrollIntoView({ block: "start" }); };
-    else if (h26) h26.closest("aside").hidden = true;
+    IN.qsa("[data-vis-aar]").forEach(function (b) {
+      var y = b.getAttribute("data-vis-aar");
+      if (!B[y]) { b.hidden = true; return; }
+      b.onclick = function () { show(y); bar.scrollIntoView({ block: "start" }); };
+    });
     var hashYear = (location.hash.match(/(?:o-|oppg=)(H\d{4})-/) || [])[1];
     var start = hashYear || IN.store.get(KEY_Y, years[0]);
     show(years.indexOf(start) >= 0 ? start : years[0]);

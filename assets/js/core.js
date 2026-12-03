@@ -44,8 +44,9 @@
   IN.PAGES = [
     /* ready:false = vises nedtonet i menyen som «kommer», uten lenke. Sett true når siden er bygget. */
     { id: "index",         href: "index.html",               label: "Forside",                ready: true },
-    { id: "eksamen",       href: "eksamen.html",             label: "Øv på et helt sett",     ready: true },
-    { id: "mock2026",      href: "mock2026.html",            label: "Prøveeksamen 2026",      ready: true },
+    { id: "eksamen",       href: "eksamen.html",             label: "Eksamen",                ready: true, gruppe: "eksamen" },
+    { id: "mock2027",      href: "mock2027.html",            label: "Prøveeksamen 2027",      ready: true, gruppe: "eksamen" },
+    { id: "mock2026",      href: "mock2026.html",            label: "Prøveeksamen 2026",      ready: true, gruppe: "eksamen" },
     { id: "grunnbegreper", href: "01-grunnbegreper.html",    label: "1 · Grunnbegreper og fysisk", ready: true },
     { id: "krypto",        href: "02-krypto.html",           label: "2 · Kryptografi",        ready: true },
     { id: "pki",           href: "03-pki.html",              label: "3 · PKI",                ready: true },
@@ -57,7 +58,16 @@
     { id: "nettverk",      href: "09-nettverk.html",         label: "9 · Nettverk",          ready: true },
     { id: "cyberops",      href: "10-cyberops-ki.html",      label: "10 · Cyberops og KI",    ready: true },
     { id: "verktoy",       href: "verktoy.html",             label: "Verktøyene",             ready: true },
-    { id: "crash",         href: "crash.html",               label: "Crash course",           ready: true }
+    { id: "crash",         href: "crash.html",               label: "Crash course",           ready: true, gruppe: "eksamen" }
+  ];
+  /* Eksamen-fanen: én lenke i toppmenyen (første side i gruppen), og en undermeny under menyen på alle sidene i gruppen.
+     Undermenyen står i vanlig flyt (ikke sticky), så høyden på den klebrige toppmenyen er lik på alle sider. */
+  IN.EKSAMEN_FANER = [
+    { href: "eksamen.html",      label: "Tendenser og ekte sett" },
+    { href: "mock2027.html",     label: "Prøveeksamen 2027" },
+    { href: "mock2026-alt.html", label: "Prøveeksamen 2026 · gruppetime" },
+    { href: "mock2026.html",     label: "Prøveeksamen 2026 · statistisk" },
+    { href: "crash.html",        label: "Crash course" }
   ];
 
   function buildNav() {
@@ -69,8 +79,16 @@
     // Merket står utenfor den rullbare lenkeraden, så det aldri rulles ut av syne når aktiv side sentreres.
     row.appendChild(el("a", { class: "nav-brand", href: "index.html",
       html: 'IN<span>2120</span>' }));
+    var gruppeAktiv = IN.PAGES.some(function (p) { return p.id === active && p.gruppe; }), gruppeVist = {};
     IN.PAGES.forEach(function (p) {
       if (p.id === "index") return; // merket forside = brand
+      if (p.gruppe) {
+        if (gruppeVist[p.gruppe]) return;
+        gruppeVist[p.gruppe] = true;
+        inner.appendChild(el("a", { class: "navlink" + (gruppeAktiv ? " active" : ""), href: p.href,
+          "aria-current": gruppeAktiv ? "page" : null, text: "Eksamen" }));
+        return;
+      }
       var cls = "navlink" + (p.id === active ? " active" : "") + (p.ready ? "" : " kommer");
       inner.appendChild(el("a", {
         class: cls, href: p.ready ? p.href : null,
@@ -95,6 +113,7 @@
     clear(host);
     host.appendChild(row);
     host.appendChild(buildThemeToggle());
+    if (gruppeAktiv) buildEksamenFaner(host);
 
     // Vis vannrett scroll-hint (uttoning) på menyen bare når lenkene faktisk er bredere enn plassen.
     function syncNavScroll() {
@@ -126,6 +145,21 @@
     window.addEventListener("resize", syncNavScroll);
     inner.addEventListener("scroll", syncNavScroll);
     if (window.ResizeObserver) new ResizeObserver(syncNavScroll).observe(inner);
+  }
+
+  function buildEksamenFaner(host) {
+    var gammel = qs("#eksamen-faner");
+    if (gammel) gammel.remove();
+    var fil = (location.pathname.split("/").pop() || "eksamen.html").toLowerCase();
+    var liste = el("div", { class: "eks-faner-inner" });
+    IN.EKSAMEN_FANER.forEach(function (f) {
+      var her = f.href === fil;
+      liste.appendChild(el("a", { class: "eks-fane" + (her ? " active" : ""), href: f.href, "aria-current": her ? "page" : null, text: f.label }));
+    });
+    var nav = el("nav", { class: "eks-faner", id: "eksamen-faner", "aria-label": "Eksamen" }, [liste]);
+    host.parentNode.insertBefore(nav, host.nextSibling);
+    var akt = qs(".eks-fane.active", liste);
+    if (akt && liste.scrollWidth > liste.clientWidth) liste.scrollLeft = akt.offsetLeft - (liste.clientWidth - akt.offsetWidth) / 2;
   }
 
   /* ---------- Tema (lys/mørk/system) ---------- */

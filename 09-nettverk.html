@@ -7,13 +7,13 @@
   <link rel="icon" href="data:,">
   <meta name="description" content="Nettverks- og kommunikasjonssikkerhet i IN2120: lag og porter, TLS 1.3 og fremoverhemmelighold, TLS-stripping og HSTS, brannmurer og iptables, IDS og Snort, IPsec, VPN og Tor, hvem som ser hva, og lagdelt forsvar – med stegspillere, øving i Inspera-format og eksamensoppgavene.">
   <script>(function(){try{var d=document.documentElement;var t=localStorage.getItem('in-theme');if(t!=='dark'&&t!=='system')t='light';if(t!=='system')d.setAttribute('data-theme',t);var l=localStorage.getItem('in-level');if(l!=='eli5'&&l!=='teknisk')l='normal';d.setAttribute('data-level',l);}catch(e){document.documentElement.setAttribute('data-theme','light');document.documentElement.setAttribute('data-level','normal');}})();</script>
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261203a">
-  <link rel="stylesheet" href="assets/css/fw.css?v=20261203a">
-  <link rel="stylesheet" href="assets/css/viz.css?v=20261203a">
-  <link rel="stylesheet" href="assets/css/figurer.css?v=20261203a">
-  <link rel="stylesheet" href="assets/css/ovelse.css?v=20261203a">
-  <link rel="stylesheet" href="assets/css/blokk-nettverk.css?v=20261203a">
-  <link rel="stylesheet" href="assets/css/begrep-tips.css?v=20261203a">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261203b">
+  <link rel="stylesheet" href="assets/css/fw.css?v=20261203b">
+  <link rel="stylesheet" href="assets/css/viz.css?v=20261203b">
+  <link rel="stylesheet" href="assets/css/figurer.css?v=20261203b">
+  <link rel="stylesheet" href="assets/css/ovelse.css?v=20261203b">
+  <link rel="stylesheet" href="assets/css/blokk-nettverk.css?v=20261203b">
+  <link rel="stylesheet" href="assets/css/begrep-tips.css?v=20261203b">
 </head>
 <body data-page="nettverk">
   <a class="skip-link" href="#main">Hopp til innhold</a>
@@ -37,7 +37,7 @@
     </div>
 
     <div class="pagehead-info">
-      <p class="blokk-vekt"><span class="bv-tekst"><b>Eksamensvekt H2021–H2025:</b> i snitt 18 % av poengene per eksamen. Stolpene viser poeng per år.</span></p>
+      <p class="blokk-vekt"><span class="bv-tekst"><b>Eksamensvekt H2021–H2026:</b> i snitt 17 % av poengene per eksamen. Stolpene viser poeng per år.</span></p>
       <div class="badges">
         <a class="badge" href="#fane=eksamen&amp;oppg=o-H2024-38"><b>H2024</b> · Retten er satt: MAC og ARP · <span class="pts">10p</span></a>
         <a class="badge" href="#fane=eksamen&amp;oppg=o-H2025-37"><b>H2025</b> · Hvem får Bobs passord? · <span class="pts">9p</span></a>
@@ -270,6 +270,7 @@
           <li><b>Skriv en iptables-regel</b> fra web til database på port 1433: <a href="#fane=eksamen&amp;oppg=o-H2023-32">H2023 32</a>.</li>
           <li><b>Avgjør om pakker slipper gjennom et regelsett:</b> <a href="#fane=eksamen&amp;oppg=o-H2025-24">H2025 24</a>.</li>
         </ol>
+        <p><span class="tag">eksamensbasert</span> <b>H2026:</b> <a href="#fane=eksamen&amp;oppg=o-H2026-14">H2026 14</a> (6p, ja/nei for 12 forbindelser): iptables med <code>-I FORWARD 2</code>, <code>!</code>-negasjon, en DROP som skygger for en senere ACCEPT, og INPUT mot brannmuren selv. <a href="#fane=eksamen&amp;oppg=o-H2026-15">H2026 15</a> (1p): hvilken protokoll går gjennom en datadiode.</p>
         <p class="small">Merkene i fanen: <span class="tag tag-kjerne">kommer ofte</span> er spurt om de fleste år H2021–H2025, <span class="tag">eksamensbasert</span> er spurt om minst én gang, <span class="tag">pensum, ikke spurt før</span> står i kursmaterialet, men har ikke vært spurt om, <span class="tag tag-fordyp">Fordypning, ikke nødvendig til eksamen</span> hjelper forståelsen. «Ikke pensum» betyr at stoffet står utenfor kursmaterialet.</p></div>
 
       <h4 class="nt-del">1 · Brannmurtyper, iptables, NAT og DMZ <span class="tag tag-kjerne">kommer ofte</span></h4>
@@ -326,6 +327,25 @@
           <li>Windows-brannmuren lar blokkeringsregler gå foran uansett rekkefølge.</li>
         </ul></div>
 
+      <h4 class="ov-h"><span class="ov-tag">Nytt H2026</span> iptables-feller fra H2026: -I, ! og skygging <span class="tag">eksamensbasert</span></h4>
+      <div class="callout begrep"><span class="lbl">Begrep</span>
+        <ul>
+          <li><b>-A</b> (append) legger regelen <i>sist</i> i kjeden. <b>-I KJEDE n</b> (insert) setter den inn som regel nr. <i>n</i>, foran de som står der fra før. Les derfor alle <code>-I</code>-kommandoene før du bestemmer rekkefølgen. På H2026 kom <code>-I FORWARD 2 … telnet -j ACCEPT</code> helt til slutt i lista, men havnet foran <code>--dport telnet -j DROP</code>, så Telnet slapp gjennom.</li>
+          <li><b>! foran et valg</b> snur det: <code>! -s 10.0.14.0/24</code> betyr «fra alle <i>unntatt</i> klientnettet». FTP fra klientnettet traff derfor ikke regelen, og falt ned til siste DROP.</li>
+          <li><b>Første treff vinner:</b> <code>-d 10.0.50.0/24 --dport ssh -j DROP</code> sto før ACCEPT-regelen for SSH fra klientnettet, så SSH til servernettet ble stoppet. Regelen under er skygget.</li>
+          <li><b>Sjekk protokollen:</b> en regel med <code>-p udp --dport smtp</code> slipper ikke vanlig SMTP, som går over TCP.</li>
+          <li><b>INPUT eller FORWARD?</b> Trafikk <i>til</i> brannmurens egen adresse går i INPUT, trafikk <i>gjennom</i> den i FORWARD. SSH fra klientnettet til 10.0.14.1 ble sluppet av INPUT-regelen, HTTP til brannmuren ble stoppet av INPUT-policyen DROP.</li>
+        </ul></div>
+
+      <h4 class="ov-h"><span class="ov-tag">Nytt H2026</span> Datadiode <span class="tag">eksamensbasert</span></h4>
+      <div class="callout begrep"><span class="lbl">Begrep</span>
+        <ul>
+          <li>En <b>datadiode</b> er en fysisk enveisforbindelse: data kan gå fra A til B, men ingenting kan gå tilbake. Den brukes for å sende data ut av (eller inn i) et svært beskyttet nett uten at noe kan nå tilbake.</li>
+          <li><b>UDP</b> virker, fordi avsenderen bare sender pakker og ikke venter på svar.</li>
+          <li><b>TCP</b> virker ikke direkte: treveis håndtrykk (SYN, SYN-ACK, ACK) og kvitteringene krever trafikk begge veier. Dermed virker heller ikke protokoller oppå TCP, som <b>RDP</b>, HTTP eller SSH (<a href="#fane=eksamen&amp;oppg=o-H2026-15">H2026 15</a>).</li>
+          <li><span class="tag">Ikke pensum</span> Datadioder står ikke i lysarkene for 2026. I praksis brukes proxyer på hver side som gjør om TCP til enveis UDP-overføring.</li>
+        </ul></div>
+
       <h4 class="ov-h"><span class="ov-tag">Inspera</span> Slipper reglene gjennom?</h4>
       <div data-fw-scope>
       <div class="ov-intro">Les de åtte reglene under ovenfra og ned. For hver pakke: kryss av om den slipper gjennom. Alt er trafikk gjennom brannmuren.</div>
@@ -370,6 +390,7 @@ iptables -A FORWARD -d 10.2.2.8 -j DROP</pre>
           <li><b>Skriv en Snort-regel</b> for utgående SSH: <a href="#fane=eksamen&amp;oppg=o-H2025-20">H2025 20</a>.</li>
           <li><b>Anomalibasert IDS under pentest:</b> <a href="#fane=eksamen&amp;oppg=o-H2025-21">H2025 21</a>.</li>
         </ol>
+        <p><span class="tag">eksamensbasert</span> <b>H2026:</b> <a href="#fane=eksamen&amp;oppg=o-H2026-6">H2026 6</a> (1p, tekstfelt): hva IPS står for (<b>Intrusion Prevention</b> System). <a href="#fane=eksamen&amp;oppg=o-H2026-18">H2026 18</a> (3p, fritekst): finne et FTP-passord i en stor pcap-fil og forklare hvorfor det var lesbart.</p>
         <p class="small">Merkene i fanen: <span class="tag tag-kjerne">kommer ofte</span> er spurt om de fleste år H2021–H2025, <span class="tag">eksamensbasert</span> er spurt om minst én gang, <span class="tag">pensum, ikke spurt før</span> står i kursmaterialet, men har ikke vært spurt om, <span class="tag tag-fordyp">Fordypning, ikke nødvendig til eksamen</span> hjelper forståelsen. «Ikke pensum» betyr at stoffet står utenfor kursmaterialet.</p></div>
 
       <h4 class="nt-del">1 · IDS-typer, IPS og honningkrukker <span class="tag tag-kjerne">kommer ofte</span></h4>
@@ -436,6 +457,14 @@ alert tcp $HOME_NET any -&gt; any 21 (msg:"FTP ut fra eget nett"; sid:1000103; r
           <li><b>IDS oppdager, IPS blokkerer.</b> En IPS som blokkerer en uskyldig (falsk alarm eller forfalsket avsender), er et brudd på tilgjengelighet.</li>
           <li><span class="mono">sid</span> er regelens unike nummer, <span class="mono">rev</span> er revisjonen.</li>
           <li>Ikke pugg den lange SMB-regelen fra lysarkene.</li>
+        </ul></div>
+
+      <h4 class="ov-h"><span class="ov-tag">Nytt H2026</span> IPS og analyse av store pcap-filer <span class="tag">eksamensbasert</span></h4>
+      <div class="callout begrep"><span class="lbl">Begrep</span>
+        <ul>
+          <li><b>IPS = Intrusion Prevention System.</b> En IDS oppdager og varsler, en IPS står i trafikken og kan også stoppe den. Skriv «prevention», ikke «protection».</li>
+          <li><b>Stor pcap-fil:</b> åpne den i Wireshark og bruk et visningsfilter, for eksempel <code>ftp</code> eller <code>ftp.request.command == "PASS"</code>, eller gjør det samme på kommandolinja med <code>tshark -r fil.pcap -Y 'ftp.request.command == "PASS"'</code> (eller <code>strings</code> og <code>grep PASS</code>). Da slipper du å bla manuelt.</li>
+          <li><b>Hvorfor passordet var lesbart:</b> FTP sender USER og PASS i klartekst på kontrollkanalen (port 21). Bruk SFTP eller FTPS.</li>
         </ul></div>
 
       <h4 class="ov-h"><span class="ov-tag">Inspera</span> Les Snort-reglene</h4>
@@ -667,40 +696,42 @@ alert tcp $HOME_NET any -&gt; any 21 (msg:"FTP ut fra eget nett"; sid:1000103; r
 
   <footer class="footer">IN2120-guide · Blokk 9 · Nettverk · <a href="10-cyberops-ki.html">Neste: blokk 10, cyberoperasjoner og KI</a></footer>
 
-  <script src="assets/js/core.js?v=20261203a"></script>
-  <script src="assets/js/symboler.js?v=20261203a"></script>
-  <script src="assets/js/begreper-data.js?v=20261203a"></script>
-  <script src="assets/js/begrep-tips.js?v=20261203a"></script>
-  <script src="assets/js/fw.js?v=20261203a"></script>
-  <script src="assets/js/pseudocode.js?v=20261203a"></script>
-  <script src="assets/js/stepplayer.js?v=20261203a"></script>
-  <script src="assets/js/varline.js?v=20261203a"></script>
-  <script src="assets/js/inspera.js?v=20261203a"></script>
-  <script src="assets/js/dra.js?v=20261203a"></script>
-  <script src="assets/js/ovelse.js?v=20261203a"></script>
-  <script src="assets/js/bank.js?v=20261203a"></script>
-  <script src="assets/js/eksamensbank/h2025.js?v=20261203a"></script>
-  <script src="assets/js/eksamensbank/h2024.js?v=20261203a"></script>
-  <script src="assets/js/eksamensbank/h2023.js?v=20261203a"></script>
-  <script src="assets/js/eksamensbank/h2022.js?v=20261203a"></script>
-  <script src="assets/js/eksamensbank/h2021.js?v=20261203a"></script>
-  <script src="assets/js/eksamensbank/h2020.js?v=20261203a"></script>
-  <script src="assets/js/eksamensbank/h2019.js?v=20261203a"></script>
-  <script src="assets/js/eksamensbank/h2018.js?v=20261203a"></script>
-  <script src="assets/js/blokkvekt.js?v=20261203a"></script>
-  <script src="assets/js/figurer/fig-felles.js?v=20261203a"></script>
-  <script src="assets/js/figurer/fig-h2025.js?v=20261203a"></script>
-  <script src="assets/js/figurer/fig-husk.js?v=20261203a"></script>
-  <script src="assets/js/figurer/forklar-b.js?v=20261203a"></script>
-  <script src="assets/js/figurer/forklar-c.js?v=20261203a"></script>
-  <script src="assets/js/figurer/fig-h2024.js?v=20261203a"></script>
-  <script src="assets/js/figurer/fig-h2023.js?v=20261203a"></script>
-  <script src="assets/js/figurer/fig-h2022.js?v=20261203a"></script>
-  <script src="assets/js/figurer/fig-h2021.js?v=20261203a"></script>
-  <script src="assets/js/figurer/fig-h2020.js?v=20261203a"></script>
-  <script src="assets/js/figurer/fig-h2019.js?v=20261203a"></script>
-  <script src="assets/js/figurer/fig-h2018.js?v=20261203a"></script>
-  <script src="assets/js/viz-nett.js?v=20261203a"></script>
+  <script src="assets/js/core.js?v=20261203b"></script>
+  <script src="assets/js/symboler.js?v=20261203b"></script>
+  <script src="assets/js/begreper-data.js?v=20261203b"></script>
+  <script src="assets/js/begrep-tips.js?v=20261203b"></script>
+  <script src="assets/js/fw.js?v=20261203b"></script>
+  <script src="assets/js/pseudocode.js?v=20261203b"></script>
+  <script src="assets/js/stepplayer.js?v=20261203b"></script>
+  <script src="assets/js/varline.js?v=20261203b"></script>
+  <script src="assets/js/inspera.js?v=20261203b"></script>
+  <script src="assets/js/dra.js?v=20261203b"></script>
+  <script src="assets/js/ovelse.js?v=20261203b"></script>
+  <script src="assets/js/bank.js?v=20261203b"></script>
+  <script src="assets/js/eksamensbank/h2026.js?v=20261203b"></script>
+  <script src="assets/js/eksamensbank/h2025.js?v=20261203b"></script>
+  <script src="assets/js/eksamensbank/h2024.js?v=20261203b"></script>
+  <script src="assets/js/eksamensbank/h2023.js?v=20261203b"></script>
+  <script src="assets/js/eksamensbank/h2022.js?v=20261203b"></script>
+  <script src="assets/js/eksamensbank/h2021.js?v=20261203b"></script>
+  <script src="assets/js/eksamensbank/h2020.js?v=20261203b"></script>
+  <script src="assets/js/eksamensbank/h2019.js?v=20261203b"></script>
+  <script src="assets/js/eksamensbank/h2018.js?v=20261203b"></script>
+  <script src="assets/js/blokkvekt.js?v=20261203b"></script>
+  <script src="assets/js/figurer/fig-felles.js?v=20261203b"></script>
+  <script src="assets/js/figurer/fig-h2025.js?v=20261203b"></script>
+  <script src="assets/js/figurer/fig-h2026.js?v=20261203b"></script>
+  <script src="assets/js/figurer/fig-husk.js?v=20261203b"></script>
+  <script src="assets/js/figurer/forklar-b.js?v=20261203b"></script>
+  <script src="assets/js/figurer/forklar-c.js?v=20261203b"></script>
+  <script src="assets/js/figurer/fig-h2024.js?v=20261203b"></script>
+  <script src="assets/js/figurer/fig-h2023.js?v=20261203b"></script>
+  <script src="assets/js/figurer/fig-h2022.js?v=20261203b"></script>
+  <script src="assets/js/figurer/fig-h2021.js?v=20261203b"></script>
+  <script src="assets/js/figurer/fig-h2020.js?v=20261203b"></script>
+  <script src="assets/js/figurer/fig-h2019.js?v=20261203b"></script>
+  <script src="assets/js/figurer/fig-h2018.js?v=20261203b"></script>
+  <script src="assets/js/viz-nett.js?v=20261203b"></script>
   <script>
   (function () {
     "use strict";
