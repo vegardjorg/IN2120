@@ -146,7 +146,7 @@
 
   var HEMMELIG3 = "fil=lonn-2026.csv;Kari Nilsen,712000;Per Olsen,655000;Aisha Khan,689000;Jonas Berg,598000;Mette Lie,744000;Sindre Dahl,610000;Ingrid Moe,702000;Ola Strand,575000;Nora Vik,668000;slutt";
   var NOKKEL3 = 0xa7;
-  var HEMMELIG4 = "ssh-nokkel prod-db;bruker=drift;passfrase=Fjellbekk!42;vert=10.0.50.7;port=2222";
+  var HEMMELIG4 = "ssh-nokkel prod-db;bruker=drift;passfrase=Fjellbekk!42;vert=10.0.50.7;port=2222;sudo=alle;";
   var NOKKEL4 = 0x9c;
 
   /* ---------- Nivå 3: kryptert, tilfeldig port og tempo ---------- */
@@ -180,16 +180,36 @@
   }
 
   /* ---------- Nivå 4: spredt over mange domener og flere timer ---------- */
-  var HOPP = [["img", "pikselnord.example"], ["api", "vaerlinje.example"], ["cdn", "fotoboks.example"], ["t", "lydkart.example"], ["static", "nordmeta.example"], ["m", "kartlag.example"]];
-  var HOPP_REKKE = [3, 0, 5, 1, 4, 2, 0, 3];
+  /* Hvert domene later som det er en kjent tjeneste, og nyttelasten (h, 24 hex-tegn) ligger et nytt sted i navnet.
+     Domenene er oppdiktet. I DNS står bare vertsnavnet, så alt må ligge der (ikke i URL-sti eller ?parametre). */
+  var HOPP = [
+    { dom: "cdn45772.com", ligner: "YouTube-video", plass: "som videonode-ID (sn-…), slik YouTubes videotjenere heter", lag: function (h) { return "rr3---sn-" + h + ".youtube.cdn45772.com"; } },
+    { dom: "akamai-static247.net", ligner: "Akamai-CDN", plass: "først i navnet, som en CDN-nøkkel", lag: function (h) { return h + ".edge.akamai-static247.net"; } },
+    { dom: "instacdn-77.com", ligner: "bildetjeneste", plass: "som bilde-ID med størrelse etter (-w640)", lag: function (h) { return "img-" + h + "-w640.photos.instacdn-77.com"; } },
+    { dom: "wpengine-cdn88.com", ligner: "WordPress-blogg", plass: "som ID for et blogginnlegg, etter dato", lag: function (h) { return "post-2026-11-" + h + ".blogg.wpengine-cdn88.com"; } },
+    { dom: "ms-telemetry-eu.com", ligner: "Microsoft-telemetri", plass: "midt i navnet, mellom v10 og events", lag: function (h) { return "v10." + h + ".events.data.ms-telemetry-eu.com"; } },
+    { dom: "avsky-oppdatering.com", ligner: "antivirusets ryktesjekk", plass: "som en 40 tegn lang hash, der bare de første 24 er data", lag: function (h, r) { return h + hexT(16, r) + ".rykte.avsky-oppdatering.com"; } },
+    { dom: "gstatic-cdn31.com", ligner: "Google-fonter", plass: "som fontversjon etter et vanlig ord", lag: function (h) { return "fonts-v" + h + ".gstatic-cdn31.com"; } },
+    { dom: "s42ba.com", ligner: "Microsoft-CDN (bilde)", plass: "først, med .jpg etter, så navnet ligner et bildefilnavn", lag: function (h) { return h + ".jpg.microsoft.cdn-eu.s42ba.com"; } },
+    { dom: "maps-cdn55.net", ligner: "kartfliser", plass: "som kartflis-ID etter zoomnivå", lag: function (h) { return "tile-z14-" + h + ".kart.maps-cdn55.net"; } }
+  ];
+  var HOPP_REKKE = [3, 0, 5, 7, 1, 8, 4, 2, 6];
+  function hexT(n, r) { var x = ""; for (var i = 0; i < n; i++) x += "0123456789abcdef"[Math.floor(r() * 16)]; return x; }
+  /* Finn nyttelasten i et navn: første løp på nøyaktig 24 hex-tegn som starter etter et skilletegn */
+  function finnHexBit(etikett) {
+    var m = etikett.match(/(^|[^0-9a-f])([0-9a-f]{24})/);
+    if (!m) return null;
+    var i = m.index + m[1].length;
+    return [etikett.slice(0, i), m[2], etikett.slice(i + 24)];
+  }
   function lagSpredtLogg() {
     var r = rng(4417), ut = [], t = 8 * 3600 + 2 * 60;
-    function hex(n) { var x = ""; for (var i = 0; i < n; i++) x += "0123456789abcdef"[Math.floor(r() * 16)]; return x; }
+    function hex(n) { return hexT(n, r); }
     // Vanlig trafikk med mye som ser rart ut, men er legitimt: CDN- og videonavn, AD-oppslag (SRV),
     // HTTPS/AAAA-oppslag og antivirusets ryktesjekk med en hash i navnet.
     var AV = "AV";
     var vanlige = [
-      ["10.0.44.10", "outlook.office365.com", "A"], ["10.0.44.37", "_ldap._tcp.dc._msdcs.bob.local", "SRV"], ["10.0.44.23", "outlook.office365.com", "A"],
+      ["10.0.44.10", "outlook.office365.com", "A"], ["10.0.44.37", "_ldap._tcp.dc._msdcs.bob.local", "SRV"], ["10.0.44.31", "outlook.office365.com", "A"],
       ["10.0.44.12", "www.finn.no", "HTTPS"], ["10.0.44.18", AV, "A"], ["10.0.44.31", "lunsjmeny.example", "A"],
       ["10.0.44.10", "r3---sn-uxaxjvh5gbxoupo5-5goe.googlevideo.com", "A"], ["10.0.44.12", "v10.events.data.microsoft.com", "A"], ["10.0.44.12", "images.finncdn.no", "AAAA"],
       ["10.0.44.37", "dc01.bob.local", "A"], ["10.0.44.18", "github.com", "A"], ["10.0.44.31", AV, "A"],
@@ -198,25 +218,25 @@
       ["10.0.44.23", AV, "A"], ["10.0.44.12", "login.microsoftonline.com", "A"], ["10.0.44.10", "lunsjmeny.example", "A"],
       ["10.0.44.18", "objects.githubusercontent.com", "AAAA"], ["10.0.44.31", "www.sykkelklubben.example", "A"], ["10.0.44.10", "e7731.dscx.akamaiedge.net", "A"],
       ["10.0.44.10", "r5---sn-5goeen7k.googlevideo.com", "A"], ["10.0.44.37", "_kerberos._tcp.dc._msdcs.bob.local", "SRV"], ["10.0.44.12", AV, "A"],
-      ["10.0.44.18", "api.github.com", "A"], ["10.0.44.23", "www.nrk.no", "HTTPS"], ["10.0.44.31", "fp2e7a.wpc.2be4.phicdn.net", "A"],
+      ["10.0.44.18", "api.github.com", "A"], ["10.0.44.10", "www.nrk.no", "HTTPS"], ["10.0.44.10", "i.ytimg.com", "A"], ["10.0.44.31", "fp2e7a.wpc.2be4.phicdn.net", "A"], ["10.0.44.18", "fonts.gstatic.com", "A"],
       ["10.0.44.10", "ocsp.digicert.com", "A"], ["10.0.44.18", "gfx.nrk.no", "AAAA"], ["10.0.44.37", AV, "A"],
       ["10.0.44.12", "outlook.office365.com", "A"], ["10.0.44.18", "www.yr.no", "A"], ["10.0.44.31", "teams.microsoft.com", "A"],
       ["10.0.44.10", "apresolve.spotify.com", "A"], ["10.0.44.31", "login.microsoftonline.com", "A"], ["10.0.44.18", AV, "A"],
-      ["10.0.44.37", "v20.events.data.microsoft.com", "A"], ["10.0.44.12", "d1f8a6zq0b4wke.cloudfront.net", "A"], ["10.0.44.31", "ocsp.digicert.com", "A"],
-      ["10.0.44.10", AV, "A"], ["10.0.44.23", "teams.microsoft.com", "A"], ["10.0.44.18", "r1---sn-uxaxjvh5gbxoupo5-5goe.googlevideo.com", "AAAA"],
-      ["10.0.44.37", "dc01.bob.local", "A"]
+      ["10.0.44.37", "v20.events.data.microsoft.com", "A"], ["10.0.44.12", "d1f8a6zq0b4wke.cloudfront.net", "A"], ["10.0.44.12", "s0.wp.com", "A"], ["10.0.44.31", "ocsp.digicert.com", "A"],
+      ["10.0.44.10", AV, "A"], ["10.0.44.37", "teams.microsoft.com", "A"], ["10.0.44.18", "r1---sn-uxaxjvh5gbxoupo5-5goe.googlevideo.com", "AAAA"],
+      ["10.0.44.37", "dc01.bob.local", "A"], ["10.0.44.23", "rr2---sn-uxaxjvh5gbxoupo5-5goe.googlevideo.com", "A"]
     ];
     var v = 0;
     function port() { return 49152 + Math.floor(r() * 16000); }
     function tid() { t += 120 + Math.floor(r() * 180); return klokke("26-Nov-2026", t, Math.floor(r() * 1000)); }
     function vanlig() { var x = vanlige[v++]; ut.push(linje(tid(), x[0], port(), x[1] === AV ? hex(40) + ".rykte.avsky.example" : x[1], x[2])); }
     var biter = [];
-    for (var j = 0, nr = 0; j < HEMMELIG4.length; j += 14, nr++) biter.push(nr + "|" + HEMMELIG4.slice(j, j + 14));
+    for (var j = 0, nr = 0; j < HEMMELIG4.length; j += 10, nr++) biter.push(nr + "|" + HEMMELIG4.slice(j, j + 10));
     for (var k = 0; k < 3; k++) vanlig();
     biter.forEach(function (bit, i) {
       var h = HOPP[HOPP_REKKE[i % HOPP_REKKE.length]];
-      ut.push(linje(tid(), "10.0.44.23", port(), tilHex(xor(tekstBytes(bit), NOKKEL4)) + "." + h[0] + "." + h[1], "A"));
-      for (var k = 0; k < 6 + (i % 3) && v < vanlige.length; k++) vanlig();
+      ut.push(linje(tid(), "10.0.44.23", port(), h.lag(tilHex(xor(tekstBytes(bit), NOKKEL4)), r), i % 3 === 2 ? "AAAA" : "A"));
+      for (var k = 0; k < 4 + (i % 3) && v < vanlige.length; k++) vanlig();
     });
     while (v < vanlige.length) vanlig();
     return ut;
@@ -227,7 +247,8 @@
     ["cloudfront.net", "CDN (Amazon)"], ["akamaiedge.net", "CDN (Akamai)"],
     ["googlevideo.com", "YouTube-video"], ["a-msedge.net", "Microsoft (CDN)"], ["phicdn.net", "CDN (Edgio)"], ["digicert.com", "sertifikatsjekk (OCSP)"],
     ["windowsupdate.com", "Windows Update"], ["spotify.com", "Spotify"], ["finncdn.no", "Finn (bilder)"],
-    ["bob.local", "internt AD"], ["avsky.example", "antivirus (ryktesjekk)"]];
+    ["bob.local", "internt AD"], ["avsky.example", "antivirus (ryktesjekk)"],
+    ["ytimg.com", "YouTube (bilder)"], ["gstatic.com", "Google (statisk)"], ["wp.com", "WordPress"]];
 
   var SETT = [
     { navn: "Eksamen H2026", kort: "Klartekst, løpenummer og BEGIN/END", vansk: 1, linjer: H26, tunnel: ["telemetry.update-cache.io"], koding: "tekst", steg: "grunn",
@@ -240,9 +261,9 @@
       bytes: function (l) { return b32Bytes(l); }, dekod: function (l) { return byteTekst(xor(b32Bytes(l), NOKKEL3)); },
       kilde: "<span class=\"tag\">Ikke pensum</span> Laget for guiden, med fiktive domener. Slik ser det ut når angriperen krypterer dataene først og ikke legger igjen løpenummer eller markører i klartekst.",
       vanlig: KJENTE },
-    { navn: "Spredt og langsomt", kort: "Mange domener, få oppslag, flere timer", vansk: 4, linjer: lagSpredtLogg(), tunnel: HOPP.map(function (h) { return h[1]; }), koding: "hex", steg: "spredt", nokkel: NOKKEL4, kodenavn: "hex",
+    { navn: "Spredt og langsomt", kort: "Mange domener, få oppslag, flere timer", vansk: 4, linjer: lagSpredtLogg(), tunnel: HOPP.map(function (h) { return h.dom; }), koding: "hex", steg: "spredt", nokkel: NOKKEL4, kodenavn: "hex", finnBit: finnHexBit,
       bytes: function (l) { return hexBytes(l); }, dekod: function (l) { return byteTekst(xor(hexBytes(l), NOKKEL4)); },
-      kilde: "<span class=\"tag\">Ikke pensum</span> Laget for guiden, med fiktive domener. Et utdrag på et par timer med mye rotete, men legitim trafikk: i virkeligheten ville det stått tusenvis av vanlige oppslag mellom linjene.",
+      kilde: "<span class=\"tag\">Ikke pensum</span> Laget for guiden. Tunneldomenene er oppdiktet for å ligne kjente tjenester, og noen av dem kan tilfeldigvis finnes i virkeligheten, så ikke besøk dem. Et utdrag på et par timer med mye rotete, men legitim trafikk: i virkeligheten ville det stått tusenvis av vanlige oppslag mellom linjene.",
       vanlig: KJENTE }
   ];
 
@@ -257,7 +278,9 @@
         var etikett = p.navn.slice(0, -p.dom.length - 1), m = etikett.match(/^(\d{4})-(.*)$/);
         if (m) { p.nr = m[1]; p.last = m[2]; } else if (sett.koding === "tekst") { p.last = etikett; p.ferdig = true; } else p.last = etikett;
         p.hopp = sett.tunnel.length > 1 ? sett.tunnel.indexOf(p.dom) : -1;
-        p.bit = String(p.last).split(".")[0];
+        var fb = sett.finnBit ? sett.finnBit(String(p.last)) : null;
+        if (fb) { p.pre = fb[0]; p.bit = fb[1]; p.post = fb[2]; }
+        else { p.pre = ""; p.bit = String(p.last).split(".")[0]; p.post = String(p.last).slice(p.bit.length); }
         if (sett.dekod) {
           p.klar = sett.dekod(p.bit);
           var km = p.klar.match(/^(\d+)\|(.*)$/);
@@ -269,7 +292,7 @@
       }
       p.foran = p.navn.slice(0, -p.dom.length - 1);
       // «Langt tilfeldig navn»: minst 20 tegn foran domenet, og enten høy entropi eller en lang hex-streng (hasher, kodet data)
-      p.lang = p.foran.replace(/\./g, "").length >= 20 && (entropi(p.foran) >= 3.3 || /^[0-9a-f]{20,}$/.test(p.foran.split(".")[0]));
+      p.lang = p.foran.replace(/\./g, "").length >= 20 && (entropi(p.foran) >= 3.3 || /[0-9a-f]{20,}/.test(p.foran));
       p.raw = raw;
       return p;
     });
@@ -328,11 +351,13 @@
     ],
     spredt: [
       { id: "raa", tittel: "Råloggen", f: [],
-        tekst: "Et par timer med vanlig, rotete trafikk: CDN- og videonavn med tilfeldige tegn, oppslag mot domenekontrolleren og antivirusets ryktesjekk med en hash i navnet. Et sted i mellom ligger seks biter, spredt over seks domener som ser ut som vanlige tjenester. Ser du noe mistenkelig?" },
+        tekst: "Et par timer med vanlig, rotete trafikk: CDN- og videonavn med tilfeldige tegn, oppslag mot domenekontrolleren og antivirusets ryktesjekk med en hash i navnet. Et sted i mellom ligger ni biter, spredt over ni domener som later som de er YouTube, Akamai, WordPress, Microsoft og antivirus. Ser du noe mistenkelig?" },
       { id: "perdomene", tittel: "Hvert domene ser uskyldig ut", f: ["vanlig"],
         tekst: "En enkel regel varsler når én klient gjør mange oppslag mot samme domene. Her får hvert tunneldomene bare ett eller to oppslag, langt under enhver terskel. Ukjente domener finnes også i vanlig trafikk, som lunsjmenyen som mange bruker." },
       { id: "perklient", tittel: "Snu blikket: se per klient", f: ["vanlig", "klient"],
-        tekst: "Lange, tilfeldige navn finnes hos nesten alle her: video, CDN og antivirus. Mønsteret dukker opp først når du samler alt én klient har gjort over tid og ser på <b>ukjente domener som ingen andre bruker</b>. Én maskin har seks slike, alle med lange tilfeldige navn." },
+        tekst: "Lange, tilfeldige navn finnes hos nesten alle her: video, CDN og antivirus. Mønsteret dukker opp først når du samler alt én klient har gjort over tid og ser på <b>ukjente domener som ingen andre bruker</b>. Én maskin har ni slike, alle med lange tilfeldige navn." },
+      { id: "forkledd", tittel: "Domener i forkledning", f: ["vanlig", "klient", "domene"],
+        tekst: "Ved første øyekast ser oppslagene ut som YouTube, bilder, blogg, telemetri og antivirus. Les navnet <b>bakfra</b>: det som bestemmer hvem som svarer, er de to siste leddene (<code>cdn45772.com</code>), ikke ordet foran (<code>youtube</code>). Hvem som helst kan registrere et domene og lage underdomener som heter hva som helst. Nyttelasten ligger dessuten et nytt sted hver gang, så en regel som bare ser på første ledd, bommer." },
       { id: "hopp", tittel: "Frekvenshopping mellom domener", f: ["vanlig", "klient", "domene", "deler"],
         tekst: "Rekkefølgen av domener er ikke tilfeldig for angriperen. Den styres av en <b>nøkkel</b> som klienten og angriperen deler, slik frekvenshopping i radio bytter frekvens etter et mønster bare sender og mottaker kjenner. Hver navnetjener får bare noen få biter, men alle leverer til samme innsamler." },
       { id: "knekk", tittel: "Knekk krypteringen selv", f: ["vanlig", "klient", "domene", "deler"],
@@ -560,7 +585,7 @@
         .sort(function (a, b) { return b[1].n - a[1].n || (a[0] < b[0] ? -1 : 1); })
         .map(function (x) { var d = x[1]; return { c: [x[0], String(d.n), String(Object.keys(d.klienter).length), d.tjeneste || "ukjent", d.n > terskel ? "ja" : "nei"] }; });
       p.appendChild(tabell(["Domene", "Oppslag", "Klienter", "Tjeneste", "Over " + terskel + "?"], rader));
-      p.appendChild(el("p", { class: "small", text: "Ingen rad slår ut. De seks ukjente domenene med ett eller to oppslag hver drukner blant vanlige tjenester og lunsjmenyen. Tabellen kan ikke vise hva som er tunnel, så her er ingen rad markert." }));
+      p.appendChild(el("p", { class: "small", text: "Ingen rad slår ut. De ukjente domenene med ett oppslag hver drukner blant vanlige tjenester og lunsjmenyen. Tabellen kan ikke vise hva som er tunnel, så her er ingen rad markert." }));
     },
     perklient: function (p, c) {
       var A = c.A;
@@ -573,19 +598,30 @@
       p.appendChild(tabell(["Klient", "Oppslag", "Lange tilfeldige navn", "Ukjente domener", "Ukjente bare denne bruker", "…med lange tilfeldige navn", "Hvilke"], rader));
       p.appendChild(el("p", { class: "small", text: "«Lange tilfeldige navn» er navn med minst 20 tegn foran domenet som enten har høy entropi eller er en lang hex-streng. Hver kolonne for seg slår ut hos flere: video, CDN og antivirus gir lange tilfeldige navn, og lunsjmenyen og sykkelklubben er ukjente domener. Det er kombinasjonen, mange ukjente domener som bare én klient bruker og som alle har lange tilfeldige navn, som skiller seg ut." }));
     },
+    forkledd: function (p, c) {
+      var A = c.A;
+      p.appendChild(tabell(["Oppslaget", "Later som", "Egentlig domene", "Nyttelasten ligger"], A.tunnel.map(function (r) {
+        var h = HOPP.filter(function (x) { return x.dom === r.dom; })[0];
+        var navn = el("span", { class: "mono" }, [document.createTextNode(r.pre), chip("c-last", r.bit.slice(0, 6) + "…"), document.createTextNode(r.post + "." + r.dom)]);
+        return { c: [navn, h.ligner, chip("c-dom", r.dom), h.plass] };
+      })));
+      p.appendChild(el("p", { class: "small", html: "<b>Kontrast:</b> loggen har også ekte oppslag som ser like rare ut, som <code>i.ytimg.com</code> (YouTube-bilder), <code>fonts.gstatic.com</code> og <code>rr2---sn-….googlevideo.com</code>. Forskjellen er det registrerte domenet bakerst, ikke hvordan navnet ser ut foran." }));
+      p.appendChild(el("p", { class: "small", html: "<b>Hva med en URL som <code>microsoft.cdn-eu.s42ba.com/cdn/&lt;data&gt;.jpg</code>?</b> Da ser DNS-loggen bare <code>microsoft.cdn-eu.s42ba.com</code>, og gjerne bare én gang, fordi svaret blir hurtigbufret. Stien <code>/cdn/&lt;data&gt;.jpg</code> sendes kryptert inne i HTTPS-forespørselen og havner aldri i DNS. Det er eksfiltrering over HTTPS, en annen kanal, og den må letes etter i proxy- eller brannmurlogger. I en DNS-tunnel må alt ligge i selve navnet. Derfor står dataene i <code>&lt;data&gt;.jpg.microsoft.cdn-eu.s42ba.com</code> i loggen over, der <code>.jpg</code> bare er et ledd i navnet. Hvert ledd kan være maks 63 tegn." }));
+      p.appendChild(ikkePensum("Lookalike-domener og plassering av nyttelast er utenfor kursmaterialet. Poenget er at det ikke finnes ett fast sted å lete, og at et kjent ord i navnet ikke sier noe om hvem som eier domenet."));
+    },
     hopp: function (p, c) {
       var A = c.A;
       p.appendChild(tabell(["Tid", "Domene", "Bit (hex)"], A.tunnel.map(function (r) {
-        return { c: [r.tid.split(" ")[1].slice(0, 5), chip("c-dom", r.dom), chip("c-last", r.last.split(".")[0].slice(0, 12) + "…")] };
+        return { c: [r.tid.split(" ")[1].slice(0, 5), chip("c-dom", r.dom), chip("c-last", r.bit.slice(0, 12) + "…")] };
       })));
       var t0 = sekunder(A.tunnel[0].tid), t1 = sekunder(A.tunnel[A.tunnel.length - 1].tid);
       p.appendChild(el("p", { class: "small", text: A.tunnel.length + " biter på " + komma((t1 - t0) / 3600, 1) + " timer, fordelt på " + c.sett.tunnel.length + " domener. Ett domene får sjelden to biter etter hverandre." }));
       p.appendChild(flyt([
         ["c-mist", "Klient " + A.mist, "nøkkelen bestemmer neste domene", "innenfor"],
         ["c-srv", "Intern DNS 10.0.0.53", "videresender som vanlig", "innenfor"],
-        ["c-dom", c.sett.tunnel, "seks autoritative navnetjenere, alle eid av angriperen", "ute"],
+        ["c-dom", c.sett.tunnel, c.sett.tunnel.length + " autoritative navnetjenere, alle eid av angriperen", "ute"],
         ["c-last", "Angriperens innsamler", "setter bitene i riktig rekkefølge og dekrypterer", "ute"]
-      ], "Klienten sender biter via den interne DNS-tjeneren til seks ulike navnetjenere som alle leverer til samme innsamler"));
+      ], "Klienten sender biter via den interne DNS-tjeneren til " + c.sett.tunnel.length + " ulike navnetjenere som alle leverer til samme innsamler"));
     },
     omfang: function (p) {
       p.appendChild(tabell(["Nivå", "Slik ser dataene ut", "Hva avslører det", "Hva du får vite"], [
@@ -727,8 +763,10 @@
           var last = el("span", { class: "dt-last" });
           if (r.klar != null) {
             // Kryptert/kodet bit med klarteksten i samme rute: vises på samme sted ved hover (PC) eller som boble ved trykk (mobil).
+            if (r.pre || r.post) last.className += " dt-last-delt";
+            if (r.pre) last.appendChild(span("dt-forkled", r.pre));
             last.appendChild(el("span", { class: "dt-swap", "data-klar": r.klar }, [span("dt-krypto", r.bit), el("span", { class: "dt-klar", "aria-hidden": "true", text: r.klar })]));
-            if (r.last.length > r.bit.length) last.appendChild(document.createTextNode(r.last.slice(r.bit.length)));
+            if (r.post) last.appendChild(span("dt-forkled", r.post));
           } else String(r.last).split(/(BEGIN|END)/).forEach(function (bit) { if (bit) last.appendChild(span(/^(BEGIN|END)$/.test(bit) ? "dt-mark" : "", bit)); });
           q.appendChild(last);
           q.appendChild(span("dt-dom", "." + r.dom));

@@ -307,6 +307,8 @@
 .dt.f-domene .dt-dom { background: var(--color-tone-danger); color: var(--color-on-tone-danger); }
 .dt.f-deler .dt-nr { background: var(--color-tone-info); color: var(--color-on-tone-info); font-weight: 700; }
 .dt.f-deler .dt-last { background: var(--color-tertiary-container); color: var(--color-on-surface); }
+.dt.f-deler .dt-last.dt-last-delt { background: none; }
+.dt.f-deler .dt-last.dt-last-delt .dt-swap { background: var(--color-tertiary-container); color: var(--color-on-surface); }
 .dt.f-deler .dt-mark { font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
 .dt.f-deler .dt-mist .dt-merke { display: inline-block; background: var(--color-tone-info); color: var(--color-on-tone-info); }
 .dt.f-deler .dt-ferdig .dt-merke { background: var(--color-tone-danger); color: var(--color-on-tone-danger); }
