@@ -7,11 +7,11 @@
   <title>Eksamen · IN2120</title>
   <meta name="description" content="Øv på et helt eksamenssett i IN2120 (H2018–H2026, H2026 med uoffisielt løsningsforslag) med Inspera-oppgavetypene og eksamens egen poengregel.">
   <script>(function(){try{var d=document.documentElement;var t=localStorage.getItem('in-theme')||'light';if(t!=='system')d.setAttribute('data-theme',t);var l=localStorage.getItem('in-level')||'normal';d.setAttribute('data-level',l);}catch(e){document.documentElement.setAttribute('data-theme','light');document.documentElement.setAttribute('data-level','normal');}})();</script>
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261204a">
-  <link rel="stylesheet" href="assets/css/fw.css?v=20261204a">
-  <link rel="stylesheet" href="assets/css/viz.css?v=20261204a">
-  <link rel="stylesheet" href="assets/css/figurer.css?v=20261204a">
-  <link rel="stylesheet" href="assets/css/begrep-tips.css?v=20261204a">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261204b">
+  <link rel="stylesheet" href="assets/css/fw.css?v=20261204b">
+  <link rel="stylesheet" href="assets/css/viz.css?v=20261204b">
+  <link rel="stylesheet" href="assets/css/figurer.css?v=20261204b">
+  <link rel="stylesheet" href="assets/css/begrep-tips.css?v=20261204b">
   <style>
     .sett-bar { display: flex; flex-wrap: wrap; gap: var(--d-sm); align-items: center; margin: var(--d-sm) 0; }
     /* Bare én linje er klebrig (A7, UI/UX 2026-11-26). Tidtaker og nullstilling står under og ruller med. */
@@ -55,10 +55,11 @@
     /* Karakterstempel nederst i settet (data: assets/js/karakter-data.js) */
     .kar { margin: var(--d-lg) 0; padding: var(--d-md); border: 1px solid var(--color-outline-variant); border-radius: var(--radius-lg);
       background: var(--color-surface-container-lowest); display: grid; grid-template-columns: auto 1fr; gap: var(--d-md); align-items: center; }
-    .kar-stempel { width: 118px; height: 118px; border-radius: 50%; border: 5px double var(--kar-farge, var(--color-outline)); color: var(--kar-farge, var(--color-outline));
-      display: flex; flex-direction: column; align-items: center; justify-content: center; transform: rotate(-10deg); font-weight: 800; text-transform: uppercase; }
-    .kar-stempel b { font-size: 3.6rem; line-height: 1; }
-    .kar-stempel small { font-size: .55rem; letter-spacing: .06em; white-space: nowrap; }
+    .kar-stempel { width: 140px; height: 140px; color: var(--kar-farge, var(--color-outline)); transform: rotate(-10deg); }
+    .kar-stempel svg { width: 100%; height: 100%; overflow: visible; }
+    .kar-ring { font-size: 12.5px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; fill: currentColor; }
+    .kar-bokstav { font-size: 80px; font-weight: 900; fill: currentColor; }
+    .kar-liten { font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; fill: currentColor; }
     .kar[data-k="A"], .kar[data-k="B"] { --kar-farge: #2e7d32; }
     .kar[data-k="C"], .kar[data-k="D"] { --kar-farge: #b26a00; }
     .kar[data-k="E"], .kar[data-k="F"] { --kar-farge: #c62828; }
@@ -70,7 +71,7 @@
     .kar-ford i { position: absolute; left: 0; right: 0; bottom: 0; background: var(--color-outline); }
     .kar-ford div.din i { background: var(--kar-farge, var(--color-primary)); }
     .kar-ford div.din { font-weight: 700; }
-    @media (max-width: 520px) { .kar { grid-template-columns: 1fr; justify-items: start; } .kar-stempel { width: 96px; height: 96px; } .kar-stempel b { font-size: 2.8rem; } }
+    @media (max-width: 520px) { .kar { grid-template-columns: 1fr; justify-items: start; } .kar-stempel { width: 120px; height: 120px; } }
   </style>
 </head>
 <body data-page="eksamen" data-straks="av">
@@ -132,35 +133,35 @@
 
   <footer class="footer">IN2120-guide · laget for eksamensøving · fungerer frakoblet (file://) og på GitHub Pages.</footer>
 
-  <script src="assets/js/core.js?v=20261204a"></script>
-  <script src="assets/js/symboler.js?v=20261204a"></script>
-  <script src="assets/js/begreper-data.js?v=20261204a"></script>
-  <script src="assets/js/begrep-tips.js?v=20261204a"></script>
-  <script src="assets/js/stepplayer.js?v=20261204a"></script>
-  <script src="assets/js/fw.js?v=20261204a"></script>
-  <script src="assets/js/inspera.js?v=20261204a"></script>
-  <script src="assets/js/bank.js?v=20261204a"></script>
-  <script src="assets/js/eksamensbank/h2026.js?v=20261204a"></script>
-  <script src="assets/js/karakter-data.js?v=20261204a"></script>
-  <script src="assets/js/eksamensbank/h2025.js?v=20261204a"></script>
-  <script src="assets/js/eksamensbank/h2024.js?v=20261204a"></script>
-  <script src="assets/js/eksamensbank/h2023.js?v=20261204a"></script>
-  <script src="assets/js/eksamensbank/h2022.js?v=20261204a"></script>
-  <script src="assets/js/eksamensbank/h2021.js?v=20261204a"></script>
-  <script src="assets/js/eksamensbank/h2020.js?v=20261204a"></script>
-  <script src="assets/js/eksamensbank/h2019.js?v=20261204a"></script>
-  <script src="assets/js/eksamensbank/h2018.js?v=20261204a"></script>
-  <script src="assets/js/figurer/fig-felles.js?v=20261204a"></script>
-  <script src="assets/js/figurer/fig-h2025.js?v=20261204a"></script>
-  <script src="assets/js/figurer/fig-h2026.js?v=20261204a"></script>
-  <script src="assets/js/figurer/fig-husk.js?v=20261204a"></script>
-  <script src="assets/js/figurer/fig-h2024.js?v=20261204a"></script>
-  <script src="assets/js/figurer/fig-h2023.js?v=20261204a"></script>
-  <script src="assets/js/figurer/fig-h2022.js?v=20261204a"></script>
-  <script src="assets/js/figurer/fig-h2021.js?v=20261204a"></script>
-  <script src="assets/js/figurer/fig-h2020.js?v=20261204a"></script>
-  <script src="assets/js/figurer/fig-h2019.js?v=20261204a"></script>
-  <script src="assets/js/figurer/fig-h2018.js?v=20261204a"></script>
+  <script src="assets/js/core.js?v=20261204b"></script>
+  <script src="assets/js/symboler.js?v=20261204b"></script>
+  <script src="assets/js/begreper-data.js?v=20261204b"></script>
+  <script src="assets/js/begrep-tips.js?v=20261204b"></script>
+  <script src="assets/js/stepplayer.js?v=20261204b"></script>
+  <script src="assets/js/fw.js?v=20261204b"></script>
+  <script src="assets/js/inspera.js?v=20261204b"></script>
+  <script src="assets/js/bank.js?v=20261204b"></script>
+  <script src="assets/js/eksamensbank/h2026.js?v=20261204b"></script>
+  <script src="assets/js/karakter-data.js?v=20261204b"></script>
+  <script src="assets/js/eksamensbank/h2025.js?v=20261204b"></script>
+  <script src="assets/js/eksamensbank/h2024.js?v=20261204b"></script>
+  <script src="assets/js/eksamensbank/h2023.js?v=20261204b"></script>
+  <script src="assets/js/eksamensbank/h2022.js?v=20261204b"></script>
+  <script src="assets/js/eksamensbank/h2021.js?v=20261204b"></script>
+  <script src="assets/js/eksamensbank/h2020.js?v=20261204b"></script>
+  <script src="assets/js/eksamensbank/h2019.js?v=20261204b"></script>
+  <script src="assets/js/eksamensbank/h2018.js?v=20261204b"></script>
+  <script src="assets/js/figurer/fig-felles.js?v=20261204b"></script>
+  <script src="assets/js/figurer/fig-h2025.js?v=20261204b"></script>
+  <script src="assets/js/figurer/fig-h2026.js?v=20261204b"></script>
+  <script src="assets/js/figurer/fig-husk.js?v=20261204b"></script>
+  <script src="assets/js/figurer/fig-h2024.js?v=20261204b"></script>
+  <script src="assets/js/figurer/fig-h2023.js?v=20261204b"></script>
+  <script src="assets/js/figurer/fig-h2022.js?v=20261204b"></script>
+  <script src="assets/js/figurer/fig-h2021.js?v=20261204b"></script>
+  <script src="assets/js/figurer/fig-h2020.js?v=20261204b"></script>
+  <script src="assets/js/figurer/fig-h2019.js?v=20261204b"></script>
+  <script src="assets/js/figurer/fig-h2018.js?v=20261204b"></script>
   <script>
   (function () {
     var IN = window.IN, el = IN.el, B = window.IN_EXAM_BANK || {};
@@ -272,6 +273,41 @@
       var BOKST = ["A", "B", "C", "D", "E", "F"];
       function karakter(p, g) { for (var i = 0; i < 5; i++) if (p >= g[i]) return BOKST[i]; return "F"; }
       function grenseTekst(g) { return BOKST.slice(0, 5).map(function (b, i) { return b + " " + g[i]; }).join(" · ") + " · F under " + g[4]; }
+      /* Stempelet: SVG med tekst rundt kanten. Ringteksten er bare på moro og sier alltid «ikke offisielt». */
+      var RING = {
+        A: ["Sensor nikket anerkjennende", "Rot-CA-en går god for denne"],
+        B: ["B for brannmur: solid", "Nesten perfekt forward secrecy"],
+        C: ["C for CBC: alt henger sammen", "Kompilerer, men med warnings"],
+        D: ["Skallsikring: hardt utenpå", "D for DMZ: halvveis inne"],
+        E: ["Bestått: ACCEPT, men logget", "E for ECB: pingvinen synes"],
+        F: ["-j DROP · prøv igjen", "403 Forbidden · ny runde"],
+        "–": ["Sensor venter på heisen i OJD", "Venter på retting · ta det med ro"]
+      };
+      function stempel(k, aar, lite) {
+        var NS = "http://www.w3.org/2000/svg";
+        function sv(tag, a, txt) { var n = document.createElementNS(NS, tag); for (var x in a) n.setAttribute(x, a[x]); if (txt != null) n.textContent = txt; return n; }
+        var valg = RING[k] || RING["–"], fras = valg[(+String(aar).replace(/\D/g, "") || 0) % valg.length];
+        var svg = sv("svg", { viewBox: "0 0 200 200", role: "img", "aria-label": (k === "–" ? "Ikke rettet ennå" : lite + " " + k + " for " + aar) + ". Ringtekst: " + fras + ", ikke offisielt." });
+        var defs = sv("defs", {});
+        defs.appendChild(sv("path", { id: "kar-sti", d: "M 100,100 m -80,0 a 80,80 0 1,1 160,0 a 80,80 0 1,1 -160,0" }));
+        var f = sv("filter", { id: "kar-blekk", x: "-5%", y: "-5%", width: "110%", height: "110%" });
+        f.appendChild(sv("feTurbulence", { type: "fractalNoise", baseFrequency: ".8", numOctaves: "2", seed: "7", result: "s" }));
+        f.appendChild(sv("feDisplacementMap", { in: "SourceGraphic", in2: "s", scale: "2.2" }));
+        defs.appendChild(f);
+        svg.appendChild(defs);
+        var g = sv("g", { filter: "url(#kar-blekk)" });
+        g.appendChild(sv("circle", { cx: 100, cy: 100, r: 95, fill: "none", stroke: "currentColor", "stroke-width": 5 }));
+        g.appendChild(sv("circle", { cx: 100, cy: 100, r: 66, fill: "none", stroke: "currentColor", "stroke-width": 2 }));
+        var t = sv("text", { class: "kar-ring" });
+        var tp = sv("textPath", { href: "#kar-sti", textLength: "490", lengthAdjust: "spacing" }, "★ " + fras + " ★ ikke offisielt ");
+        tp.setAttributeNS("http://www.w3.org/1999/xlink", "xlink:href", "#kar-sti");
+        t.appendChild(tp); g.appendChild(t);
+        g.appendChild(sv("text", { class: "kar-liten", x: 100, y: 64, "text-anchor": "middle" }, lite));
+        g.appendChild(sv("text", { class: "kar-bokstav", x: 100, y: 128, "text-anchor": "middle" }, k));
+        g.appendChild(sv("text", { class: "kar-liten", x: 100, y: 150, "text-anchor": "middle" }, aar));
+        svg.appendChild(g);
+        return el("div", { class: "kar-stempel" }, [svg]);
+      }
       function paintKar(total, rettet) {
         var K = IN.KARAKTER || {}, d = K[y];
         // Grenser: årets egne. Ellers nærmeste år med publiserte grenser, tydelig merket som anslag.
@@ -286,7 +322,7 @@
         kar.hidden = false;
         var k = rettet ? karakter(total, g) : "–";
         kar.setAttribute("data-k", rettet ? k : "");
-        kar.appendChild(el("div", { class: "kar-stempel", "aria-hidden": "true" }, [el("small", { text: egne ? "karakter" : "anslag" }), el("b", { text: k }), el("small", { text: y })]));
+        kar.appendChild(stempel(k, y, egne ? "karakter" : "anslag"));
         var tekst = el("div");
         tekst.appendChild(el("h2", { text: rettet ? "Med " + num(total) + " poeng ville dette holdt til " + k + (egne ? "" : " (anslag)") : "Hva ville dette holdt til?" }));
         if (!rettet) tekst.appendChild(el("p", { text: "Ret oppgavene og egenvurder friteksten, så viser stempelet karakteren poengsummen din ville gitt." }));
