@@ -7,12 +7,12 @@
   <link rel="icon" href="data:,">
   <meta name="description" content="Cyberoperasjoner og KI i IN2120: trusselaktører og sporing, Cyber Kill Chain og MITRE ATT&amp;CK, TTP og CTI, cyberoperasjoner og avskrekking, KI i angrep og forsvar, sårbarheter i KI og EUs KI-forordning – med visualiseringer, øving og eksamensoppgavene.">
   <script>(function(){try{var d=document.documentElement;var t=localStorage.getItem('in-theme');if(t!=='dark'&&t!=='system')t='light';if(t!=='system')d.setAttribute('data-theme',t);var l=localStorage.getItem('in-level');if(l!=='eli5'&&l!=='teknisk')l='normal';d.setAttribute('data-level',l);}catch(e){document.documentElement.setAttribute('data-theme','light');document.documentElement.setAttribute('data-level','normal');}})();</script>
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261204c">
-  <link rel="stylesheet" href="assets/css/viz.css?v=20261204c">
-  <link rel="stylesheet" href="assets/css/figurer.css?v=20261204c">
-  <link rel="stylesheet" href="assets/css/ovelse.css?v=20261204c">
-  <link rel="stylesheet" href="assets/css/blokk-cyber.css?v=20261204c">
-  <link rel="stylesheet" href="assets/css/begrep-tips.css?v=20261204c">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261204d">
+  <link rel="stylesheet" href="assets/css/viz.css?v=20261204d">
+  <link rel="stylesheet" href="assets/css/figurer.css?v=20261204d">
+  <link rel="stylesheet" href="assets/css/ovelse.css?v=20261204d">
+  <link rel="stylesheet" href="assets/css/blokk-cyber.css?v=20261204d">
+  <link rel="stylesheet" href="assets/css/begrep-tips.css?v=20261204d">
 </head>
 <body data-page="cyberops">
   <a class="skip-link" href="#main">Hopp til innhold</a>
@@ -25,6 +25,7 @@
 
     <div class="tabs" role="tablist" aria-label="Cyberops og KI">
       <button data-tab="aktorer">Trusselaktører og sporing</button>
+      <button data-tab="dnstunnel">DNS-logg og eksfiltrering <span class="cy-tag">ny</span></button>
       <button data-tab="killchain">Kill chain og ATT&amp;CK</button>
       <button data-tab="cti">TTP og CTI</button>
       <button data-tab="operasjoner">Cyberoperasjoner</button>
@@ -55,7 +56,7 @@
           <li><a href="#fane=eksamen&amp;oppg=o-H2021-10_2">H2021 10.2</a> (4p, nedtrekk): felt 2–4 spør hva en APT er, hvorfor den er «avansert» og hvorfor den er «persistent». Svarene handler alltid om aktøren, aldri om trusselflaten. Felt 1 om «kill» hører til fanen «Kill chain og ATT&amp;CK».</li>
           <li>Ingen oppgave i H2021–H2025 spør om de tre nivåene, JA3/JA4, DNS eller VPN og VPS. Foreleseren brukte mye tid på dem i 2026, så en matrise som Inspera-øvingen «Aktørnivåene» lenger ned er mulig.</li>
         </ul>
-        <p><span class="tag">eksamensbasert</span> <b>H2026:</b> <a href="#fane=eksamen&amp;oppg=o-H2026-16">H2026 16</a> (7p, fritekst): DNS-logg der én klient lekker en fil i nummererte underdomener (DNS-tunnelering). <a href="#fane=eksamen&amp;oppg=o-H2026-19">H2026 19</a> (3p, fritekst): hvorfor trafikk fra svenske servere ikke beviser at angriperen er i Sverige, og to måter å skjule lokasjon på.</p>
+        <p><span class="tag">eksamensbasert</span> <b>H2026:</b> <a href="#fane=eksamen&amp;oppg=o-H2026-16">H2026 16</a> (7p, fritekst): DNS-logg der én klient lekker en fil i nummererte underdomener (DNS-tunnelering, se fanen <a href="#fane=dnstunnel">DNS-logg og eksfiltrering</a>). <a href="#fane=eksamen&amp;oppg=o-H2026-19">H2026 19</a> (3p, fritekst): hvorfor trafikk fra svenske servere ikke beviser at angriperen er i Sverige, og to måter å skjule lokasjon på.</p>
         <p class="small">Merkene i fanen: <span class="tag tag-kjerne">kommer ofte</span> er spurt om de fleste år H2021–H2025, <span class="tag">eksamensbasert</span> er spurt om minst én gang, <span class="tag">pensum, ikke spurt før</span> er nytt pensum uten tidligere eksamen, <span class="tag">pensum, ikke spurt før</span> står i kursmaterialet, men har ikke vært spurt om, og <span class="tag tag-fordyp">Fordypning, ikke nødvendig til eksamen</span> hjelper forståelsen. «Ikke pensum» betyr at stoffet står utenfor kursmaterialet.</p></div>
       <h4 class="cy-del">1 · Aktørene og sporene de etterlater <span class="tag">eksamensbasert</span></h4>
       <div class="callout begrep"><span class="lbl">Begrep</span>
@@ -126,24 +127,7 @@
         <p class="cy-forbehold"><span class="lbl">Forbehold</span><span class="tag">Ikke pensum</span> Kryptert DNS (DoH og DoT) finnes, men står ikke i kursmaterialet. Kurset sier bare at DNS-oppslag går ukryptert.</p>
       </div>
 
-      <h4 class="ov-h"><span class="ov-tag">Nytt H2026</span> DNS-tunnelering og eksfiltrering <span class="tag">eksamensbasert</span></h4>
-      <p class="ov-intro">På H2026 fikk du en DNS-logg fra Bob Inc. Blant vanlige oppslag mot Microsoft, vg.no og uio.no sendte én klient (10.0.12.37) en serie spørringer som <code>0000-BEGIN-dbcreds-txt.telemetry.update-cache.io</code>, <code>0003-pass-Sommer2026.telemetry.update-cache.io</code> … <code>0008-END-dbcreds-txt…</code>.</p>
-      <p><b>Les loggen steg for steg.</b> Start med råloggen og prøv selv. Trykk så «Neste» (eller bruk piltastene) og se fargene komme på én ting om gangen.</p>
-      <div id="viz-dnstunnel"></div>
-      <div class="callout begrep"><span class="lbl">Begrep</span>
-        <ul>
-          <li><b>DNS-tunnelering:</b> data pakkes inn i <i>navnet</i> det spørres etter (underdomenene). Spørringen går fra klienten til den interne DNS-tjeneren, som videresender den rekursivt til den <b>autoritative navnetjeneren</b> for domenet, og den eier angriperen. Der leses dataene rett ut av spørringen.</li>
-          <li><b>Eksfiltrering</b> = å lekke data ut av nettet. DNS (port 53) brukes fordi oppslag nesten alltid slippes ut og sjelden inspiseres, også der vanlig HTTP blir stoppet.</li>
-          <li><b>Svaret er uvesentlig:</b> informasjonen er levert i selve spørsmålet. Angriperen kan svare hva som helst, også NXDOMAIN («finnes ikke»).</li>
-          <li><b>Slik kjenner du det igjen i loggen:</b> én klient, samme kildeport, mange spørringer på få sekunder mot ett ukjent domene, nummererte og uvanlig lange underdomener, og BEGIN/END-markører. Sett delene sammen i nummerrekkefølge for å finne filen.</li>
-        </ul></div>
-      <div class="callout felle"><span class="lbl">Feller</span>
-        <details class="grense"><summary>Hvorfor er brukerne i den lekkede filen ekstra alvorlige?</summary>
-          <p><code>sa</code> er standard administratorkonto i SQL Server, og <code>svcacct-backup</code> er en tjenestekonto som typisk kan lese alt. Passordet «Sommer2026» er i tillegg svakt (årstid + år).</p></details>
-        <ul>
-          <li><b>«Protokollen som misbrukes er HTTP»</b> er feil for H2026 16. Linjene er DNS-oppslag (<code>query: … IN A</code>), ikke nettsidebesøk.</li>
-          <li><b>«Angriperen styrer klienten, så svaret kommer tilbake dit»</b> bommer på poenget. Spørsmålet er hvilken <i>tjener</i> angriperen må eie: den autoritative DNS-tjeneren for domenet.</li>
-        </ul></div>
+      <p class="ov-intro">DNS-tunnelering fra H2026 16 har fått <a href="#fane=dnstunnel">egen fane med en stegvis logg-demo</a>.</p>
 
       <h4 class="ov-h"><span class="ov-tag">Nytt H2026</span> Attribusjon: hvor er angriperen egentlig? <span class="tag">eksamensbasert</span></h4>
       <div class="callout begrep"><span class="lbl">Begrep</span>
@@ -167,6 +151,30 @@
       <p class="ov-intro">Avgjør om hver påstand er sant eller usant.</p>
       <div id="tf-aktorer"></div>
     </section>
+
+    <!-- ===================== 1b · DNS-TUNNEL ===================== -->
+    <section data-panel="dnstunnel">
+      <h3>DNS-tunnelering og eksfiltrering</h3>
+      <p class="small muted"><span class="tag">eksamensbasert</span> H2026 oppgave 16 (7p): <a href="#fane=eksamen&amp;oppg=o-H2026-16">se oppgaven</a>.</p>
+      <p class="ov-intro">På H2026 fikk du en DNS-logg fra Bob Inc. Blant vanlige oppslag mot Microsoft, vg.no og uio.no sendte én klient (10.0.12.37) en serie spørringer som <code>0000-BEGIN-dbcreds-txt.telemetry.update-cache.io</code>, <code>0003-pass-Sommer2026.telemetry.update-cache.io</code> … <code>0008-END-dbcreds-txt…</code>.</p>
+      <p><b>Les loggen steg for steg.</b> Start med råloggen og prøv selv. Trykk så «Neste» (eller bruk piltastene) og se fargene komme på én ting om gangen. Nivå 1 er eksamensloggen og det du må kunne. Nivå 2–4 viser hvordan en angriper skjuler sporene: koding, kryptering og biter spredt over mange domener. Nivå 3 og 4 er ikke pensum, men viser at eksamensloggen er et bevisst enkelt eksempel.</p>
+      <div id="viz-dnstunnel"></div>
+      <div class="callout begrep"><span class="lbl">Begrep</span>
+        <ul>
+          <li><b>DNS-tunnelering:</b> data pakkes inn i <i>navnet</i> det spørres etter (underdomenene). Spørringen går fra klienten til den interne DNS-tjeneren, som videresender den rekursivt til den <b>autoritative navnetjeneren</b> for domenet, og den eier angriperen. Der leses dataene rett ut av spørringen.</li>
+          <li><b>Eksfiltrering</b> = å lekke data ut av nettet. DNS (port 53) brukes fordi oppslag nesten alltid slippes ut og sjelden inspiseres, også der vanlig HTTP blir stoppet.</li>
+          <li><b>Svaret er uvesentlig:</b> informasjonen er levert i selve spørsmålet. Angriperen kan svare hva som helst, også NXDOMAIN («finnes ikke»).</li>
+          <li><b>Slik kjenner du det igjen i loggen:</b> én klient, samme kildeport, mange spørringer på få sekunder mot ett ukjent domene, nummererte og uvanlig lange underdomener, og BEGIN/END-markører. Sett delene sammen i nummerrekkefølge for å finne filen.</li>
+        </ul></div>
+      <div class="callout felle"><span class="lbl">Feller</span>
+        <details class="grense"><summary>Hvorfor er brukerne i den lekkede filen ekstra alvorlige?</summary>
+          <p><code>sa</code> er standard administratorkonto i SQL Server, og <code>svcacct-backup</code> er en tjenestekonto som typisk kan lese alt. Passordet «Sommer2026» er i tillegg svakt (årstid + år).</p></details>
+        <ul>
+          <li><b>«Protokollen som misbrukes er HTTP»</b> er feil for H2026 16. Linjene er DNS-oppslag (<code>query: … IN A</code>), ikke nettsidebesøk.</li>
+          <li><b>«Angriperen styrer klienten, så svaret kommer tilbake dit»</b> bommer på poenget. Spørsmålet er hvilken <i>tjener</i> angriperen må eie: den autoritative DNS-tjeneren for domenet.</li>
+        </ul></div>
+    </section>
+
 
     <!-- ===================== 2 · KILL CHAIN ===================== -->
     <section data-panel="killchain">
@@ -680,40 +688,40 @@
         kort: "Firmaet i eksemplene på denne siden. Det rammes av tre aktører: amatøren «Pixelulv», en løsepengegruppe og APT-en «Grågås», som stjeler anbudsdokumenter i 14 måneder via en kjede av VPS-er." }
     };
   </script>
-  <script src="assets/js/core.js?v=20261204c"></script>
-  <script src="assets/js/symboler.js?v=20261204c"></script>
-  <script src="assets/js/begreper-data.js?v=20261204c"></script>
-  <script src="assets/js/begrep-tips.js?v=20261204c"></script>
-  <script src="assets/js/pseudocode.js?v=20261204c"></script>
-  <script src="assets/js/stepplayer.js?v=20261204c"></script>
-  <script src="assets/js/varline.js?v=20261204c"></script>
-  <script src="assets/js/inspera.js?v=20261204c"></script>
-  <script src="assets/js/dra.js?v=20261204c"></script>
-  <script src="assets/js/bank.js?v=20261204c"></script>
-  <script src="assets/js/eksamensbank/h2026.js?v=20261204c"></script>
-  <script src="assets/js/eksamensbank/h2025.js?v=20261204c"></script>
-  <script src="assets/js/eksamensbank/h2024.js?v=20261204c"></script>
-  <script src="assets/js/eksamensbank/h2023.js?v=20261204c"></script>
-  <script src="assets/js/eksamensbank/h2022.js?v=20261204c"></script>
-  <script src="assets/js/eksamensbank/h2021.js?v=20261204c"></script>
-  <script src="assets/js/eksamensbank/h2020.js?v=20261204c"></script>
-  <script src="assets/js/eksamensbank/h2019.js?v=20261204c"></script>
-  <script src="assets/js/eksamensbank/h2018.js?v=20261204c"></script>
-  <script src="assets/js/blokkvekt.js?v=20261204c"></script>
-  <script src="assets/js/figurer/fig-felles.js?v=20261204c"></script>
-  <script src="assets/js/figurer/fig-h2025.js?v=20261204c"></script>
-  <script src="assets/js/figurer/fig-h2026.js?v=20261204c"></script>
-  <script src="assets/js/figurer/fig-husk.js?v=20261204c"></script>
-  <script src="assets/js/figurer/forklar-c.js?v=20261204c"></script>
-  <script src="assets/js/figurer/fig-h2024.js?v=20261204c"></script>
-  <script src="assets/js/figurer/fig-h2023.js?v=20261204c"></script>
-  <script src="assets/js/figurer/fig-h2022.js?v=20261204c"></script>
-  <script src="assets/js/figurer/fig-h2021.js?v=20261204c"></script>
-  <script src="assets/js/figurer/fig-h2020.js?v=20261204c"></script>
-  <script src="assets/js/figurer/fig-h2019.js?v=20261204c"></script>
-  <script src="assets/js/figurer/fig-h2018.js?v=20261204c"></script>
-  <script src="assets/js/viz-cyber.js?v=20261204c"></script>
-  <script src="assets/js/viz-dnstunnel.js?v=20261204c"></script>
+  <script src="assets/js/core.js?v=20261204d"></script>
+  <script src="assets/js/symboler.js?v=20261204d"></script>
+  <script src="assets/js/begreper-data.js?v=20261204d"></script>
+  <script src="assets/js/begrep-tips.js?v=20261204d"></script>
+  <script src="assets/js/pseudocode.js?v=20261204d"></script>
+  <script src="assets/js/stepplayer.js?v=20261204d"></script>
+  <script src="assets/js/varline.js?v=20261204d"></script>
+  <script src="assets/js/inspera.js?v=20261204d"></script>
+  <script src="assets/js/dra.js?v=20261204d"></script>
+  <script src="assets/js/bank.js?v=20261204d"></script>
+  <script src="assets/js/eksamensbank/h2026.js?v=20261204d"></script>
+  <script src="assets/js/eksamensbank/h2025.js?v=20261204d"></script>
+  <script src="assets/js/eksamensbank/h2024.js?v=20261204d"></script>
+  <script src="assets/js/eksamensbank/h2023.js?v=20261204d"></script>
+  <script src="assets/js/eksamensbank/h2022.js?v=20261204d"></script>
+  <script src="assets/js/eksamensbank/h2021.js?v=20261204d"></script>
+  <script src="assets/js/eksamensbank/h2020.js?v=20261204d"></script>
+  <script src="assets/js/eksamensbank/h2019.js?v=20261204d"></script>
+  <script src="assets/js/eksamensbank/h2018.js?v=20261204d"></script>
+  <script src="assets/js/blokkvekt.js?v=20261204d"></script>
+  <script src="assets/js/figurer/fig-felles.js?v=20261204d"></script>
+  <script src="assets/js/figurer/fig-h2025.js?v=20261204d"></script>
+  <script src="assets/js/figurer/fig-h2026.js?v=20261204d"></script>
+  <script src="assets/js/figurer/fig-husk.js?v=20261204d"></script>
+  <script src="assets/js/figurer/forklar-c.js?v=20261204d"></script>
+  <script src="assets/js/figurer/fig-h2024.js?v=20261204d"></script>
+  <script src="assets/js/figurer/fig-h2023.js?v=20261204d"></script>
+  <script src="assets/js/figurer/fig-h2022.js?v=20261204d"></script>
+  <script src="assets/js/figurer/fig-h2021.js?v=20261204d"></script>
+  <script src="assets/js/figurer/fig-h2020.js?v=20261204d"></script>
+  <script src="assets/js/figurer/fig-h2019.js?v=20261204d"></script>
+  <script src="assets/js/figurer/fig-h2018.js?v=20261204d"></script>
+  <script src="assets/js/viz-cyber.js?v=20261204d"></script>
+  <script src="assets/js/viz-dnstunnel.js?v=20261204d"></script>
   <script>
   (function () {
     "use strict";

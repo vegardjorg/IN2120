@@ -412,6 +412,14 @@ th.has-tip { text-decoration: underline dotted; text-underline-offset: 3px;
 .et-pane > .et-h:first-child { margin-top: 0; }
 .et-lead { margin: 0 0 .6rem; color: var(--color-on-surface-variant); font-size: var(--text-xs); }
 .et-husk + .et-husk { margin-top: .5rem; }
+/* «Hva oppgaven tester» øverst i Løsning (core.js d.forstaa) */
+.et-forstaa { margin: 0 0 1rem; padding: .6rem .8rem; border-radius: var(--radius-md, 10px); background: var(--color-surface-container-low); border-left: 3px solid var(--color-primary); }
+.et-forstaa > .et-h { margin-top: 0; }
+.et-forstaa p { margin: .3rem 0; }
+.et-forstaa-mer { margin-top: .4rem; }
+.et-forstaa-mer > summary { cursor: pointer; font-weight: 600; font-size: var(--text-sm); }
+.et-forstaa-les { margin: .5rem 0 .15rem; font-weight: 600; }
+.et-forstaa-lenker { margin: 0; padding-left: 1.1rem; }
 
 /* Avvik fra eksamensarket: én linje med ⚠ i varselfarge, ingen boks */
 .et-avvik { margin: .8rem 0; font-size: var(--text-xs); color: var(--color-on-tone-warn); }

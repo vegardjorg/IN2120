@@ -65,7 +65,12 @@
       ]
     },
     losning: ["Spør for hver rad: blir noe lest (K), endret (I) eller gjort utilgjengelig (T)?", "Logisk bombe som sletter = T; TEMPEST = avlytting = K."],
-    tips: ["Formatering/sletting er T i kursets fasiter, akkurat som kryptovirus (H2025 2)."]
+    tips: ["Formatering/sletting er T i kursets fasiter, akkurat som kryptovirus (H2025 2)."],
+    forstaa: {
+      tester: "<p>Oppgaven tester om man klassifiserer et angrep etter hva eieren mister, ikke etter hvordan angrepet ser ut. Spørsmålet er alltid: blir informasjonen lest, endret eller gjort utilgjengelig? Fellene ligger i radene der svaret ikke er det første man tenker på. Legen har tilgang til systemet, men ikke til akkurat denne journalen. Den logiske bomben endrer data, men det som rammer eieren, er at dataene er borte.</p>",
+      mer: "<p>KIT-målene er egenskaper ved informasjonen, ikke typer angrep. Ett angrep kan derfor berøre flere mål samtidig. Eksamen ber om det <em>typiske</em> bruddet, altså det mest direkte. TEMPEST er et godt eksempel på et rent konfidensialitetsbrudd: ingenting endres og ingenting stoppes, men noen får vite noe de ikke skal.</p>",
+      lenker: [["01-grunnbegreper.html#fane=kit&oppg=viz-kit", "KIT-eksempler: foreldreappen"], ["eksamen.html#oppg=o-H2025-2", "H2025 oppgave 2: samme oppgavetype"]]
+    }
   });
   P("1", { type: "eksamen", hvorfor: {
     eli5: "<p>Leser noen dagboka di, er hemmeligheten brutt (K). Skriver noen i den, er innholdet ødelagt (I). Brenner noen den, får du ikke brukt den (T).</p>",
@@ -89,7 +94,12 @@
       ]
     },
     losning: ["Tre av fire er symmetriske. Ingen er asymmetriske; det er lov."],
-    tips: ["Ikke la deg lure til å bruke alle kolonnene. Asymmetriske eksempler ville vært RSA, ECC, Diffie-Hellman."]
+    tips: ["Ikke la deg lure til å bruke alle kolonnene. Asymmetriske eksempler ville vært RSA, ECC, Diffie-Hellman."],
+    forstaa: {
+      tester: "<p>Oppgaven tester om man kan sortere algoritmer etter hvordan de bruker nøkler: én delt nøkkel (symmetrisk), et nøkkelpar (asymmetrisk) eller ingen nøkkel (hash). Den tester også om man tør å la en kolonne stå tom. Ingen av algoritmene er asymmetriske, og det er en del av poenget.</p>",
+      mer: "<p>Alder sier ingenting om hvilken familie en algoritme hører til. Vigenère er flere hundre år gammel og er symmetrisk på samme måte som AES. Alle klassiske chiffer (Cæsar, Vigenère, engangsnøkkelen) er symmetriske. Asymmetrisk kryptografi kom først på 1970-tallet med Diffie-Hellman og RSA. <span class=\"tag\">Ikke pensum</span></p>",
+      lenker: [["02-krypto.html#fane=symmetrisk&oppg=ex-symmetrisk", "Symmetrisk kryptering"], ["02-krypto.html#fane=hash&oppg=ex-hash", "Hashfunksjoner"], ["eksamen.html#oppg=o-H2025-3", "H2025 oppgave 3: symmetrisk eller asymmetrisk"]]
+    }
   });
   P("2", { type: "eksamen", hvorfor: {
     eli5: "<p>Symmetrisk: samme nøkkel låser og låser opp. Hashing: et fingeravtrykk uten nøkkel.</p>",
@@ -107,7 +117,12 @@
       svar: 3,
       explain: ["Hvitboks = all relevant informasjon.", "Svartboks = ingen informasjon på forhånd.", "Finnes ikke i kurset; distraktor.", "Riktig: mellomtingen, noe informasjon."]
     },
-    losning: ["Ingen info = svart, all info = hvit, noe info = grå (pentestlysarket s. 11)."]
+    losning: ["Ingen info = svart, all info = hvit, noe info = grå (pentestlysarket s. 11)."],
+    forstaa: {
+      tester: "<p>Oppgaven tester om man vet at boksfargen beskriver hvor mye testeren vet <em>før</em> testen starter. Den sier ingenting om metodene som brukes. «Gulboks» finnes ikke og er bare en distraktor.</p>",
+      mer: "<p>Valget av boks er en avveining mellom realisme og tid. Svartboks ligner en ekstern angriper, men mye av tiden går med til kartlegging. Hvitboks finner flest svakheter per time. Gråboks ligner ofte en angriper som allerede har fått litt fotfeste, for eksempel en vanlig brukerkonto.</p>",
+      lenker: [["04-angrep.html#fane=pentest&oppg=ex-pentest", "Pentest: boksene og avtalen"], ["eksamen.html#oppg=o-H2025-4", "H2025 oppgave 4: pentest uten informasjon"]]
+    }
   });
   P("3", { type: "eksamen", hvorfor: {
     eli5: "<p>Svart boks: du ser ingenting inni. Hvit boks: du ser alt. Grå: litt.</p>",
@@ -131,7 +146,12 @@
     },
     losning: ["Fart = symmetrisk, offentlige nøkler = PKI, AES = symmetrisk, passordlagring = hash."],
     avvik: "«AES-512» finnes ikke (AES har nøkkellengder 128, 192 og 256 bit). Vi antar at oppgaven mener AES generelt og svarer symmetrisk.",
-    tips: ["Samme kolonne kan brukes flere ganger, og asymmetrisk trengs ikke her."]
+    tips: ["Samme kolonne kan brukes flere ganger, og asymmetrisk trengs ikke her."],
+    forstaa: {
+      tester: "<p>Oppgaven tester om man kan koble en egenskap til riktig teknikk: fart gir symmetrisk, deling av offentlige nøkler gir PKI, og passordlagring gir hash. «AES-512» finnes ikke, men man skal kjenne igjen AES som symmetrisk uansett tall. Som i oppgave 2 trengs ikke alle kolonnene.</p>",
+      mer: "<p>Fartsraden forklarer hvorfor hybrid kryptering finnes. Asymmetrisk kryptering brukes bare til å avtale eller sende en kort øktnøkkel, og så krypteres selve dataene symmetrisk. PKI løser et annet problem: offentlige nøkler trenger ikke være hemmelige, men man må vite hvem de tilhører.</p>",
+      lenker: [["02-krypto.html#fane=asym&oppg=viz-hybrid", "Hybrid kryptering"], ["07-autentisering.html#fane=passord&oppg=viz-salt", "Saltet hash av passord"], ["eksamen.html#oppg=o-H2025-6", "H2025 oppgave 6: samme oppgavetype"]]
+    }
   });
   P("4", { type: "eksamen", hvorfor: {
     eli5: "<p>Symmetrisk er den raske låsen. PKI er telefonkatalogen for offentlige nøkler. Passord lagres som fingeravtrykk (hash).</p>",
@@ -155,7 +175,12 @@
       svar: 1,
       explain: ["Motsatt: statsaktører er få og svært kapable.", "Riktig: pyramiden har få, kapable aktører på toppen og mange, lite kapable i bunnen.", "Scriptkiddies er mange, ikke få.", "Fremstillingen viser nettopp at de er ulike."]
     },
-    losning: ["Antall og kapabilitet går motsatt vei: jo mer kapabel, jo færre."]
+    losning: ["Antall og kapabilitet går motsatt vei: jo mer kapabel, jo færre."],
+    forstaa: {
+      tester: "<p>Oppgaven tester om man kan lese en figur der to størrelser går hver sin vei, og knytte den til aktørtypene man kjenner. Kurset beskriver nivåene fra amatører via kriminelle grupper til statsaktører. Sammenhengen mellom antall og kapabilitet må man selv utlede av figuren.</p>",
+      mer: "<p>Figuren har en praktisk konsekvens. Grunnleggende tiltak som oppdatering, MFA og segmentering stopper de mange og lite kapable. Mot de få og svært kapable holder ikke det. Da må man også kunne oppdage og håndtere et innbrudd, fordi man må regne med at de kommer seg inn.</p>",
+      lenker: [["10-cyberops-ki.html#fane=aktorer&oppg=ex-aktorer", "Trusselaktører: antall mot kapabilitet"]]
+    }
   });
   P("5", { type: "eksamen", hvorfor: {
     eli5: "<p>Det finnes mange som prøver seg litt, og veldig få som er virkelig flinke og har store ressurser.</p>",
@@ -174,7 +199,12 @@
         naer: { "Intrusion Detection": "Det er IDS. IPS kan også stoppe trafikken: Intrusion Prevention." },
         explain: "<p><strong>Intrusion Prevention</strong> System: som en IDS, men står i trafikkstrømmen og kan blokkere det den oppdager.</p>" }]
     },
-    losning: ["Intrusion Prevention (System)."]
+    losning: ["Intrusion Prevention (System)."],
+    forstaa: {
+      tester: "<p>Oppgaven tester skillet mellom en IDS, som oppdager og varsler, og en IPS, som står i trafikken og kan stoppe den. Lysarkene bruker det norske navnet «aktiv inntrengingsbeskyttelse». Oppgaven spør etter den engelske ordlyden, så man må kunne koble forkortelsen til den. Den vanlige feilen er å svare «Intrusion Detection».</p>",
+      mer: "<p>Plasseringen er det som skiller dem i praksis. En IDS ser en kopi av trafikken og kan bare varsle. En IPS står inline, så den kan blokkere. Prisen er at en falsk positiv stopper lovlig trafikk, og at nettet kan stoppe hvis IPS-en faller ut.</p>",
+      lenker: [["09-nettverk.html#fane=ids&oppg=ex-ids", "IDS og IPS"], ["09-nettverk.html#fane=ids&oppg=viz-snort", "Snort-regler"]]
+    }
   });
   P("6", { type: "eksamen", hvorfor: {
     eli5: "<p>En IDS er en alarm. En IPS er en alarm som også kan låse døra.</p>",
@@ -191,7 +221,12 @@
       alternativer: ["Logisk bombe", "Datavirus", "Trojaner", "Dataorm"], svar: 1,
       explain: ["Logisk bombe utløses av en betingelse (dato, hendelse), ikke ved å infisere andre programmer.", "Riktig: et virus infiserer en vert (et program) og kjører når verten kjøres.", "En trojaner later som den er et nyttig program; den infiserer ikke andre.", "En orm er et selvstendig program som sprer seg selv over nettet."]
     },
-    losning: ["Infiserer en vert og trenger at verten kjøres = virus."]
+    losning: ["Infiserer en vert og trenger at verten kjøres = virus."],
+    forstaa: {
+      tester: "<p>Oppgaven tester om man skiller skadevaretypene på det som definerer dem. Et virus trenger et vertsprogram og at noen kjører verten. Distraktorene beskriver andre egenskaper: når skadevaren slår til (logisk bombe), hvordan den lurer brukeren (trojaner) og om den sprer seg selv (orm).</p>",
+      mer: "<p>Typene beskriver ulike sider ved skadevaren, så de kan kombineres. En orm kan for eksempel ha med seg en logisk bombe. Det lønner seg å stille tre spørsmål: Hvordan sprer den seg? Når slår den til? Hva gjør den? Skadevaretyper var med på eksamen hvert år fra 2022 til 2025.</p>",
+      lenker: [["04-angrep.html#fane=skadevare&oppg=fk-skadevaretre", "Skadevaretypene i tabell"], ["eksamen.html#oppg=o-H2025-19", "H2025 oppgave 19: skadevarescenario"]]
+    }
   });
   P("7", { type: "eksamen", hvorfor: {
     eli5: "<p>Et virus gjemmer seg inni et annet program, som et virus i en celle, og våkner når programmet startes.</p>",
@@ -209,7 +244,12 @@
       svar: 0,
       explain: ["Riktig: ormen utnytter sårbarheter og sprer seg selv over nettverket.", "Skadeomfang avhenger av nyttelasten, ikke typen.", "Det gjelder virus og trojanere, ikke orm.", "Ormer rammer alle typer maskiner (WannaCry, Conficker)."]
     },
-    losning: ["Orm = selvspredende, ingen bruker trengs."]
+    losning: ["Orm = selvspredende, ingen bruker trengs."],
+    forstaa: {
+      tester: "<p>Oppgaven tester det ene kjennetegnet ved en orm: den sprer seg selv over nettet uten at en bruker gjør noe. Distraktorene prøver om man blander typen med hvor mye skade den gjør eller hva den angriper. Skadeomfanget avhenger av nyttelasten, ikke av typen.</p>",
+      mer: "<p>Fordi ormen ikke trenger brukere, kan den nå svært mange maskiner på kort tid. Den sprer seg lettest i flate nett der mange maskiner har samme sårbare tjeneste åpen. Segmentering, lukkede porter og rask oppdatering bremser den. WannaCry i 2017 spredte seg gjennom en sårbarhet i SMB. <span class=\"tag\">Ikke pensum</span></p>",
+      lenker: [["04-angrep.html#fane=skadevare&oppg=fk-skadevaretre", "Skadevaretypene i tabell"]]
+    }
   });
   P("8", { type: "eksamen", hvorfor: {
     eli5: "<p>En orm kryper fra maskin til maskin helt av seg selv. Virus og trojanere trenger at noen klikker på noe.</p>",
@@ -236,7 +276,12 @@
       ]
     },
     losning: ["Fra bunnen: Hash → IP → domene → artefakter → verktøy → TTP."],
-    tips: ["Huskeregel: jo lenger opp, jo mer av angriperens «hvordan» og jo mindre av «hva». Hash og IP er lett å bytte; arbeidsmåten er vanskelig å bytte."]
+    tips: ["Huskeregel: jo lenger opp, jo mer av angriperens «hvordan» og jo mindre av «hva». Hash og IP er lett å bytte; arbeidsmåten er vanskelig å bytte."],
+    forstaa: {
+      tester: "<p>Oppgaven tester om man forstår at en indikator er mer verdt jo mer det koster angriperen å bytte den. Toppen kan man resonnere seg fram til: arbeidsmåten (TTP) er vanskeligere å endre enn verktøyene, og verktøyene vanskeligere enn sporene de etterlater. Rekkefølgen nederst (hash, IP, domene) krever at man kjenner selve modellen.</p>",
+      mer: "<p>Biancos pyramide står ikke på 2026-lysarkene. <span class=\"tag\">Ikke pensum</span> Ideen bak den gjør det. Kurset skiller mellom indikatorer som er lette å bytte (IP, domene, hash) og TTP-er som er vanskelige å bytte, og CTI-nivåene har samme logikk: teknisk informasjon er konkret, men kortlivet. Forsvar som kjenner igjen arbeidsmåten, tvinger angriperen til å lære nye vaner.</p>",
+      lenker: [["10-cyberops-ki.html#fane=cti&oppg=fv-pyramide", "Pyramid of Pain"], ["10-cyberops-ki.html#fane=cti&oppg=viz-cti", "CTI-nivåene: hva er nyttig hvor lenge?"]]
+    }
   });
   P("9", { type: "eksamen", hvorfor: {
     eli5: "<p>Hvis politiet kjenner bilskiltet til en tyv, bytter tyven skilt (lett). Kjenner de måten tyven bryter seg inn på, må tyven lære seg alt på nytt (vondt).</p>",
@@ -267,7 +312,12 @@
       ]
     },
     losning: ["Kryptering: mottakers offentlige inn, mottakers private ut.", "Signatur: avsenders private inn, avsenders offentlige ut.", "«hemmelige» (symmetrisk) og «signerer» er distraktorer."],
-    tips: ["Samme oppgave som H2025 9, nesten ordrett. Den som gjør noe bare én person skal kunne (dekryptere, signere), bruker sin private nøkkel."]
+    tips: ["Samme oppgave som H2025 9, nesten ordrett. Den som gjør noe bare én person skal kunne (dekryptere, signere), bruker sin private nøkkel."],
+    forstaa: {
+      tester: "<p>Oppgaven tester om man kan utlede nøkkelvalget fra målet med operasjonen i stedet for å pugge det. Hemmelighold betyr at bare mottakeren skal kunne lese, så mottakerens nøkkelpar brukes. Autentisitet betyr at bare avsenderen kan lage signaturen, så avsenderens nøkkelpar brukes. «Hemmelige» hører til symmetrisk kryptering og er en distraktor.</p>",
+      mer: "<p>Signaturen gir mer enn en MAC. Siden bare Bob har den private nøkkelen, kan Bob ikke senere nekte for å ha signert. Det kalles ubenektelighet. En MAC bruker en delt nøkkel, så begge parter kunne ha laget den, og en tredjepart kan ikke kontrollere den.</p>",
+      lenker: [["02-krypto.html#fane=signatur&oppg=viz-signatur", "Krypter og signer: hvilken nøkkel?"], ["02-krypto.html#fane=signatur&oppg=viz-mekmatrise", "MAC mot digital signatur"], ["eksamen.html#oppg=o-H2025-9", "H2025 oppgave 9: nesten samme oppgave"]]
+    }
   });
   P("10", { type: "eksamen", hvorfor: {
     eli5: "<p>Alice har en åpen postkasse (offentlig) og nøkkelen til den (privat). Bob legger brevet i postkassen og setter sitt eget segl på, som alle kan sjekke.</p>",
@@ -281,7 +331,12 @@
     oppgave: "<p>I Shannons blokkchiffer SP-nettverk, hva står SP for, og hva er hensikten med S og P? Maks fire setninger.</p>",
     inspera: { type: "E", regelTekst: "Maks 3 p.", regel: { min: 0, maks: 3 },
       deler: [{ del: "", poeng: 3, sporsmal: "<p>Hva står SP for, og hva er hensikten med S og P?</p>", grense: "maks fire setninger" }] },
-    losning: ["Navn: Substitusjon–Permutasjon.", "S gir konfusjon, P gir diffusjon, og rundene gjentas med nøkkelbits."]
+    losning: ["Navn: Substitusjon–Permutasjon.", "S gir konfusjon, P gir diffusjon, og rundene gjentas med nøkkelbits."],
+    forstaa: {
+      tester: "<p>Oppgaven tester om man kan forklare <em>hvorfor</em> et blokkchiffer trenger to ulike operasjoner, ikke bare navngi dem. Substitusjon skjuler sammenhengen mellom nøkkel og chiffertekst (forvirring). Permutasjon sprer virkningen av hver bit utover hele blokken (spredning). En vanlig feil er å bytte om hvilken operasjon som gir hva.</p>",
+      mer: "<p>Hver operasjon er svak alene. Bare permutasjon flytter bitene uten å endre dem. Bare substitusjon på små biter lar mønstre overleve. Når de gjentas i mange runder med nøkkelen blandet inn, avhenger hver bit i chifferteksten av alle bitene i klarteksten og nøkkelen. AES er bygd på denne måten.</p>",
+      lenker: [["02-krypto.html#fane=symmetrisk&oppg=viz-bitflipp", "Shannon, SP-nettverk og AES"]]
+    }
   });
   P("11", { type: "skjonn",
     svar: [{ del: "", tekst: "<p>SP står for <b>substitusjon og permutasjon</b>. Substitusjon (S-bokser) bytter ut små blokker med andre etter en ikke-lineær tabell og gir <b>konfusjon</b>: sammenhengen mellom nøkkel/klartekst og chiffertekst blir skjult. Permutasjon (P) flytter bitene rundt i blokken og gir <b>diffusjon</b>: endres én bit i klarteksten, endres mange bit i chifferteksten. Ved å gjenta S og P i mange runder med nøkkelbits blandet inn viskes statistiske mønstre ut (AES bygger på dette).</p>",
@@ -303,7 +358,12 @@
         { del: "C)", poeng: 2, sporsmal: "<p>Hvorfor «perfekt»?</p>", grense: "" },
         { del: "D)", poeng: 2, sporsmal: "<p>Ny melding M' = 1000</p>", grense: "" }
       ] },
-    losning: ["010 ⊕ 111 = 101.", "M = C ⊕ K = 101 ⊕ 111 = 010.", "Tilfeldig nøkkel, like lang, brukt én gang → chifferteksten sier ingenting om klarteksten.", "Ny, tilfeldig nøkkel på minst 4 bit; aldri gjenbruk 111."]
+    losning: ["010 ⊕ 111 = 101.", "M = C ⊕ K = 101 ⊕ 111 = 010.", "Tilfeldig nøkkel, like lang, brukt én gang → chifferteksten sier ingenting om klarteksten.", "Ny, tilfeldig nøkkel på minst 4 bit; aldri gjenbruk 111."],
+    forstaa: {
+      tester: "<p>A og B tester at man kan regne XOR og ser at samme operasjon både krypterer og dekrypterer. C og D tester om man kan de tre vilkårene for perfekt kryptering og bruke dem. I D brytes to av dem samtidig: nøkkelen 111 er for kort til en melding på fire bit, og den er allerede brukt. Svaret må derfor være en ny, tilfeldig nøkkel, ikke en forlenget eller gjenbrukt nøkkel.</p>",
+      mer: "<p>«Perfekt» betyr at sikkerheten ikke avhenger av regnekraft. AES er sikker fordi ingen kan regne seg gjennom nøkkelrommet i praksis. Engangsnøkkelen er sikker fordi chifferteksten ikke inneholder informasjon om klarteksten i det hele tatt. Prisen er at man må dele like mye tilfeldig nøkkelmateriale på forhånd som man skal sende.</p>",
+      lenker: [["02-krypto.html#fane=symmetrisk&oppg=viz-xorov", "XOR steg for steg"], ["02-krypto.html#fane=symmetrisk&oppg=viz-xor", "Hvorfor bare én gang?"]]
+    }
   });
   P("12", { type: "skjonn",
     svar: [
@@ -329,7 +389,12 @@
         { del: "C)", poeng: 1, sporsmal: "<p>Hvem autentiserer et mellomliggende CA-sertifikat?</p>", grense: "" },
         { del: "D)", poeng: 3, sporsmal: "<p>Egen CA for konsernets klienter</p>", grense: "maks tre linjer" }
       ] },
-    losning: ["A: én.", "B: ingen.", "C: CA-en over den (som signerte det), til slutt rot-CA.", "D: legg rotsertifikatet i tillitslageret på alle klientene, sentralt (GPO/MDM)."]
+    losning: ["A: én.", "B: ingen.", "C: CA-en over den (som signerte det), til slutt rot-CA.", "D: legg rotsertifikatet i tillitslageret på alle klientene, sentralt (GPO/MDM)."],
+    forstaa: {
+      tester: "<p>A til C tester grunnreglene for nøkler og sertifikater. D er en overføringsoppgave: man må forstå at validering alltid ender i et rotsertifikat klienten allerede stoler på. Løsningen er derfor å få den egne roten inn i tillitslageret på alle klientene, og å gjøre det på en autentisk måte. En vanlig feil er å tro at en offentlig CA må signere de interne sertifikatene.</p>",
+      mer: "<p>Kurset viser samme mekanisme ved TLS-inspeksjon: proxyen har en intern CA som er lagt inn som klarert rot på de interne maskinene. Når alle klientene stoler på roten, blir CA-ens private nøkkel svært verdifull. Den som stjeler den, kan lage gyldige sertifikater for hva som helst. Verktøyene for sentral utrulling, som gruppepolicy og MDM, står ikke på lysarkene. <span class=\"tag\">Ikke pensum</span></p>",
+      lenker: [["03-pki.html#fane=kjede&oppg=fv-kjede", "Klikkbar sertifikatkjede"], ["03-pki.html#fane=tillit&oppg=viz-modeller", "Tillitsmodeller og egen CA i konsern"]]
+    }
   });
   P("13", { type: "skjonn",
     svar: [
@@ -387,7 +452,12 @@
       "Skriv opp FORWARD i faktisk rekkefølge: 1 ESTABLISHED, 2 telnet ACCEPT (satt inn med -I), 3 http, 4 https, 5 ssh DROP, 6 ssh ACCEPT (skygget), 7 RDP, 8 SMB REJECT, 9 telnet DROP, 10 udp smtp, 11 ftp fra ikke-klientnett, 12 DROP.",
       "Første regel som matcher vinner. Ja: HTTPS, SSH til 10.0.14.1, RDP, HTTP fra klientnettet, Telnet. Resten nei."
     ],
-    tips: ["Fellene: -I setter inn (ikke legger til), ! snur kildebetingelsen, udp ≠ tcp, og en DROP før en ACCEPT skygger den.", "Lær portnavnene: ms-wbt-server = RDP 3389, microsoft-ds = SMB 445."]
+    tips: ["Fellene: -I setter inn (ikke legger til), ! snur kildebetingelsen, udp ≠ tcp, og en DROP før en ACCEPT skygger den.", "Lær portnavnene: ms-wbt-server = RDP 3389, microsoft-ds = SMB 445."],
+    forstaa: {
+      tester: "<p>Oppgaven tester om man kan kjøre en pakke gjennom regelsettet slik brannmuren gjør. Først velges kjede: går pakken til brannmuren selv (INPUT) eller gjennom den (FORWARD)? Deretter vinner første regel som treffer, og standardpolicyen tar resten. I tillegg krever flere rader detaljer: <code>-I FORWARD 2</code> setter inn en regel foran de andre, <code>!</code> snur kildebetingelsen, portene står som tjenestenavn, og SMTP går over TCP, ikke UDP.</p>",
+      mer: "<p>Lysarkene viser porter som tall og regler lagt til med <code>-A</code>. <code>-I</code>, <code>-P</code>, <code>!</code> og tjenestenavnene fra <code>/etc/services</code> (for eksempel <code>ms-wbt-server</code> = RDP 3389 og <code>microsoft-ds</code> = SMB 445) må man kunne fra før. <span class=\"tag\">Ikke pensum</span> Med -0,5 per feil er ren gjetting null verdt i snitt. Står man uten grunnlag mellom ja og nei, kan raden like gjerne stå tom.</p>",
+      lenker: [["09-nettverk.html#fane=brannmur&oppg=viz-iptables", "iptables-treneren"], ["09-nettverk.html#fane=brannmur&oppg=fx-iptables-kjeder", "Én pakke gjennom fem regler"], ["eksamen.html#oppg=o-H2025-24", "H2025 oppgave 24: iptables med portnummer"]]
+    }
   });
   P("14", { type: "eksamen", hvorfor: {
     eli5: "<p>Brannmuren er en dørvakt med en liste. Hun leser lista ovenfra og gjør det første som passer. Den siste linja ble limt inn øverst, så den gjelder før de andre.</p>",
@@ -404,7 +474,12 @@
       alternativer: ["UDP", "RDP", "TCP", "Alle"], svar: 0,
       explain: ["Riktig: UDP er forbindelsesløs og trenger ingen svar tilbake.", "RDP går over TCP og er dessuten interaktivt (skjermbilde én vei, tastetrykk den andre).", "TCP krever treveis håndtrykk (SYN, SYN-ACK, ACK) og kvitteringer tilbake.", "TCP-baserte protokoller virker ikke direkte."]
     },
-    losning: ["Bare en protokoll som aldri trenger svar, virker: UDP."]
+    losning: ["Bare en protokoll som aldri trenger svar, virker: UDP."],
+    forstaa: {
+      tester: "<p>Oppgaven tester om man vet hva en protokoll trenger av trafikk tilbake. TCP setter opp forbindelsen med et treveis håndtrykk og kvitterer for data, så den trenger trafikk begge veier. UDP bare sender. RDP er en distraktor: det er en applikasjonsprotokoll som går over TCP. Oppgaven forutsetter at man kjenner forskjellen på TCP og UDP fra nettverksfag.</p>",
+      mer: "<p>En datadiode brukes for å få data ut av (eller inn i) et svært beskyttet nett uten at noe kan komme tilbake, for eksempel logger fra et kontrollsystem. I praksis står det en proxy på hver side som gjør om vanlig trafikk til en enveis overføring. <span class=\"tag\">Ikke pensum</span></p>",
+      lenker: [["09-nettverk.html#fane=brannmur&oppg=viz-iptables", "Datadiode (rett under iptables-treneren)"], ["09-nettverk.html#fane=lag&oppg=ex-lag", "Internettstakken"]]
+    }
   });
   P("15", { type: "eksamen", hvorfor: {
     eli5: "<p>Gjennom en enveis-luke kan du kaste inn brev, men aldri få svar. TCP vil alltid ha «mottatt!» tilbake, så det virker ikke. UDP bare kaster.</p>",
@@ -424,7 +499,12 @@
         { del: "B)", poeng: 3, sporsmal: "<p>Rekonstruer filen; noe spesielt med brukerne?</p>", grense: "maks tre setninger" },
         { del: "C)", poeng: 1, sporsmal: "<p>Hvilken ressurs, og hvorfor er svaret uvesentlig?</p>", grense: "" }
       ] },
-    losning: ["Se etter én klient med nummererte, lange underdomener under samme domene.", "Sett sammen delene i rekkefølge 0000–0008.", "Dataene ligger i spørsmålet; angriperen trenger bare å se det."]
+    losning: ["Se etter én klient med nummererte, lange underdomener under samme domene.", "Sett sammen delene i rekkefølge 0000–0008.", "Dataene ligger i spørsmålet; angriperen trenger bare å se det."],
+    forstaa: {
+      tester: "<p>A tester om man kjenner igjen DNS-tunnelering i en logg man ikke har sett før: én klient, lange nummererte underdomener under samme ukjente domene, tett i tid. B tester at man kan lese ut dataene og se hva som er alvorlig ved kontoene. C tester om man forstår veien en DNS-spørring tar: den ender hos den autoritative navnetjeneren for domenet, og den eier angriperen. Dataene ligger i selve spørsmålet, så svaret er uten betydning.</p>",
+      mer: "<p>Teknikken virker fordi DNS nesten alltid slipper ut, og fordi den interne DNS-tjeneren videresender spørringen for klienten. Kurset omtaler den som en skjult kanal. To ting krever kunnskap utenfor lysarkene: at <code>sa</code> er den innebygde administratorkontoen i Microsoft SQL Server, og at DNS har et hierarki med autoritative navnetjenere. <span class=\"tag\">Ikke pensum</span> Forsvaret er å se etter lange eller tilfeldige navn og mange oppslag mot samme domene.</p>",
+      lenker: [["10-cyberops-ki.html#fane=dnstunnel&oppg=viz-dnstunnel", "DNS-tunnelering og eksfiltrering"], ["05-system.html#fane=kanaler&oppg=ex-kanaler", "Skjulte kanaler og sidekanaler"]]
+    }
   });
   P("16", { type: "skjonn",
     svar: [
@@ -448,7 +528,12 @@
         { del: "a)", poeng: 3, sporsmal: "<p>Hvordan får angriperen tak i dataene?</p>", grense: "" },
         { del: "b)", poeng: 1, sporsmal: "<p>Hva burde Bob ha gjort?</p>", grense: "" }
       ] },
-    losning: ["Alle tiltakene beskytter oppstarten av <em>denne</em> maskinen. Disken selv er ubeskyttet.", "Full diskkryptering: BitLocker, LUKS, FileVault, VeraCrypt."]
+    losning: ["Alle tiltakene beskytter oppstarten av <em>denne</em> maskinen. Disken selv er ubeskyttet.", "Full diskkryptering: BitLocker, LUKS, FileVault, VeraCrypt."],
+    forstaa: {
+      tester: "<p>Oppgaven tester om man ser hva tiltakene faktisk beskytter. Passord, Secure Boot og BIOS-passord styrer oppstarten av <em>denne</em> maskinen, men dataene ligger ukryptert på disken. Angriperen kan ta ut disken og lese den i en annen maskin. Det er en felle å bruke tid på å knekke BIOS-passordet. Del b krever full diskkryptering og navnet på et konkret program.</p>",
+      mer: "<p>Sikker oppstart og diskkryptering hører sammen. Med en TPM kan krypteringsnøkkelen bindes til maskinen og til en uendret oppstart. Da kan disken bare låses opp i riktig maskin, og ikke hvis noen har tuklet med oppstarten.</p>",
+      lenker: [["05-system.html#fane=tiltrodd&oppg=viz-oppstart", "Sikker oppstart, TPM og BitLocker"]]
+    }
   });
   P("17", { type: "skjonn",
     svar: [
@@ -471,7 +556,12 @@
         { del: "1)", poeng: 2, sporsmal: "<p>Fremgangsmåte og verktøy</p>", grense: "kort" },
         { del: "2)", poeng: 1, sporsmal: "<p>Hvorfor var passordet lesbart?</p>", grense: "kort" }
       ] },
-    losning: ["Filtrer i stedet for å lese: Wireshark-/tshark-filter på FTP og PASS-kommandoen.", "FTP er ukryptert."]
+    losning: ["Filtrer i stedet for å lese: Wireshark-/tshark-filter på FTP og PASS-kommandoen.", "FTP er ukryptert."],
+    forstaa: {
+      tester: "<p>Oppgaven tester to ting. Man må forstå hvorfor passordet var lesbart: FTP sender brukernavn og passord ukryptert. Og man må vise at man kan skalere arbeidet ved å filtrere i stedet for å bla gjennom pakkene. Poenget er å filtrere på protokollen og på kommandoen som sender passordet.</p>",
+      mer: "<p>Kurset nevner Wireshark og Tcpdump, men ikke filtersyntaksen. Konkrete filtre som <code>ftp.request.command == \"PASS\"</code>, kommandolinjeverktøyet tshark og søk med <code>strings</code> og <code>grep</code> må man kunne fra før. <span class=\"tag\">Ikke pensum</span> Samme lærdom gjelder Telnet, HTTP og andre ukrypterte protokoller: alle som ser trafikken, kan lese innholdet.</p>",
+      lenker: [["verktoy.html#fane=kartlegging&oppg=vt-wireshark-h", "Wireshark i verktøyoversikten"], ["09-nettverk.html#fane=ids&oppg=scen-nett-pentest", "IPS og analyse av store pcap-filer"], ["eksamen.html#oppg=o-H2025-23", "H2025 oppgave 23: kryptert eller ukryptert protokoll"]]
+    }
   });
   P("18", { type: "skjonn",
     svar: [
@@ -495,7 +585,12 @@
         { del: "A)", poeng: 1, sporsmal: "<p>Hvorfor ikke sikkert?</p>", grense: "én setning" },
         { del: "B)", poeng: 2, sporsmal: "<p>To metoder for å skjule lokasjon</p>", grense: "én setning per metode" }
       ] },
-    losning: ["Serverne er bare siste hopp; angriperen kan styre dem fra hvor som helst.", "VPN/proxy, Tor, kaprede maskiner/botnett, leide servere."]
+    losning: ["Serverne er bare siste hopp; angriperen kan styre dem fra hvor som helst.", "VPN/proxy, Tor, kaprede maskiner/botnett, leide servere."],
+    forstaa: {
+      tester: "<p>Oppgaven tester skillet mellom hvor trafikken kom fra og hvor angriperen er. Serverne i Sverige er bare det siste leddet i kjeden. Man skal kunne nevne konkrete måter å legge ledd imellom på, som VPN, Tor, kaprede maskiner og leide servere. Én setning om hver holder.</p>",
+      mer: "<p>Derfor er attribusjon vanskelig. Etterforskere ser på andre spor enn IP-adressen: verktøy og arbeidsmåte, tidssoner, språk i koden og gjenbruk av infrastruktur fra tidligere angrep. Ofte trengs samarbeid mellom land for å følge kjeden bakover.</p>",
+      lenker: [["10-cyberops-ki.html#fane=aktorer&oppg=viz-aktorer", "Hvem ser hva i kjeden?"], ["09-nettverk.html#fane=ipsec&oppg=sp-tor", "Sky-VPN og Tor"]]
+    }
   });
   P("19", { type: "skjonn",
     svar: [
@@ -531,7 +626,12 @@
     },
     losning: ["Etappe 1 (lokal): bruker → klient med autentikator.", "Etappe 2 (online): tjeneren sender challenge, klienten signerer med passnøkkelen, tjeneren verifiserer med offentlig nøkkel."],
     avvik: "Avskriften viser fem elementer og fem tomme plasser, men poengsummen (0,5 per felt, maks 3) tilsier seks. Plasseringen følger figuren på autentiseringslysarket s. 21.",
-    tips: ["Passnøkkel = privat nøkkel på klienten. Tjeneren lagrer aldri passnøkkelen, bare den offentlige nøkkelen."]
+    tips: ["Passnøkkel = privat nøkkel på klienten. Tjeneren lagrer aldri passnøkkelen, bare den offentlige nøkkelen."],
+    forstaa: {
+      tester: "<p>Oppgaven tester om man forstår at innlogging med passnøkkel har to etapper. Først låser brukeren opp klienten lokalt med PIN eller biometri. Så signerer klienten en utfordring fra tjeneren med en privat nøkkel som bare gjelder det ene domenet. En vanlig feil er å plassere passnøkkelen hos tjeneren. Tjeneren har bare den offentlige nøkkelen.</p>",
+      mer: "<p>Arkitekturen forklarer hvorfor passnøkler motstår phishing: nøkkelen er knyttet til domenet, så en falsk side får ikke en gyldig signatur. Lekker tjenerens database, får angriperen bare offentlige nøkler, som ikke kan brukes til å logge inn. Biometrien forlater aldri klienten.</p>",
+      lenker: [["07-autentisering.html#fane=fido&oppg=fv-fido", "Passnøkkelfiguren forklart"], ["eksamen.html#oppg=o-H2025-25", "H2025 oppgave 25: samme figur"]]
+    }
   });
   P("20", { type: "eksamen", hvorfor: {
     eli5: "<p>Du låser opp telefonen med fingeren. Så får telefonen et spørsmål fra nettsiden og svarer med en hemmelig underskrift som bare telefonen kan lage. Nettsiden sjekker underskriften med en offentlig «fasit».</p>",
@@ -551,7 +651,12 @@
         { del: "d)", poeng: 2, sporsmal: "<p>Terskel for reaktorrommet</p>", grense: "" },
         { del: "e)", poeng: 1, sporsmal: "<p>Punktet der de er like</p>", grense: "" }
       ] },
-    losning: ["FMR = feil person godtas, FNMR = rett person avvises.", "Strengere terskel: FMR ned, FNMR opp.", "Reaktorrom: streng terskel + reserveløsning.", "EER brukes til å sammenligne systemer."]
+    losning: ["FMR = feil person godtas, FNMR = rett person avvises.", "Strengere terskel: FMR ned, FNMR opp.", "Reaktorrom: streng terskel + reserveløsning.", "EER brukes til å sammenligne systemer."],
+    forstaa: {
+      tester: "<p>Oppgaven tester om man forstår FMR og FNMR som to feiltyper som trekker hver sin vei når terskelen flyttes. FMR slipper inn feil person og er et sikkerhetsproblem. FNMR avviser rett person og går ut over brukervennligheten. Del d krever en avveining i en konkret situasjon og et tiltak man må finne på selv.</p>",
+      mer: "<p>EER er et sammenligningstall. Det sier hvor godt et system skiller mellom personer, men det er sjelden riktig terskel i drift. Et reaktorrom tåler nesten ingen falske treff, så man velger lav FMR og godtar flere avvisninger. Ulempen kan dempes med en reserveløsning, for eksempel en vakt eller en ekstra faktor.</p>",
+      lenker: [["07-autentisering.html#fane=biometri&oppg=viz-biometri", "Terskel, FMR og FNMR"]]
+    }
   });
   P("21", { type: "skjonn",
     svar: [
@@ -586,7 +691,12 @@
       svar: 0,
       explain: ["Riktig: sikkerhetsloven handler om tilsiktede handlinger (security), NIS2 har en «alle farer»-tilnærming.", "Omvendt.", "De er forskjellige.", "Feil: NIS2 omfatter også tilsiktede angrep."]
     },
-    losning: ["Sikkerhetsloven = tilsiktede handlinger mot nasjonale sikkerhetsinteresser. NIS2 = alle farer (all hazards)."]
+    losning: ["Sikkerhetsloven = tilsiktede handlinger mot nasjonale sikkerhetsinteresser. NIS2 = alle farer (all hazards)."],
+    forstaa: {
+      tester: "<p>Oppgaven tester skillet mellom tilsiktede handlinger og utilsiktede hendelser, brukt på to regelverk. Sikkerhetsloven handler om tilsiktede handlinger mot nasjonale interesser. NIS2 krever at man vurderer alle farer. Ingen av regelverkene står på 2026-lysarkene, men ordbruken gir et hint: på tidligere eksamener betyr «sikkerhet» vern mot tilsiktede handlinger.</p>",
+      mer: "<p>Tidligere eksamener skiller mellom sikkerhet (security, mot tilsiktede handlinger) og trygghet (safety, mot ulykker). Sikkerhetsloven dekker spionasje, sabotasje og terror. NIS2 dekker i tillegg tekniske feil, menneskelige feil og naturhendelser. NIS2 er et EU-direktiv som i Norge gjennomføres med digitalsikkerhetsloven. <span class=\"tag\">Ikke pensum</span></p>",
+      lenker: [["06-risiko.html#fane=rammeverk&oppg=fk-csf-nsm", "NIS2 og sikkerhetsloven (under sammenligningen)"], ["01-grunnbegreper.html#fane=trygghet&oppg=ex-trygghet", "Sikkerhet og trygghet"]]
+    }
   });
   P("22", { type: "eksamen", hvorfor: {
     eli5: "<p>Sikkerhetsloven ser bare etter skurker. NIS2 ser etter skurker, men også etter strømbrudd, feil og uvær.</p>",
@@ -603,7 +713,12 @@
         { del: "a)", poeng: 3, sporsmal: "<p>Tre tiltak</p>", grense: "maks én setning per tiltak" },
         { del: "b)", poeng: 1, sporsmal: "<p>Beslutning fra ledelsen</p>", grense: "maks to linjer" }
       ] },
-    losning: ["Isoler, reduser angrepsflate, overvåk.", "Ledelsen må formelt akseptere restrisikoen (og helst vedta en utfasingsplan)."]
+    losning: ["Isoler, reduser angrepsflate, overvåk.", "Ledelsen må formelt akseptere restrisikoen (og helst vedta en utfasingsplan)."],
+    forstaa: {
+      tester: "<p>Oppgaven tester risikohåndtering når sårbarheten ikke kan fjernes. Da må man redusere sannsynligheten for at den utnyttes og konsekvensen hvis den blir det. Det gjøres med kompenserende tiltak som segmentering, mindre angrepsflate og overvåking. Del b tester hvem som eier risikoen: ledelsen må formelt akseptere restrisikoen, ikke CISO-en. Tiltak som krever oppdatering eller moderne programvare, faller bort.</p>",
+      mer: "<p>Dette er forsvar i dybden i praksis. Hvert tiltak alene kan svikte, men sammen gjør de det vanskelig å nå maskinene og lett å se forsøkene. En plan og en frist for å erstatte maskinene gjør aksepten til en midlertidig beslutning, ikke en permanent.</p>",
+      lenker: [["06-risiko.html#fane=prosess&oppg=viz-prosess", "Gamle systemer som ikke kan rettes"], ["09-nettverk.html#fane=brannmur&oppg=viz-dmz", "Segmentering og DMZ"]]
+    }
   });
   P("23", { type: "skjonn",
     svar: [
@@ -631,7 +746,12 @@
         { s: "Ansvar for intern, nasjonal sikkerhet", svar: [1], explain: "<p><strong>PST</strong> (Politiets sikkerhetstjeneste) har ansvar for intern, nasjonal sikkerhet.</p>" }
       ]
     },
-    losning: ["NSM = forebygge og håndtere cyberangrep, PST = innenlands, E-tjenesten = utenlands."]
+    losning: ["NSM = forebygge og håndtere cyberangrep, PST = innenlands, E-tjenesten = utenlands."],
+    forstaa: {
+      tester: "<p>Oppgaven tester om man kjenner ansvarsdelingen mellom de tre tjenestene. NSM arbeider med forebyggende sikkerhet og håndtering av cyberangrep. PST har ansvar for trusler innenlands, og Etterretningstjenesten følger trusler fra utlandet. Den vanlige feilen er å bytte om PST og Etterretningstjenesten. Med -1 per feil koster det mye å gjette.</p>",
+      mer: "<p>De tre tjenestene samarbeider i Felles cyberkoordineringssenter (FCKS). Skillet mellom innland og utland gjelder fordi tjenestene har ulike lovhjemler. PST er en del av politiet, mens Etterretningstjenesten er underlagt Forsvaret. <span class=\"tag\">Ikke pensum</span></p>",
+      lenker: [["10-cyberops-ki.html#fane=cti&oppg=ex-cti", "NSM, PST og Etterretningstjenesten"], ["eksamen.html#oppg=o-H2025-7", "H2025 oppgave 7: NSM"]]
+    }
   });
   P("24", { type: "eksamen", hvorfor: {
     eli5: "<p>NSM er brannvesenet for dataangrep. PST passer på inne i Norge. E-tjenesten ser ut av landet.</p>",
@@ -650,7 +770,12 @@
         { del: "c)", poeng: 2, sporsmal: "<p>Valg og forklaring</p>", grense: "" },
         { del: "d)", poeng: 1, sporsmal: "<p>Forsikring</p>", grense: "" }
       ] },
-    losning: ["ALE = ARO × SLE.", "Uten: 2 × 500 = 1000. X: 500 → 900. Y: 200 → 400. Z: 100 → 700.", "Velg Y (400). X senker sannsynlighet, Y senker konsekvens.", "Forsikring = risikooverføring; 450 > 400, så Y er bedre."]
+    losning: ["ALE = ARO × SLE.", "Uten: 2 × 500 = 1000. X: 500 → 900. Y: 200 → 400. Z: 100 → 700.", "Velg Y (400). X senker sannsynlighet, Y senker konsekvens.", "Forsikring = risikooverføring; 450 > 400, så Y er bedre."],
+    forstaa: {
+      tester: "<p>Oppgaven tester kvantitativ risikovurdering: forventet årlig tap er antall hendelser per år ganget med tapet per hendelse. Tiltakene skal sammenlignes på samlet årlig kostnad, altså tiltakskostnad pluss tapet som er igjen. Del c tester at X senker sannsynligheten og Y senker konsekvensen. Del d tester at forsikring er å overføre risiko, og at den sammenlignes på samme måte. Forkortelsen ALE blir ikke forklart i oppgaven.</p>",
+      mer: "<p>ALE (annual loss expectancy) = ARO (antall hendelser per år) × SLE (tap per hendelse). Forkortelsene sto ikke i 2026-materialet og var sist på eksamen i 2019. <span class=\"tag\">Ikke pensum</span> Tallet er et gjennomsnitt over mange år. Et valg bør også ta hensyn til det tallene ikke fanger opp, for eksempel at en forsikring ikke dekker tapt omdømme.</p>",
+      lenker: [["06-risiko.html#fane=vurdering&oppg=viz-kalk", "Sammenlign tiltak med ALE"], ["06-risiko.html#fane=prosess&oppg=viz-handling", "Fire måter å håndtere en risiko på"]]
+    }
   });
   P("25", { type: "skjonn",
     svar: [
@@ -684,7 +809,12 @@
         { del: "A)", poeng: 1, sporsmal: "<p>Hva er TEMPEST?</p>", grense: "" },
         { del: "B)", poeng: 2, sporsmal: "<p>Kan Hans lese passordet?</p>", grense: "" }
       ] },
-    losning: ["TEMPEST = avlytting av (og vern mot) elektromagnetisk stråling fra utstyr.", "Ja: tastaturet stråler før dataene krypteres. TLS beskytter bare nettverket."]
+    losning: ["TEMPEST = avlytting av (og vern mot) elektromagnetisk stråling fra utstyr.", "Ja: tastaturet stråler før dataene krypteres. TLS beskytter bare nettverket."],
+    forstaa: {
+      tester: "<p>A tester begrepet. B tester om man forstår hvor TLS beskytter. TLS krypterer dataene inne i maskinen før de sendes ut på nettet. Mellom tastaturet og maskinen er passordet fortsatt klartekst, og det er der strålingen oppstår. Fellen er å svare nei fordi forbindelsen er kryptert.</p>",
+      mer: "<p>Kryptering beskytter bare den delen av veien den dekker. TEMPEST er en sidekanal: den angriper endepunktet, der dataene finnes ukryptert. Vernet er skjerming, avstand og kontroll over hvem som kan komme nær utstyret.</p>",
+      lenker: [["01-grunnbegreper.html#fane=fysisk", "Fysisk skjerming og TEMPEST"], ["05-system.html#fane=kanaler&oppg=ex-kanaler", "Sidekanaler og skjulte kanaler"], ["eksamen.html#oppg=o-H2025-35", "H2025 oppgave 35: emisjonssikkerhet"]]
+    }
   });
   P("26", { type: "skjonn",
     svar: [
@@ -706,7 +836,12 @@
         { del: "a)", poeng: 1, sporsmal: "<p>Hvorfor låse døren?</p>", grense: "" },
         { del: "b)", poeng: 4, sporsmal: "<p>Hva gjør Bob Inc. etter innbruddet? (fysisk og logisk, 2 p hver)</p>", grense: "" }
       ] },
-    losning: ["Låsen hever terskelen og tvinger innbruddet til å bli synlig og støyende.", "Fysisk: sikre åstedet, politi, kamera/logg, inventar, utbedre. Logisk: anta kompromittering, se etter implantater, logger, bytt nøkler/passord."]
+    losning: ["Låsen hever terskelen og tvinger innbruddet til å bli synlig og støyende.", "Fysisk: sikre åstedet, politi, kamera/logg, inventar, utbedre. Logisk: anta kompromittering, se etter implantater, logger, bytt nøkler/passord."],
+    forstaa: {
+      tester: "<p>Del a tester om man forstår hva fysiske sperrer skal oppnå. Målet er ikke å gjøre innbrudd umulig. Låsen avskrekker, forsinker og tvinger fram et synlig og støyende innbrudd. Del b tester om man tenker hendelseshåndtering i to spor. Den som har hatt fysisk tilgang til serverne, kan også ha gjort noe logisk.</p>",
+      mer: "<p>Etter fysisk tilgang må man regne med at det kan være plantet utstyr, som en keylogger eller en nettverksplugg, eller at data er kopiert. Derfor sjekker man maskinene, går gjennom loggene og bytter passord og nøkler, i tillegg til å reparere veggen.</p>",
+      lenker: [["01-grunnbegreper.html#fane=fysisk&oppg=ov-grunn-10", "Hvilket mål støtter tiltaket?"], ["01-grunnbegreper.html#fane=fysisk", "Fysisk skjerming og forsvar i dybden"]]
+    }
   });
   P("27", { type: "skjonn",
     svar: [
@@ -743,7 +878,12 @@
       "Alt utenfor omfanget er uberettiget tilgang (straffeloven § 204), og her mot mulig kritisk infrastruktur.",
       "Stopp, dokumenter, varsle, vent på skriftlig avklaring fra noen med myndighet. Ikke slett spor."
     ],
-    tips: ["Pentestlysarket: få skriftlig tillatelse på forhånd, og sørg for at den som gir den faktisk har myndighet. Muntlig «bare fortsett» er verken skriftlig eller fra rett person."]
+    tips: ["Pentestlysarket: få skriftlig tillatelse på forhånd, og sørg for at den som gir den faktisk har myndighet. Muntlig «bare fortsett» er verken skriftlig eller fra rett person."],
+    forstaa: {
+      tester: "<p>Oppgaven tester om man kan bruke prinsippet om at en pentest-tillatelse bare gjelder det den som signerte, har myndighet over. Alice har myndighet over pizzeriaen, ikke over kraftverket. Alt Mathilde gjør i det nye segmentet, er derfor uberettiget tilgang. Gunnars muntlige «bare fortsett» er verken skriftlig eller fra noen med myndighet. Å slette spor vil ødelegge bevis som kraftverket trenger.</p>",
+      mer: "<p>At selskapene har samme eier, endrer ikke dette. Hvert selskap er en egen juridisk person med egen ledelse. Når målet kan være kritisk infrastruktur, er risikoen stor: et uventet angrep kan utløse full hendelseshåndtering, og i et kontrollsystem kan feil få fysiske følger. Riktig rekkefølge er å stoppe, dokumentere, varsle og vente på skriftlig avklaring.</p>",
+      lenker: [["04-angrep.html#fane=pentest&oppg=viz-bokser", "Når testen havner utenfor avtalen"], ["01-grunnbegreper.html#fane=lov&oppg=viz-lov", "§ 204-sjekk for pentest"], ["eksamen.html#oppg=o-H2025-13", "H2025 oppgave 13: straffeloven § 204"]]
+    }
   });
   P("28", { type: "skjonn",
     svar: [

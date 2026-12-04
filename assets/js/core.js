@@ -1185,6 +1185,24 @@
       demo: function (p) { demoPane(p, d, demos, pf); },
       losning: function (p) {
         var los = htmlFromListish(d.losning, true);
+        // forstaa: { tester: html, mer?: html, lenker?: [[href, tekst], ...] }  «Hva oppgaven tester» øverst i Løsning
+        if (d.forstaa) {
+          var fs = el("div", { class: "et-forstaa" });
+          fs.appendChild(el("h4", { class: "et-h", text: "Hva oppgaven tester" }));
+          if (d.forstaa.tester) fs.appendChild(setContent(el("div"), d.forstaa.tester));
+          if (d.forstaa.mer) {
+            var mer = el("details", { class: "et-forstaa-mer" }, [el("summary", { text: "Mer bakgrunn" })]);
+            mer.appendChild(setContent(el("div"), d.forstaa.mer));
+            fs.appendChild(mer);
+          }
+          if (d.forstaa.lenker && d.forstaa.lenker.length) {
+            var ul = el("ul", { class: "et-forstaa-lenker" });
+            d.forstaa.lenker.forEach(function (l) { ul.appendChild(el("li", {}, [el("a", { href: l[0], text: l[1] })])); });
+            fs.appendChild(el("p", { class: "small et-forstaa-les", text: "Øv videre i guiden:" }));
+            fs.appendChild(ul);
+          }
+          p.appendChild(fs);
+        }
         if (pf) {
           buildPerfekt(p, d, pf, type);
           if (hasLos) {
