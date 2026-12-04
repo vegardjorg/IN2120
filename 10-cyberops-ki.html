@@ -7,12 +7,12 @@
   <link rel="icon" href="data:,">
   <meta name="description" content="Cyberoperasjoner og KI i IN2120: trusselaktører og sporing, Cyber Kill Chain og MITRE ATT&amp;CK, TTP og CTI, cyberoperasjoner og avskrekking, KI i angrep og forsvar, sårbarheter i KI og EUs KI-forordning – med visualiseringer, øving og eksamensoppgavene.">
   <script>(function(){try{var d=document.documentElement;var t=localStorage.getItem('in-theme');if(t!=='dark'&&t!=='system')t='light';if(t!=='system')d.setAttribute('data-theme',t);var l=localStorage.getItem('in-level');if(l!=='eli5'&&l!=='teknisk')l='normal';d.setAttribute('data-level',l);}catch(e){document.documentElement.setAttribute('data-theme','light');document.documentElement.setAttribute('data-level','normal');}})();</script>
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261204e">
-  <link rel="stylesheet" href="assets/css/viz.css?v=20261204e">
-  <link rel="stylesheet" href="assets/css/figurer.css?v=20261204e">
-  <link rel="stylesheet" href="assets/css/ovelse.css?v=20261204e">
-  <link rel="stylesheet" href="assets/css/blokk-cyber.css?v=20261204e">
-  <link rel="stylesheet" href="assets/css/begrep-tips.css?v=20261204e">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261204f">
+  <link rel="stylesheet" href="assets/css/viz.css?v=20261204f">
+  <link rel="stylesheet" href="assets/css/figurer.css?v=20261204f">
+  <link rel="stylesheet" href="assets/css/ovelse.css?v=20261204f">
+  <link rel="stylesheet" href="assets/css/blokk-cyber.css?v=20261204f">
+  <link rel="stylesheet" href="assets/css/begrep-tips.css?v=20261204f">
 </head>
 <body data-page="cyberops">
   <a class="skip-link" href="#main">Hopp til innhold</a>
@@ -172,6 +172,60 @@
         <ul>
           <li><b>«Protokollen som misbrukes er HTTP»</b> er feil for H2026 16. Linjene er DNS-oppslag (<code>query: … IN A</code>), ikke nettsidebesøk.</li>
           <li><b>«Angriperen styrer klienten, så svaret kommer tilbake dit»</b> bommer på poenget. Spørsmålet er hvilken <i>tjener</i> angriperen må eie: den autoritative DNS-tjeneren for domenet.</li>
+        </ul></div>
+      <h4 class="ov-h"><span class="ov-tag">Utblikk</span> Andre lure måter å få data ut på <span class="tag">Ikke pensum</span></h4>
+      <p class="callout small"><b>Ikke eksamensrelevant.</b> Dette er bare for å vise bredden. På eksamen holder det å kunne DNS-tunnelering på nivå 1 og begrepene skjult kanal, sidekanal og TEMPEST.</p>
+      <p class="ov-intro">DNS-tunnelering er én av mange skjulte kanaler. Det er nyttig å skille mellom teknikker som er brukt i ekte angrep, og forskningsdemoer som viser at data kan komme seg ut selv fra maskiner uten nettverk.</p>
+
+      <details class="cy-eks">
+        <summary><b>Brukt i ekte angrep</b></summary>
+      <div class="table-wrap"><table class="cy-tab">
+        <thead><tr><th scope="col">Eksempel</th><th scope="col">Hva som gjorde det lurt</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">SolarWinds / Sunburst (2020)</th><td>Bakdøren kom med en signert programvareoppdatering. Den kodet offerets interne domenenavn inn i tilfeldige DNS-underdomener som lignet navn i Amazons sky, og den ventet en stund før den gjorde noe.</td></tr>
+          <tr><th scope="row">OilRig / APT34</th><td>Har brukt DNS-tunnelering i flere verktøy, omtrent som nivå 3 og 4 i demoen over.</td></tr>
+          <tr><th scope="row">Hammertoss / APT29 (2015)</th><td>Hentet ordre fra en Twitter-konto der navnet ble regnet ut fra datoen, så det var en ny konto hver dag. Kommandoene lå skjult i bilder på GitHub (steganografi), og data gikk ut via skylagring.</td></tr>
+          <tr><th scope="row">Turla (2017)</th><td>Skadevaren fant adressen til kontrolltjeneren i en kommentar under et kjendisinnlegg på Instagram. Den søkte etter kommentaren med en hash, så teksten så ufarlig ut.</td></tr>
+          <tr><th scope="row">Flame og ProjectSauron</th><td>Kom ut av luftgapte nett ved å legge data i skjulte områder på USB-pinner som folk flyttet mellom maskiner.</td></tr>
+          <tr><th scope="row">Legitime skytjenester</th><td>Data lastes opp til OneDrive, Dropbox, Google Drive, Slack eller Telegram. Trafikken går over HTTPS til kjente domener og ser helt vanlig ut. Dette er i dag det vanligste.</td></tr>
+          <tr><th scope="row">EchoLeak, Microsoft 365 Copilot (2025)</th><td>Én e-post med skjulte instruksjoner (prompt injection) fikk KI-assistenten til å legge interne data i adressen til et bilde. Da bildet ble lastet, gikk dataene ut, uten at brukeren klikket på noe.</td></tr>
+        </tbody>
+      </table></div>
+      </details>
+
+      <details class="cy-eks">
+        <summary><b>Små endringer i trafikk som ellers er legitim</b></summary>
+        <ul>
+          <li><b>Felter i protokoller:</b> data i IP-ID, TCP-sekvensnummer, ICMP-ekko eller HTTP-hoder som User-Agent og informasjonskapsler. Pakkene ser normale ut.</li>
+          <li><b>Tidskanaler:</b> dataene ligger i hvor lang tid det går mellom pakkene, ikke i innholdet. Inspeksjon av innhold ser ingenting.</li>
+          <li><b>Steganografi:</b> data skjult i de minst viktige bitene i bilder eller lyd, eller i mellomrom og ordvalg i tekst.</li>
+          <li><b>URL-er til kjente tjenester:</b> data i stien eller parametrene, som <code>/cdn/&lt;data&gt;.jpg</code>. Det går kryptert i HTTPS og synes ikke i DNS-loggen.</li>
+          <li><b>Vannmerking:</b> nesten usynlige endringer i dokumenter, som linjeavstand eller pikselstøy. Fargeskriveres gule sporingsprikker bruker samme prinsipp, men til sporing.</li>
+        </ul>
+      </details>
+
+      <details class="cy-eks">
+        <summary><b>Ut av maskiner uten nettverk (forskningsdemoer)</b></summary>
+        <p class="small">De fleste er fra Mordechai Guris gruppe ved Ben-Gurion-universitetet i Israel. Hastigheten er ofte noen få bit i sekundet, men det holder for et passord eller en nøkkel. Alle forutsetter at skadevaren allerede er inne og at det står en mottaker i nærheten.</p>
+      <div class="table-wrap"><table class="cy-tab">
+        <thead><tr><th scope="col">Kanal</th><th scope="col">Eksempler</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Lyd</th><td>Viftehastigheten styres så den lager «toner» (Fansmitter). Lyd fra harddiskens lesehode (DiskFiltration). Ultralyd mellom høyttalere.</td></tr>
+          <tr><th scope="row">Lys</th><td>Blinking i lampen for harddisken (LED-it-GO), i lampene på rutere og svitsjer (xLED) og i infrarødt lys på overvåkingskameraer (aIR-Jumper). Små, usynlige endringer i skjermens lysstyrke (BRIGHTNESS).</td></tr>
+          <tr><th scope="row">Radio</th><td>Skjermkortet som FM-sender (AirHopper). Minnebrikkene sender radiosignaler (AIR-FI, RAMBO). SATA-kabelen som antenne (SATAn). TEMPEST: skjermbildet gjenskapt fra strålingen.</td></tr>
+          <tr><th scope="row">Strøm</th><td>Belastningen på prosessoren varieres, og mønsteret leses av på strømnettet i bygget (PowerHammer).</td></tr>
+          <tr><th scope="row">Varme</th><td>To maskiner ved siden av hverandre «snakker» gjennom temperaturen (BitWhisper).</td></tr>
+          <tr><th scope="row">Magnetfelt</th><td>Prosessorens magnetfelt, som går gjennom Faraday-bur (ODINI, MAGNETO).</td></tr>
+          <tr><th scope="row">Vibrasjon</th><td>Viften får bordet til å vibrere, og en mobil på samme bord leser det med akselerometeret, rundt et halvt bit i sekundet (AiR-ViBeR).</td></tr>
+        </tbody>
+      </table></div>
+      </details>
+
+      <div class="callout begrep"><span class="lbl">Det som går igjen</span>
+        <ul>
+          <li><b>Det vanskelige er å komme inn, ikke ut.</b> Alle kanalene over forutsetter at skadevaren allerede kjører på maskinen.</li>
+          <li><b>De lureste angrepene i praksis er de kjedeligste:</b> tjenester og protokoller virksomheten selv stoler på, som DNS, HTTPS til kjente skytjenester og signerte oppdateringer.</li>
+          <li><b>Forsvaret:</b> minst mulig tilgang, et normalbilde per maskin så avvik synes, kontroll på hvilke programmer som får sende ut, og fysisk sikring (soner, TEMPEST, ingen mobiler) der det virkelig gjelder.</li>
         </ul></div>
     </section>
 
@@ -688,40 +742,40 @@
         kort: "Firmaet i eksemplene på denne siden. Det rammes av tre aktører: amatøren «Pixelulv», en løsepengegruppe og APT-en «Grågås», som stjeler anbudsdokumenter i 14 måneder via en kjede av VPS-er." }
     };
   </script>
-  <script src="assets/js/core.js?v=20261204e"></script>
-  <script src="assets/js/symboler.js?v=20261204e"></script>
-  <script src="assets/js/begreper-data.js?v=20261204e"></script>
-  <script src="assets/js/begrep-tips.js?v=20261204e"></script>
-  <script src="assets/js/pseudocode.js?v=20261204e"></script>
-  <script src="assets/js/stepplayer.js?v=20261204e"></script>
-  <script src="assets/js/varline.js?v=20261204e"></script>
-  <script src="assets/js/inspera.js?v=20261204e"></script>
-  <script src="assets/js/dra.js?v=20261204e"></script>
-  <script src="assets/js/bank.js?v=20261204e"></script>
-  <script src="assets/js/eksamensbank/h2026.js?v=20261204e"></script>
-  <script src="assets/js/eksamensbank/h2025.js?v=20261204e"></script>
-  <script src="assets/js/eksamensbank/h2024.js?v=20261204e"></script>
-  <script src="assets/js/eksamensbank/h2023.js?v=20261204e"></script>
-  <script src="assets/js/eksamensbank/h2022.js?v=20261204e"></script>
-  <script src="assets/js/eksamensbank/h2021.js?v=20261204e"></script>
-  <script src="assets/js/eksamensbank/h2020.js?v=20261204e"></script>
-  <script src="assets/js/eksamensbank/h2019.js?v=20261204e"></script>
-  <script src="assets/js/eksamensbank/h2018.js?v=20261204e"></script>
-  <script src="assets/js/blokkvekt.js?v=20261204e"></script>
-  <script src="assets/js/figurer/fig-felles.js?v=20261204e"></script>
-  <script src="assets/js/figurer/fig-h2025.js?v=20261204e"></script>
-  <script src="assets/js/figurer/fig-h2026.js?v=20261204e"></script>
-  <script src="assets/js/figurer/fig-husk.js?v=20261204e"></script>
-  <script src="assets/js/figurer/forklar-c.js?v=20261204e"></script>
-  <script src="assets/js/figurer/fig-h2024.js?v=20261204e"></script>
-  <script src="assets/js/figurer/fig-h2023.js?v=20261204e"></script>
-  <script src="assets/js/figurer/fig-h2022.js?v=20261204e"></script>
-  <script src="assets/js/figurer/fig-h2021.js?v=20261204e"></script>
-  <script src="assets/js/figurer/fig-h2020.js?v=20261204e"></script>
-  <script src="assets/js/figurer/fig-h2019.js?v=20261204e"></script>
-  <script src="assets/js/figurer/fig-h2018.js?v=20261204e"></script>
-  <script src="assets/js/viz-cyber.js?v=20261204e"></script>
-  <script src="assets/js/viz-dnstunnel.js?v=20261204e"></script>
+  <script src="assets/js/core.js?v=20261204f"></script>
+  <script src="assets/js/symboler.js?v=20261204f"></script>
+  <script src="assets/js/begreper-data.js?v=20261204f"></script>
+  <script src="assets/js/begrep-tips.js?v=20261204f"></script>
+  <script src="assets/js/pseudocode.js?v=20261204f"></script>
+  <script src="assets/js/stepplayer.js?v=20261204f"></script>
+  <script src="assets/js/varline.js?v=20261204f"></script>
+  <script src="assets/js/inspera.js?v=20261204f"></script>
+  <script src="assets/js/dra.js?v=20261204f"></script>
+  <script src="assets/js/bank.js?v=20261204f"></script>
+  <script src="assets/js/eksamensbank/h2026.js?v=20261204f"></script>
+  <script src="assets/js/eksamensbank/h2025.js?v=20261204f"></script>
+  <script src="assets/js/eksamensbank/h2024.js?v=20261204f"></script>
+  <script src="assets/js/eksamensbank/h2023.js?v=20261204f"></script>
+  <script src="assets/js/eksamensbank/h2022.js?v=20261204f"></script>
+  <script src="assets/js/eksamensbank/h2021.js?v=20261204f"></script>
+  <script src="assets/js/eksamensbank/h2020.js?v=20261204f"></script>
+  <script src="assets/js/eksamensbank/h2019.js?v=20261204f"></script>
+  <script src="assets/js/eksamensbank/h2018.js?v=20261204f"></script>
+  <script src="assets/js/blokkvekt.js?v=20261204f"></script>
+  <script src="assets/js/figurer/fig-felles.js?v=20261204f"></script>
+  <script src="assets/js/figurer/fig-h2025.js?v=20261204f"></script>
+  <script src="assets/js/figurer/fig-h2026.js?v=20261204f"></script>
+  <script src="assets/js/figurer/fig-husk.js?v=20261204f"></script>
+  <script src="assets/js/figurer/forklar-c.js?v=20261204f"></script>
+  <script src="assets/js/figurer/fig-h2024.js?v=20261204f"></script>
+  <script src="assets/js/figurer/fig-h2023.js?v=20261204f"></script>
+  <script src="assets/js/figurer/fig-h2022.js?v=20261204f"></script>
+  <script src="assets/js/figurer/fig-h2021.js?v=20261204f"></script>
+  <script src="assets/js/figurer/fig-h2020.js?v=20261204f"></script>
+  <script src="assets/js/figurer/fig-h2019.js?v=20261204f"></script>
+  <script src="assets/js/figurer/fig-h2018.js?v=20261204f"></script>
+  <script src="assets/js/viz-cyber.js?v=20261204f"></script>
+  <script src="assets/js/viz-dnstunnel.js?v=20261204f"></script>
   <script>
   (function () {
     "use strict";
